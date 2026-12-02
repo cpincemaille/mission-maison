@@ -369,7 +369,8 @@ body.shake .kid{animation:shake .6s}@keyframes shake{20%{transform:translate(-6p
 .pzline{font:800 13px Nunito;color:#1f6f8b;background:#e6f4fa;border-radius:10px;padding:6px 10px;justify-self:start}
 .btn.warn{background:#c0392b}
 .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpi{background:#f4f6fa;border-radius:14px;padding:10px 6px;text-align:center}.kpi b{display:block;font:800 22px Fredoka;color:#14243a}.kpi span{font:700 12px Nunito;color:#5b6b80}.kpi em{display:block;font-style:normal;color:#c0392b}
-.chart{width:100%;height:120px}.chart text{font:700 6px Nunito;fill:#5b6b80}
+.chart{width:100%;height:auto;display:block}.chart text{font:700 7px Nunito;fill:#5b6b80}.chart text.off{fill:#b8c4d4}.chart text.tdy{fill:#14243a}.chart .ax{font-size:6px;fill:#9aa8bb}
+.stst{display:flex;gap:10px;align-items:flex-end}.stst .fld{flex:1}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;font:700 12px Nunito;color:#5b6b80}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.legend i.hz{background:repeating-linear-gradient(45deg,#eef2f7 0 2px,#b8c4d4 2px 3px)}
 .pc h3{font:800 14px Nunito;color:#14243a;margin:4px 0 -4px}
 .hb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 46px;gap:8px;align-items:center;font:700 13px Nunito;color:#14243a}.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb i{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.hb em{display:block;height:100%;border-radius:6px}.hb b{text-align:right;font-weight:800}
@@ -1123,23 +1124,24 @@ function pausesCard(cfg){const T=today(),L=(cfg.pauses||[]).filter(p=>p.to>=T).s
  <label class="fld">Du<input id="pz-from" type="date" value="${T}"></label><label class="fld">Au (inclus)<input id="pz-to" type="date" value="${addDays(T,6)}"></label></div>
  <button class="btn" data-act="pzadd">Ajouter la pause</button>
  ${L.length?L.map(p=>{const k=cfg.kids.find(x=>x.id===p.kid),P=PAUSE[p.why]||PAUSE.autre;return `<div class="lrow"><div class="t">${P[0]} ${esc(k?k.name:'?')} · ${P[1]}<small>du ${esc(fmtDate(p.from))} au ${esc(fmtDate(p.to))}${p.from<=T?' · en cours':''}</small></div><button class="ab g" data-act="pzdel" data-id="${esc(p.id)}" aria-label="Supprimer la pause" title="Supprimer">🗑</button></div>`}).join(''):'<div class="muted">Aucune pause en cours ou à venir.</div>'}</div>`}
-function pStats(){const D=data(),cfg=D.cfg,T=today(),per=S.sper||'7';
- const from=per==='7'?addDays(T,-6):per==='30'?addDays(T,-29):monthOf(T)+'-01',days=[];for(let d=from;d<=T;d=addDays(d,1))days.push(d);
+function gameStart(D){const c=D.cfg;if(c.start)return c.start;let m='';for(const e of D.log)if(!m||e.date<m)m=e.date;return m||today()}
+function pStats(){const D=data(),cfg=D.cfg,T=today(),per=S.sper||'7',G0=gameStart(D);
+ const from=per==='7'?addDays(T,-6):per==='30'?addDays(T,-29):monthOf(T)+'-01',to=per==='m'?addDays(monthOf(addDays(monthOf(T)+'-28',7))+'-01',-1):T,days=[];for(let d=from;d<=to;d=addDays(d,1))days.push(d);
  const pc=(a,b)=>b?Math.round(a/b*100):null,col=r=>r===null?'#d5dde8':r>=.8?'#2e9e5b':r>=.5?'#f2a93b':'#e5484d';
  const hb=(label,a,b)=>{const r=b?a/b:null;return `<div class="hb"><span>${label}</span><i><em style="width:${r===null?0:Math.round(r*100)}%;background:${col(r)}"></em></i><b>${r===null?'·':Math.round(r*100)+' %'}</b></div>`};
  const cards=cfg.kids.map(k=>{const st=stats(k.id),u=THEMES[k.theme].unit;let sch=0,nd=0,pts=0,mal=0,perfect=0,paused=0,ref=0,pend=0;const byT={},byM={},byR={},refT={};
-  const bars=days.map(d=>{const di=st.days[d]||{...dayInfo(cfg,D.idx,k.id,d),sb:0},pz=pauseOf(cfg,k.id,d),ents=D.idx[k.id+'|'+d]||[];
-   ents.forEach(e=>{if(e.status==='refused'){ref++;refT[e.label]=(refT[e.label]||0)+1}if(e.status==='done')pend++});
+  const bars=days.map(d=>{if(d<G0||d>T)return {d,off:d<G0?'avant':'futur',r:null};const di=st.days[d]||{...dayInfo(cfg,D.idx,k.id,d),sb:0},pz=pauseOf(cfg,k.id,d),ents=D.idx[k.id+'|'+d]||[];
+   ents.forEach(e=>{if(e.status==='refused'){refT[e.label]=(refT[e.label]||0)+1}if(e.status==='done')pend++});
    pts+=di.pts+di.bonus+(di.sb||0)+(di.mal||0);mal+=di.mal||0;if(di.complete)perfect++;
    if(pz){paused++;return {d,pz:1,r:null}}
-   if(d<T){sch+=di.sch;nd+=di.nd;const done=new Set(ents.filter(counts).map(e=>e.task));
+   if(d<T){sch+=di.sch;nd+=di.nd;ref+=Math.max(0,di.sch-di.nd);const done=new Set(ents.filter(counts).map(e=>e.task));
     scheduled(cfg,k.id,d).forEach(t=>{const h=done.has(t.id),o=byT[t.id]||(byT[t.id]={t,n:0,d:0});o.n++;if(h)o.d++;const m=byM[t.moment]||(byM[t.moment]=[0,0]);m[1]++;if(h)m[0]++;const r=byR[t.room]||(byR[t.room]=[0,0]);r[1]++;if(h)r[0]++})}
    return {d,r:di.sch?di.nd/di.sch:null,today:d===T,c:di.complete}});
-  const n=bars.length,W=Math.max(6,Math.min(28,300/n)),svgW=n*W;
-  const chart=`<svg class="chart" viewBox="0 0 ${svgW} 74" preserveAspectRatio="none" role="img" aria-label="Missions faites par jour"><line x1="0" y1="10" x2="${svgW}" y2="10" stroke="#e6ebf2" stroke-dasharray="2 2"/><line x1="0" y1="60" x2="${svgW}" y2="60" stroke="#cfd8e3"/>
-   ${bars.map((b,i)=>{const x=i*W+W*.15,w=W*.7;if(b.pz)return `<rect x="${x}" y="10" width="${w}" height="50" rx="2" fill="url(#hatch)"/>`;const h=b.r===null?2:Math.max(2,b.r*50);return `<rect x="${x}" y="${60-h}" width="${w}" height="${h}" rx="2" fill="${b.r===null?'#d5dde8':col(b.r)}" opacity="${b.today?.45:1}"/>${b.c?`<circle cx="${x+w/2}" cy="${54-h}" r="${Math.min(3,W*.18)}" fill="#f2b134"/>`:''}`}).join('')}
-   ${bars.map((b,i)=>{const dd=parseD(b.d),show=n<=10||dd.getDate()===1||i%5===0||b.today;return show?`<text x="${i*W+W/2}" y="71" text-anchor="middle">${n<=10?JOURS[dd.getDay()].slice(0,2)+' '+dd.getDate():dd.getDate()}</text>`:''}).join('')}
-   <defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="4" stroke="#b8c4d4" stroke-width="1.4"/></pattern></defs></svg>`;
+  const n=bars.length,W=300/n,bw=Math.min(W*.62,22),star=(cx,cy,r)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;p+=(i?'L':'M')+(cx+q*Math.cos(a)).toFixed(1)+' '+(cy+q*Math.sin(a)).toFixed(1)}return `<path d="${p}Z" fill="#f2b134"/>`};
+  const chart=`<svg class="chart" viewBox="0 0 300 86" role="img" aria-label="Missions faites par jour"><line x1="0" y1="14" x2="300" y2="14" stroke="#e6ebf2" stroke-dasharray="2 2"/><text x="0" y="11" class="ax">100 %</text><line x1="0" y1="70" x2="300" y2="70" stroke="#cfd8e3"/>
+   ${bars.map((b,i)=>{const cx=i*W+W/2,x=cx-bw/2;if(b.off)return `<rect x="${x}" y="67" width="${bw}" height="3" rx="1.5" fill="#e6ebf2"/>`;if(b.pz)return `<rect x="${x}" y="14" width="${bw}" height="56" rx="2.5" fill="url(#hatch${k.id})"/>`;const h=b.r===null?3:Math.max(3,b.r*56);return `<rect x="${x}" y="${70-h}" width="${bw}" height="${h}" rx="2.5" fill="${b.r===null?'#d5dde8':col(b.r)}" opacity="${b.today?.45:1}"/>${b.c?star(cx,64-h,Math.min(5,bw*.42)):''}`}).join('')}
+   ${bars.map((b,i)=>{const dd=parseD(b.d),show=n<=10||dd.getDate()===1||(i%5===0&&i<n-2)||b.today||i===n-1;return show?`<text x="${i*W+W/2}" y="82" text-anchor="middle"${b.off?' class="off"':''}${b.today?' class="tdy"':''}>${n<=10?JOURS[dd.getDay()].slice(0,2)+' '+dd.getDate():dd.getDate()}</text>`:''}).join('')}
+   <defs><pattern id="hatch${k.id}" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="4" stroke="#b8c4d4" stroke-width="1.4"/></pattern></defs></svg>`;
   const weak=Object.values(byT).filter(o=>o.n>=2&&o.d<o.n).sort((a,b)=>a.d/a.n-b.d/b.n||b.n-a.n).slice(0,4);
   const refs=Object.entries(refT).sort((a,b)=>b[1]-a[1]).slice(0,3);
   const rate=pc(nd,sch);
@@ -1149,15 +1151,16 @@ function pStats(){const D=data(),cfg=D.cfg,T=today(),per=S.sper||'7';
   <div class="kpi"><b>${perfect}</b><span>jour${perfect>1?'s':''} parfait${perfect>1?'s':''}</span></div>
   <div class="kpi"><b>${st.run} j</b><span>série en cours</span></div>
   <div class="kpi"><b>${pend}</b><span>à valider</span></div>
-  <div class="kpi"><b>${ref}</b><span>refusée${ref>1?'s':''}</span></div></div>
-  ${chart}<div class="legend"><span><i style="background:#2e9e5b"></i>80 % et +</span><span><i style="background:#f2a93b"></i>50 à 79 %</span><span><i style="background:#e5484d"></i>moins de 50 %</span><span><i class="hz"></i>pause</span><span><i style="background:#f2b134;border-radius:50%"></i>parfait</span></div>
+  <div class="kpi"><b>${ref}</b><span>non réalisée${ref>1?'s':''}</span></div></div>
+  ${chart}<div class="legend"><span><i style="background:#2e9e5b"></i>80 % et +</span><span><i style="background:#f2a93b"></i>50 à 79 %</span><span><i style="background:#e5484d"></i>moins de 50 %</span><span><i class="hz"></i>pause</span><span><b style="color:#f2b134">★</b> jour parfait</span></div>
   ${paused?`<div class="muted">${paused} jour${paused>1?'s':''} de pause, exclu${paused>1?'s':''} des taux.</div>`:''}
   <h3>Par moment</h3>${MOMENTS.filter(m=>byM[m]).map(m=>hb(MLABEL[m],byM[m][0],byM[m][1])).join('')||'<div class="muted">Pas encore de jour complet sur la période.</div>'}
   <h3>Par pièce</h3>${cfg.rooms.filter(r=>byR[r.id]).map(r=>hb(esc(r.icon)+' '+esc(r.label),byR[r.id][0],byR[r.id][1])).join('')||'<div class="muted">·</div>'}
   <h3>Missions qui coincent</h3>${weak.length?weak.map(o=>hb(esc(o.t.label),o.d,o.n)).join(''):'<div class="muted">Aucune : tout est fait régulièrement.</div>'}
-  ${refs.length?`<h3>Le plus souvent refusées</h3>${refs.map(([l,c])=>`<div class="lrow"><div class="t">${esc(l)}</div><span class="st refused">${c} fois</span></div>`).join('')}`:''}</div>`}).join('');
+  ${refs.length?`<h3>Le plus souvent à refaire</h3>${refs.map(([l,c])=>`<div class="lrow"><div class="t">${esc(l)}</div><span class="st refused">${c} fois</span></div>`).join('')}`:''}</div>`}).join('');
  return `<div class="pc"><div class="seg">${[['7','7 jours'],['30','30 jours'],['m','Ce mois']].map(([v,l])=>`<button class="${per===v?'on':''}" data-act="sper" data-v="${v}">${l}</button>`).join('')}</div>
- <div class="muted">Les taux comptent les jours terminés (pas aujourd'hui) et excluent les jours de pause.</div></div>${cards}`}
+ <div class="muted">Les taux comptent les jours terminés (pas aujourd'hui), à partir du début du jeu, hors jours de pause.</div>
+ <div class="stst"><label class="fld">Début du jeu<input id="g-start" type="date" value="${G0}" max="${T}"></label><button class="btn lite sm" data-act="gstart">Enregistrer</button></div></div>${cards}`}
 function pEntry(e){const s=e.status,id=esc(e.id);
  const acts=(s!=='approved'?`<button class="ab y" data-act="pset" data-id="${id}" data-s="approved" aria-label="Valider">✓</button>`:'')+(s!=='refused'?`<button class="ab n" data-act="pset" data-id="${id}" data-s="refused" aria-label="Refuser">✕</button>`:'');
  return `<div class="lrow"><div class="t">${esc(e.label)}<small>${e.pts} pt${e.pts>1?'s':''}${e.task==='autre'?' · initiative libre':''}</small></div><span class="st ${s}">${stLabel[s]||''}</span>${acts}<button class="ab g" data-act="pset" data-id="${id}" data-s="cancelled" aria-label="Supprimer" title="Supprimer">🗑</button></div>`}
@@ -1345,6 +1348,7 @@ document.addEventListener('click',ev=>{S.last=Date.now();const b=ev.target.close
   const ks=k==='*'?data().cfg.kids.map(x=>x.id):[k];saveCfg(c=>{c.pauses=c.pauses||[];ks.forEach(id=>c.pauses.push({id:uid(),kid:id,why:w,from:f,to:t}))},'Pause ajoutée');render();break}
  case 'pzdel':{const id=b.dataset.id;saveCfg(c=>{c.pauses=(c.pauses||[]).filter(p=>p.id!==id)},'Pause supprimée');render();break}
  case 'ilock':saveCfg(c=>{c.initLock=c.initLock===false});render();break;
+ case 'gstart':{const v=val('g-start');if(!v)return toast('Choisis une date');saveCfg(c=>{c.start=v});toast('Date de début enregistrée');render();break}
  case 'sper':S.sper=b.dataset.v;render();break;
  case 'bonus':{const p=Math.round(+val('b-pts'));if(!(p>0))return toast('Indique un nombre de points positif');const k=val('b-kid');
   commit({t:'log',e:logEntry('b_'+uid(),k,'bonus',S.pdate,'bonus','approved',val('b-why')||'Bonus parent',p)});toast('Bonus ajouté');render();break}
