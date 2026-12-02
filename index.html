@@ -176,7 +176,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
 /* ---------- progression v3 ---------- */
 .kav{width:92px;height:92px;border-radius:26px;position:relative;isolation:isolate;padding:6px;overflow:visible}
-.kavtag{position:absolute;left:50%;bottom:-9px;translate:-50% 0;font:800 11px Nunito;background:var(--acc);color:#14243a;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.kavw{position:relative}.kbump{animation:kbump .4s ease-out}@keyframes kbump{40%{transform:scale(1.12) rotate(-4deg)}70%{transform:scale(.96)}}.kavtag{z-index:2;position:absolute;left:50%;bottom:-11px;padding:4px 10px!important;translate:-50% 0;font:800 11px Nunito;background:var(--acc);color:#14243a;padding:2px 8px;border-radius:99px;white-space:nowrap}
 .nextrw{display:grid;gap:5px;margin-top:6px;text-align:left;width:min(560px,100%)}
 .nextrw>span:first-child{font-size:14px;color:var(--soft);font-weight:700}.nextrw b{font:800 14px Nunito;display:inline;color:var(--tx)}
 .nextrw .meter{height:10px;background:rgba(0,0,0,.3)}.nextrw .meter i{background:linear-gradient(90deg,var(--acc2),var(--acc))}
@@ -204,7 +204,29 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .id-balance>svg{animation:sway 2.4s ease-in-out infinite;transform-origin:50% 90%}@keyframes sway{25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
 .id-lueur>svg{animation:glow 2s ease-in-out infinite}@keyframes glow{50%{filter:drop-shadow(0 0 10px var(--acc,#ffd166))}}
 .id-flotte>svg{animation:floaty 2.6s ease-in-out infinite}@keyframes floaty{50%{transform:translateY(-8px)}}
-.id-aura>svg{animation:aura 3s linear infinite}@keyframes aura{0%,100%{filter:drop-shadow(0 0 9px #ff6b6b)}33%{filter:drop-shadow(0 0 9px #ffd166)}66%{filter:drop-shadow(0 0 9px #5aa9e6)}}
+.id-aura>svg{animation:aura 3s linear infinite}
+.id-clin svg .ceye.r{animation:wink 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 60%}
+@keyframes wink{0%,62%,82%,100%{transform:none}68%,76%{transform:scaleY(.08)}}
+.id-clin>svg{animation:winktilt 3.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes winktilt{0%,60%,84%,100%{transform:none}68%,76%{transform:rotate(-4deg)}}
+.id-roulade>svg{animation:roll 4.2s cubic-bezier(.5,0,.3,1) infinite;transform-origin:50% 55%}
+@keyframes roll{0%,58%{transform:none}70%{transform:translateY(-8px) rotate(180deg) scale(.9)}82%,100%{transform:translateY(0) rotate(360deg)}}
+.id-herisse>svg{animation:bristle 3.5s linear infinite}
+@keyframes bristle{0%,68%,100%{transform:none}71%{transform:translate(-2px,0) scale(1.07)}74%{transform:translate(2px,-1px) scale(1.08)}77%{transform:translate(-2px,1px) scale(1.07)}80%{transform:translate(2px,0) scale(1.06)}86%{transform:scale(1.03)}}
+.id-ombre>svg{animation:shadowstep 4s ease-in-out infinite}
+@keyframes shadowstep{0%,100%{opacity:1;filter:none;transform:none}40%,60%{opacity:.35;filter:blur(1.2px) brightness(.6);transform:translateX(5px)}}
+.id-bond>svg{animation:pounce 3.2s cubic-bezier(.3,.6,.4,1) infinite;transform-origin:50% 95%}
+@keyframes pounce{0%,55%,100%{transform:none}65%{transform:scale(1.05,.88)}78%{transform:translateY(-14px) scale(.96,1.07)}90%{transform:translateY(0) scale(1.04,.95)}}
+.id-ressort>svg{animation:spring 1.6s cubic-bezier(.3,1.4,.5,1) infinite;transform-origin:50% 100%}
+@keyframes spring{0%,100%{transform:none}30%{transform:scale(1.07,.88)}55%{transform:translateY(-12px) scale(.95,1.07)}}
+.id-eureka>svg{animation:eureka 3.4s ease-out infinite}
+@keyframes eureka{0%,68%,100%{transform:none;filter:none}78%{transform:scale(1.13) rotate(-4deg);filter:drop-shadow(0 0 12px #ffd166) brightness(1.15)}90%{transform:scale(1.02);filter:drop-shadow(0 0 4px #ffd166)}}
+.id-courtcircuit>svg{animation:zap 3s steps(1) infinite}
+@keyframes zap{0%,78%,100%{transform:none;filter:none}80%{transform:translate(3px,-1px);filter:brightness(1.8) drop-shadow(0 0 6px #7ff3ff)}83%{transform:translate(-3px,1px);filter:invert(.2) brightness(1.4)}86%{transform:translate(1px,0);filter:brightness(1.7) drop-shadow(0 0 9px #7ff3ff)}90%{transform:none;filter:none}}
+.id-holo>svg{animation:holo 2.4s linear infinite}
+@keyframes holo{0%,100%{opacity:.9;filter:drop-shadow(0 0 7px #2ef2ff) hue-rotate(0deg);transform:none}47%{opacity:.6}50%{opacity:.95;transform:translateX(4px) skewX(-6deg);filter:drop-shadow(0 0 9px #2ef2ff) hue-rotate(60deg)}53%{transform:none}}
+.id-toupie>svg{animation:spin3d 4s ease-in-out infinite}
+@keyframes spin3d{0%,55%{transform:perspective(500px) rotateY(0deg)}85%,100%{transform:perspective(500px) rotateY(360deg)}}@keyframes aura{0%,100%{filter:drop-shadow(0 0 9px #ff6b6b)}33%{filter:drop-shadow(0 0 9px #ffd166)}66%{filter:drop-shadow(0 0 9px #5aa9e6)}}
 .pulse{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{opacity:.15}}
 .twinkle{animation:pulse 1s ease-in-out infinite}
 .orbit{transform-box:view-box;animation:sp 6s linear infinite}
@@ -292,7 +314,7 @@ body.shake .kid{animation:shake .6s}@keyframes shake{20%{transform:translate(-6p
 .knrow{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:4px}.knrow b{margin:0}.kpin{display:inline-flex;align-items:center;gap:6px;color:var(--acc);font:700 28px Fredoka;line-height:1}.kpin small{font:700 14px Nunito;color:var(--soft);margin-left:2px}
 .tpts{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;margin:-8px 0 4px;font-weight:800;color:var(--soft)}.tpts b{color:var(--acc);font:700 26px Fredoka;display:flex;gap:6px;align-items:center}
 .kbarK{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;grid-template-areas:"back av name tabs" "back av next tabs";column-gap:14px;row-gap:4px;align-items:center}
-.kbarK>.back{grid-area:back}.kbarK>.kav{grid-area:av}.kbarK>.kname{grid-area:name;align-self:end}.kbarK>.nextrw{grid-area:next;align-self:start;margin-top:0}.kbarK>.ktabs{grid-area:tabs}
+.kbarK>.back{grid-area:back}.kbarK>.kavw{grid-area:av}.kbarK>.kname{grid-area:name;align-self:end}.kbarK>.nextrw{grid-area:next;align-self:start;margin-top:0}.kbarK>.ktabs{grid-area:tabs}
 @media(max-width:1024px){.kbarK{grid-template-areas:"back av name tabs" "next next next next";row-gap:12px}.kbarK>.nextrw{width:100%}}
 @media(max-width:720px){.kbarK{grid-template-columns:auto auto minmax(0,1fr);grid-template-areas:"back av name" "next next next" "tabs tabs tabs"}}
 @media(max-width:1150px){.ktE .ktab{min-width:0;padding:8px 12px}.ktE .ktl small{display:none}.ktE .kti{width:36px;height:36px}.ktE .kti svg{width:22px;height:22px}}
@@ -555,7 +577,7 @@ function catSVG(a={},rank=0,extra='',kid){
  if(h('fougeres'))s+=`<g fill="#5aa65a" stroke="#356b35" stroke-width=".8">${[[32,28,-50],[40,22,-35],[49,18,-15],[60,16,0],[71,18,15],[80,22,35],[88,28,50]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="3.5" ry="9" transform="rotate(${r} ${x} ${y})"/>`).join('')}</g>`;
  if(h('couronne'))s+=`<path d="M36 28L40 12L49 23L60 6L71 23L80 12L84 28Q60 20 36 28Z" fill="#f2b134" stroke="#a8741a" stroke-width="1.2"/><circle cx="60" cy="18" r="2.6" fill="#e63946"/><circle cx="45" cy="22" r="1.8" fill="#2ec4b6"/><circle cx="75" cy="22" r="1.8" fill="#2ec4b6"/>`;
  // regard de guerrière
- s+=[[1,43],[-1,77]].map(([d,cx])=>{const x=v=>cx+d*(v-43);return `<path d="M${x(32)} 55Q${x(42)} 46 ${x(54)} 56Q${x(43)} 61 ${x(32)} 55Z" fill="${eyes}"/><path d="M${x(36)} 55Q${x(43)} 50 ${x(50)} 56Q${x(43)} 58 ${x(36)} 55Z" fill="${shade(eyes,-.25)}" opacity=".5"/><ellipse cx="${x(43.5)}" cy="55.5" rx="2.1" ry="5.6" fill="#0d0d0d"/><circle cx="${x(46)}" cy="52.8" r="1.5" fill="#fff"/><circle cx="${x(41)}" cy="57.5" r=".8" fill="#fff" opacity=".8"/><path d="M${x(31)} 54.5Q${x(42)} 45 ${x(55)} 56" stroke="${line}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`}).join('');
+ s+=[[1,43],[-1,77]].map(([d,cx])=>{const x=v=>cx+d*(v-43);return `<g class="ceye ${d>0?'l':'r'}"><path d="M${x(32)} 55Q${x(42)} 46 ${x(54)} 56Q${x(43)} 61 ${x(32)} 55Z" fill="${eyes}"/><path d="M${x(36)} 55Q${x(43)} 50 ${x(50)} 56Q${x(43)} 58 ${x(36)} 55Z" fill="${shade(eyes,-.25)}" opacity=".5"/><ellipse cx="${x(43.5)}" cy="55.5" rx="2.1" ry="5.6" fill="#0d0d0d"/><circle cx="${x(46)}" cy="52.8" r="1.5" fill="#fff"/><circle cx="${x(41)}" cy="57.5" r=".8" fill="#fff" opacity=".8"/><path d="M${x(31)} 54.5Q${x(42)} 45 ${x(55)} 56" stroke="${line}" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`}).join('');
   if(h('yeuxlune'))s+=`<g class="pulse"><ellipse cx="43" cy="55" rx="13" ry="9" fill="#bfe9ff" opacity=".45"/><ellipse cx="77" cy="55" rx="13" ry="9" fill="#bfe9ff" opacity=".45"/></g>`;
  if(h('cicatrice'))s+=`<path d="M70 38L86 64" stroke="${scar}" stroke-width="2.4" stroke-linecap="round"/><path d="M74 46l4-2M79 54l4-2" stroke="${scar}" stroke-width="1.6"/>`;
  // museau, nez, crocs
@@ -685,7 +707,8 @@ function workshopSVG(kid,st,rk){const r=rk.i,a=kid.av||{},has=n=>r>=n,ms=machine
 Object.assign(THEMES.clan.acc,{touffes:['Touffes de lynx','touffes'],fleur:['Fleur de bruyère','fleur'],lierre:['Bandeau de lierre','tete'],collierplumes:['Collier de plumes','cou'],lune:['Croissant de lune','front'],yeuxlune:['Yeux de lune','yeux'],brume:['Voile de brume','fond3'],lucioles:['Lucioles fidèles','orbite']});
 Object.assign(THEMES.atelier.acc,{cambouis:['Tache de cambouis','joue'],noeud:['Nœud papillon de savant','cou'],boussole:['Boussole de poche','pendentif'],yeuxrobot:['Lentilles bioniques','lentilles'],cape:["Cape d'inventeur",'dos'],drone:['Drone compagnon','orbite'],etincelles:["Couronne d'étincelles",'fond3'],visiere:['Visière holographique','visiere']});
 const EXTRA={
- clan:[[15,'idle','souffle','Souffle du chasseur','Ton chat respire calmement, prêt à bondir.'],[25,'tick','feuilles','Pluie de feuilles',"Des feuilles s'envolent à chaque mission cochée."],[55,'frame','mousse','Cadre de mousse','Un cadre vert de la forêt autour de ton personnage.'],
+ clan:[[150,'idle','clin',"Clin d'œil complice",'Ton chat te fait un clin d\'œil.'],[600,'idle','roulade','Roulade dans la bruyère','Ton chat fait une roulade complète.'],[1450,'idle','herisse','Poils hérissés','Ton chat se hérisse, prêt au combat.'],[2450,'idle','ombre',"Chasseuse de l'ombre","Ton chat se fond dans l'ombre, presque invisible."],[3900,'idle','bond','Bond de guerrière','Ton chat se ramasse et bondit.'],
+  [15,'idle','souffle','Souffle du chasseur','Ton chat respire calmement, prêt à bondir.'],[25,'tick','feuilles','Pluie de feuilles',"Des feuilles s'envolent à chaque mission cochée."],[55,'frame','mousse','Cadre de mousse','Un cadre vert de la forêt autour de ton personnage.'],
   [80,'acc','touffes','Touffes de lynx','Des oreilles de vraie chasseuse.'],[105,'big','rugissement','Rugissement','Le camp tremble quand tu termines une patrouille.'],[175,'tick','pattes','Piste de pattes','Tes empreintes courent jusqu\'à ton score.'],
   [215,'idle','balance','Oreilles aux aguets','Ton personnage se balance, attentif au moindre bruit.'],[265,'acc','fleur','Fleur de bruyère','Une fleur rose au creux de ton oreille.'],[400,'frame','pierre','Cadre de pierre','Solide comme le Grand Rocher.'],
   [480,'tick','griffes','Coup de griffe','Trois griffures zèbrent chaque mission accomplie.'],[640,'acc','lierre','Bandeau de lierre','Un bandeau de feuilles sur ton front.'],[720,'big','tornade','Tornade de feuilles','Un tourbillon de feuilles quand tu finis une patrouille.'],
@@ -695,7 +718,8 @@ const EXTRA={
   [2765,'idle','flotte',"Pas de l'esprit",'Ton personnage flotte, léger comme la brume.'],[3085,'acc','brume','Voile de brume','Une brume mystérieuse t\'entoure.'],[3260,'big','aurore',"Vague d'aurore","Une aurore balaie tout l'écran."],
   [3580,'frame','or',"Cadre d'or",'Le cadre des plus grandes.'],[3735,'tick','eclair','Éclair de lune','Un flash de lumière lunaire.'],[4055,'acc','lucioles','Lucioles fidèles','Trois lucioles tournent autour de toi.'],
   [4215,'big','esprit','Esprit du clan',"Un grand chat d'étoiles traverse l'écran."],[4535,'frame','etoiles','Cadre étoilé','Un cadre vivant, fait d\'étoiles qui tournent.'],[4695,'idle','aura','Aura des anciens','Ton personnage rayonne de toutes les couleurs.']],
- atelier:[[15,'idle','souffle','Moteur au ralenti',"Ton inventeur bourdonne d'énergie."],[25,'tick','etincelles','Étincelles','Des étincelles jaillissent à chaque mission.'],[55,'frame','cuivre','Cadre en cuivre','Un cadre de cuivre poli.'],
+ atelier:[[150,'idle','ressort','Ressort','Ton inventeur rebondit comme un ressort.'],[600,'idle','eureka','Eurêka !','Une idée lumineuse te fait sursauter.'],[1450,'idle','courtcircuit','Court-circuit','Petit bug électrique : ça grésille !'],[2450,'idle','holo','Hologramme','Ton personnage devient un hologramme.'],[3900,'idle','toupie','Toupie gyroscopique','Ton inventeur tourne sur lui-même.'],
+  [15,'idle','souffle','Moteur au ralenti',"Ton inventeur bourdonne d'énergie."],[25,'tick','etincelles','Étincelles','Des étincelles jaillissent à chaque mission.'],[55,'frame','cuivre','Cadre en cuivre','Un cadre de cuivre poli.'],
   [80,'acc','cambouis','Tache de cambouis','La marque des vrais mécanos.'],[105,'big','turbo','Turbo','Fumée et décollage quand tu finis un module.'],[175,'tick','boulons','Boulons aimantés','Les boulons filent jusqu\'à ton score.'],
   [215,'idle','balance','Pas de robot','Ton personnage se dandine comme un robot.'],[265,'acc','noeud','Nœud papillon de savant','Très chic pour les grandes découvertes.'],[400,'frame','acier','Cadre en acier riveté','Costaud comme une chaudière.'],
   [480,'tick','laser','Rayon laser','Un laser scanne chaque mission accomplie.'],[640,'acc','boussole','Boussole de poche','Pour ne jamais perdre le nord.'],[720,'big','robot','Robot marcheur','Un petit robot traverse l\'écran pour te féliciter.'],
@@ -740,20 +764,20 @@ const SV={leaf:c=>`<svg viewBox="0 0 20 20"><path d="M2 18C2 8 8 2 18 2C18 12 12
 function burst(x,y,n,fn,size,dist,dur,spin=true){for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),d=rnd(dist*.45,dist);spawn(fn(i),x,y,size,`--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d).toFixed(0)}px;--r:${spin?rnd(-360,360).toFixed(0):0}deg`,'ptb',dur,rnd(0,.12))}}
 function toCounter(x,y,n,fn,size){const t=document.querySelector('.kpin,.kpts b');if(!t)return burst(x,y,n,fn,size,90,.9);const r=t.getBoundingClientRect(),tx=r.left+r.width/2,ty=r.top+r.height/2;
  for(let i=0;i<n;i++){const ox=rnd(-30,30),oy=rnd(-20,20);spawn(fn(i),x+ox,y+oy,size,`--dx:${(tx-x-ox).toFixed(0)}px;--dy:${(ty-y-oy).toFixed(0)}px;--r:${rnd(-200,200).toFixed(0)}deg`,'ptf',.85,i*.07,'cubic-bezier(.5,0,.7,1)')}}
-function overRect(el,html,anim,dur){const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='pt';d.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;animation:${anim} ${dur}s ease-out both`;d.innerHTML=html;document.body.appendChild(d);setTimeout(()=>d.remove(),dur*1000+100)}
+function overRect(el,html,anim,dur,x,y){const r=el?el.getBoundingClientRect():{left:x-110,top:y-40,width:220,height:80},d=document.createElement('div');d.className='pt';d.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;animation:${anim} ${dur}s ease-out both`;d.innerHTML=html;document.body.appendChild(d);setTimeout(()=>d.remove(),dur*1000+100)}
 function fxTick(kid,el,x,y){if(reduced())return;const id=equipped(kid,'tick',stats(kid.id).total),clan=kid.theme==='clan';
  const pal=clan?['#8cc06b','#f2b134','#c96d2b','#5aa65a']:['#ff8c42','#ffd166','#2ec4b6','#e63946'];
  switch(id){
   case 'feuilles':burst(x,y,14,i=>SV.leaf(pal[i%4]),22,120,1.1);break;
   case 'pattes':{const t=document.querySelector('.kpin,.kpts b');const r=t?t.getBoundingClientRect():{left:x+200,top:y-200,width:0,height:0};const tx=r.left+r.width/2,ty=r.top+r.height/2;
    for(let i=0;i<7;i++){const k=i/6;spawn(SV.paw('#f2b134'),x+(tx-x)*k+(i%2?10:-10),y+(ty-y)*k,22,`--r:${(Math.atan2(ty-y,tx-x)*180/Math.PI+90).toFixed(0)}deg`,'pawstep',.7,i*.09)}break}
-  case 'griffes':overRect(el,`<svg viewBox="0 0 100 40" preserveAspectRatio="none" style="width:100%;height:100%"><g stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none" class="slash"><path d="M20 4L44 36"/><path d="M34 2L58 38"/><path d="M48 4L72 36"/></g></svg>`,'fade',.9);break;
+  case 'griffes':overRect(el&&!el.classList.contains('kav')&&!el.classList.contains('bigav')?el:null,`<svg viewBox="0 0 100 40" preserveAspectRatio="none" style="width:100%;height:100%"><g stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none" class="slash"><path d="M20 4L44 36"/><path d="M34 2L58 38"/><path d="M48 4L72 36"/></g></svg>`,'fade',.9,x,y);break;
   case 'lucioles':for(let i=0;i<14;i++)spawn(SV.dot('#fff59a'),x+rnd(-60,60),y+rnd(-10,10),16,`--dx:${rnd(-40,40).toFixed(0)}px;--dy:${rnd(-160,-80).toFixed(0)}px;--r:0deg`,'ptb',rnd(1.2,1.8),rnd(0,.3));break;
   case 'etoiles':burst(x,y,12,i=>SV.star(i%2?'#fffbe6':'#ffd166'),20,130,1);break;
   case 'eclair':spawn(SV.dot('rgba(220,240,255,.95)'),x,y,60,'','flashring',.7);burst(x,y,8,()=>SV.star('#e6f7ff'),14,80,.8);break;
   case 'etincelles':for(let i=0;i<18;i++){const a=rnd(0,360);spawn(SV.spark(i%2?'#ffd166':'#ff8c42'),x,y,34,`--dx:${(Math.cos(a*Math.PI/180)*rnd(40,90)).toFixed(0)}px;--dy:${(Math.sin(a*Math.PI/180)*rnd(40,90)).toFixed(0)}px;--r:${a.toFixed(0)}deg`,'sparkfly',.55,rnd(0,.08))}break;
   case 'boulons':toCounter(x,y,6,()=>SV.nut,20);break;
-  case 'laser':overRect(el,`<div class="laser"></div>`,'none',.9);break;
+  case 'laser':overRect(el&&!el.classList.contains('kav')&&!el.classList.contains('bigav')?el:null,`<div class="laser"></div>`,'none',.9,x,y);break;
   case 'eclairs':spawn(`<svg viewBox="0 0 40 100"><path d="M24 0L8 46h12L6 100l30-60H22L32 0z" fill="#bfe9ff" stroke="#fff" stroke-width="2"/></svg>`,x,y-50,90,'','zap',.6);burst(x,y,10,()=>SV.spark('#bfe9ff'),30,70,.5,false);break;
   case 'pixels':burst(x,y,24,i=>SV.sq(pal[i%4]),10,130,.9,false);break;
   case 'engrenages':burst(x,y,12,i=>SV.gear(i%3?'#ffd166':'#ff8c42'),24,130,1.1);break;
@@ -808,7 +832,7 @@ function collView(){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid);
   return `<div class="step ${done?'done':isNext?'next':'lock'}"><span class="sp">${u.at}</span><div><span class="sk">${esc(UTYPE[u.type])}</span><b>${esc(u.name)}</b>${isNext?`<div class="meter"><i style="width:${pct}%"></i></div><small>encore ${u.at-st.total} ${u1}</small>`:''}</div>${done?`<span class="sc">${I.check}</span>`:''}</div>`}).join('');
  return `<div class="kid theme-${kid.theme} coll"><header class="kbar"><button class="back" data-act="kidback">‹ Mes missions</button><div class="kname"><b>Ma collection</b><span>${got+h} récompenses débloquées${h?` dont ${h} ${h>1?HONOR[kid.theme][1]:HONOR[kid.theme][0].toLowerCase()}`:''}</span></div>
  <div class="kpts"><b>${th.icon}${st.total}</b><span>${u1} au total</span></div></header>
- <div class="cgrid"><div class="ccol"><section class="cbox hero"><div class="bigav${avClass(kid,st.total)}">${avatar(kid,st.total)}</div><h2>${esc(kid.name)}</h2><span class="sub">${esc([kid.theme==='clan'?kid.av.warrior:kid.av.title,rk.name].filter(Boolean).join(' · '))}</span>
+ <div class="cgrid"><div class="ccol"><section class="cbox hero"><div class="bigav${avClass(kid,st.total)}" data-act="kpow" role="button" aria-label="Lancer mon pouvoir" style="cursor:pointer">${avatar(kid,st.total)}</div><h2>${esc(kid.name)}</h2><span class="sub">${esc([kid.theme==='clan'?kid.av.warrior:kid.av.title,rk.name].filter(Boolean).join(' · '))}</span>
  <button class="btn lite" data-act="avatar" data-id="${esc(kid.id)}">Couleurs et accessoires</button></section>
  <section class="cbox"><h3>Mes pouvoirs</h3><p class="sub">Touche un pouvoir pour l'équiper et le voir en action.</p>${pw('tick','Quand je coche une mission')}${pw('big','Quand je termine un moment')}${pw('idle','Animation de mon personnage')}</section>
  <section class="cbox"><h3>Mes cadres</h3>${pw('frame','Autour de mon personnage')}</section></div>
@@ -996,7 +1020,7 @@ function kidView(){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid);i
  const sub=[kid.theme==='clan'?kid.av.warrior:kid.av.title,rk.name].filter(Boolean).join(' · ');
  const HV=['D','E'].includes(TABSTYLE())?TABSTYLE():'';
  return `<div class="kid theme-${kid.theme}"><header class="kbar kbarK"><button class="back" data-act="home">‹ Retour</button>
- <button class="kav${avClass(kid,st.total)}" data-act="coll" aria-label="Ma collection">${avatar(kid,st.total)}<span class="kavtag">Collection</span></button>
+ <div class="kavw"><button class="kav${avClass(kid,st.total)}" data-act="kpow" aria-label="Lancer mon pouvoir">${avatar(kid,st.total)}</button><button class="kavtag" data-act="coll">Collection</button></div>
  <div class="kname"><div class="knrow"><b>${esc(kid.name)}</b><span class="kpin">${th.icon}<em>${st.month}</em><small>${th.unit}<br>en ${MOIS[+m.slice(5)-1]}</small></span></div><span>${esc(sub)}</span></div>${nextBar(kid,st)}
  ${HV?tabNav(kid,st,rk,di,HV):''}${HV==='E'?'':`<div class="kpts"><b>${th.icon}${st.month}</b><span>${th.unit} en ${MOIS[+m.slice(5)-1]}</span></div>`}</header>
  ${tierBar}${kidBody(kid,st,rk,di,momNav,main,cfg)}</div>`}
@@ -1207,6 +1231,9 @@ document.addEventListener('click',ev=>{S.last=Date.now();const b=ev.target.close
  case 'ktab':S.ktab=b.dataset.k;render();window.scrollTo(0,0);break;
  case 'mom':S.moment=b.dataset.m;render();break;
  case 'tick':tick(b,ev);break;
+ case 'kpow':{const k=cfg.kids.find(x=>x.id===S.kid);if(!k)break;const now=Date.now();if(now-(S.powT||0)<900)break;S.powT=now;
+  const r=b.getBoundingClientRect();b.classList.remove('kbump');void b.offsetWidth;b.classList.add('kbump');
+  if(equipped(k,'tick',stats(k.id).total))fxTick(k,b,r.left+r.width/2,r.top+r.height/2);break}
  case 'coll':go('coll');break;
  case 'kidback':go('kid');break;
  case 'equip':{const k=cfg.kids.find(x=>x.id===S.kid);if(!k)break;const type=b.dataset.type,id=b.dataset.id,r=b.getBoundingClientRect();
