@@ -363,6 +363,16 @@ body.shake .kid{animation:shake .6s}@keyframes shake{20%{transform:translate(-6p
 .tabs button{flex:none;padding:12px 14px;border-radius:14px 14px 0 0;font-weight:800;color:rgba(255,255,255,.75)}
 .tabs button.on{background:#f4f6f9;color:#14243a}
 .pbody{max-width:900px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.kban{display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font:600 15px/1.35 Nunito;color:var(--tx)}.kban>span{font-size:26px;line-height:1}.kban b{display:block;font:800 16px Nunito;margin-bottom:2px}
+.initbox.lock{border:2px dashed rgba(255,255,255,.35)}.initbox.lock p{margin-top:6px}
+.kban.mal{background:rgba(229,72,77,.16);border-color:rgba(229,72,77,.45)}.kban.mal b{display:inline;margin:0}
+.pzline{font:800 13px Nunito;color:#1f6f8b;background:#e6f4fa;border-radius:10px;padding:6px 10px;justify-self:start}
+.btn.warn{background:#c0392b}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kpi{background:#f4f6fa;border-radius:14px;padding:10px 6px;text-align:center}.kpi b{display:block;font:800 22px Fredoka;color:#14243a}.kpi span{font:700 12px Nunito;color:#5b6b80}.kpi em{display:block;font-style:normal;color:#c0392b}
+.chart{width:100%;height:120px}.chart text{font:700 6px Nunito;fill:#5b6b80}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font:700 12px Nunito;color:#5b6b80}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}.legend i.hz{background:repeating-linear-gradient(45deg,#eef2f7 0 2px,#b8c4d4 2px 3px)}
+.pc h3{font:800 14px Nunito;color:#14243a;margin:4px 0 -4px}
+.hb{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 46px;gap:8px;align-items:center;font:700 13px Nunito;color:#14243a}.hb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hb i{height:10px;border-radius:6px;background:#eef2f7;overflow:hidden}.hb em{display:block;height:100%;border-radius:6px}.hb b{text-align:right;font-weight:800}
 .pc{background:#fff;border-radius:20px;padding:16px;box-shadow:0 1px 3px rgba(20,36,58,.08);display:grid;gap:12px}
 .pc h2{font-size:21px;display:flex;align-items:center;gap:10px}
 .pc h2 svg{width:38px;height:38px}
@@ -884,20 +894,24 @@ function defaultConfig(n1,n2,pin){
   family:{title:'Objectif famille',reward:'Une sortie en famille au choix des enfants',target:800,start:today()}}}
 
 /* ================= calculs ================= */
+const PAUSE={vacances:['🌴','Vacances'],malade:['🤒','Malade'],autre:['⏸️','Pause']};
+function initLock(cfg,kid,T){if(cfg.initLock===false)return null;const y=addDays(T,-1),D=data();if(pauseOf(cfg,kid,y))return null;
+ if(!D.log.some(e=>e.kid===kid&&e.date<T&&counts(e)))return null;const di=dayInfo(cfg,D.idx,kid,y);return !di.sch||di.complete?null:di}
+const pauseOf=(cfg,kid,d)=>(cfg.pauses||[]).find(p=>p.kid===kid&&d>=p.from&&d<=p.to)||null;
 const scheduled=(cfg,kid,date)=>{const wd=parseD(date).getDay();return cfg.tasks.filter(t=>t.active!==false&&t.kid===kid&&t.moment!=='defi'&&(t.days||ALL).includes(wd))};
 const defis=(cfg,kid)=>cfg.tasks.filter(t=>t.active!==false&&t.kid===kid&&t.moment==='defi');
 function dayInfo(cfg,idx,kid,date){const ents=idx[kid+'|'+date]||[],ok=ents.filter(counts),done=new Set(ok.map(e=>e.task)),sch=scheduled(cfg,kid,date);
- let pts=ok.reduce((s,e)=>s+(+e.pts||0),0),bonus=0;const mom={};
+ let pts=ok.filter(e=>e.kind!=='malus').reduce((s,e)=>s+(+e.pts||0),0),mal=ok.filter(e=>e.kind==='malus').reduce((s,e)=>s+(+e.pts||0),0),bonus=0;const mom={};
  for(const m of MOMENTS){const ts=sch.filter(t=>t.moment===m);const d=ts.filter(t=>done.has(t.id)).length;mom[m]={n:ts.length,d};if(ts.length&&d===ts.length)bonus+=(+cfg.bonusMoment||0)}
- const nd=sch.filter(t=>done.has(t.id)).length;return {pts,bonus,sch:sch.length,nd,ninit:ok.filter(e=>e.kind==='init').length,complete:sch.length>0&&nd===sch.length,mom}}
+ const nd=sch.filter(t=>done.has(t.id)).length;return {pts,mal,bonus,sch:sch.length,nd,ninit:ok.filter(e=>e.kind==='init').length,complete:sch.length>0&&nd===sch.length,mom}}
 function stats(kid){const D=data();if(D.st[kid])return D.st[kid];const cfg=D.cfg,T=today();
  const mine=D.log.filter(e=>e.kid===kid&&counts(e));let first=T;for(const e of mine)if(e.date<first)first=e.date;
  let run=0,best=0,perfect=0,total=0;const months={},days={};
  for(let d=first;d<=T;d=addDays(d,1)){const di=dayInfo(cfg,D.idx,kid,d);let sb=0;
-  if(di.complete){run++;perfect++;if(run%7===0)sb=+cfg.bonusStreak||0}else if(di.sch&&d<T)run=0;
-  best=Math.max(best,run);const p=di.pts+di.bonus+sb;days[d]={...di,sb,total:p};months[monthOf(d)]=(months[monthOf(d)]||0)+p;total+=p}
+  const pz=pauseOf(cfg,kid,d);if(di.complete){run++;perfect++;if(run%7===0)sb=+cfg.bonusStreak||0}else if(di.sch&&d<T&&!pz)run=0;
+  best=Math.max(best,run);const p=di.pts+di.bonus+sb;days[d]={...di,sb,total:p,pause:pz?pz.why:''};months[monthOf(d)]=(months[monthOf(d)]||0)+p+di.mal;total+=p}
  let gold=0,plat=0;for(const k in months){const ti=tiersFor(cfg,k,kid);if(months[k]>=ti[2].pts)gold++;if(months[k]>=ti[3].pts)plat++}
- const r={total,run,best,perfect,days,months,month:months[monthOf(T)]||0,tasks:mine.filter(e=>e.kind==='task').length,defis:mine.filter(e=>e.kind==='defi').length,init:mine.filter(e=>e.kind==='init').length,maxMonth:Math.max(0,...Object.values(months)),gold,plat};
+ const r={total,run,best,perfect,days,months,month:Math.max(0,months[monthOf(T)]||0),tasks:mine.filter(e=>e.kind==='task').length,defis:mine.filter(e=>e.kind==='defi').length,init:mine.filter(e=>e.kind==='init').length,maxMonth:Math.max(0,...Object.values(months)),gold,plat};
  D.st[kid]=r;return r}
 function rankOf(kid,total){const R=THEMES[kid.theme].ranks;let i=0;R.forEach((r,j)=>{if(total>=r[1])i=j});return {i,name:R[i][0],next:R[i+1]||null,cur:R[i][1],count:R.length}}
 function monthMax(cfg,month,kid){let mx=0;const n=daysIn(month);for(let d=1;d<=n;d++){const ds=month+'-'+pad(d),sch=scheduled(cfg,kid,ds);mx+=sch.reduce((s,t)=>s+(+t.pts||0),0);for(const m of MOMENTS)if(sch.some(t=>t.moment===m))mx+=+cfg.bonusMoment||0}
@@ -1007,7 +1021,7 @@ function kidView(){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid);i
  <div class="tlabels">${tiers.map((t,i)=>`<div class="${st.month>=t.pts?'got':''}"><b>${t.n} · ${t.pts}</b>${sur?'Surprise !':esc(t.gift||'À découvrir')}</div>`).join('')}</div></div>`;
  const sch=scheduled(cfg,kid.id,T),mom=S.moment,inits=initsFor(cfg,kid.id);
  const momNav=`<nav class="moments">${MOMENTS.map(x=>{const mm=di.mom[x];return `<button class="mom ${x===mom?'on':''} ${mm.n&&mm.d===mm.n?'full':''}" data-act="mom" data-m="${x}"><b>${MLABEL[x]}</b><span>${mm.n?`${mm.d}/${mm.n} · ${esc(th.moments[x])}`:'Rien à faire'}</span></button>`}).join('')}
- <button class="mom initab ${mom==='init'?'on':''}" data-act="mom" data-m="init"><b>Initiatives</b><span>${di.ninit?di.ninit+" aujourd'hui · ":''}${esc(th.moments.init)}</span></button></nav>`;
+ <button class="mom initab ${mom==='init'?'on':''}" data-act="mom" data-m="init"><b>Initiatives</b><span>${initLock(cfg,kid.id,T)?'🔒 Verrouillées':`${di.ninit?di.ninit+" aujourd'hui · ":''}${esc(th.moments.init)}`}</span></button></nav>`;
  let main='';
  if(mom==='init')main=initView(kid,th,inits,T);
  else{const list=sch.filter(t=>t.moment===mom);
@@ -1017,6 +1031,10 @@ function kidView(){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid);i
     return `<section class="room"><h3><span class="ri">${esc(r.icon)}</span>${esc(r.label)}</h3>${groups[rid].map(t=>taskBtn(t,D.byId.get(`${T}_${kid.id}_${t.id}`),th)).join('')}</section>`}).join('')}</div>`}
   const df=defis(cfg,kid.id),wk=weekKey(T);
   if(df.length)main+=`<div class="defi"><h3>Défi de la semaine</h3><p>${esc(th.defiTxt)}</p>${df.map(t=>taskBtn(t,D.byId.get(`${wk}_${kid.id}_${t.id}`),th,true)).join('')}</div>`}
+ {const pz=pauseOf(cfg,kid.id,T),ml=[0,1,2].flatMap(i=>(D.idx[kid.id+'|'+addDays(T,-i)]||[]).filter(e=>e.kind==='malus'&&counts(e)));let top='';
+  if(pz&&mom!=='init'){const P=PAUSE[pz.why]||PAUSE.autre;top+=`<div class="kban"><span>${P[0]}</span><div><b>${pz.why==='malade'?'Repose-toi bien !':pz.why==='vacances'?'Bonnes vacances !':'Pause'}</b>${pz.to>T?` Jusqu'au ${esc(fmtDate(pz.to))}.`:''} Tes missions sont facultatives et ta série est protégée. Chaque mission faite te rapporte quand même des ${esc(th.unit)}.</div></div>`}
+  if(ml.length)top+=ml.map(e=>`<div class="kban mal"><span>⚠️</span><div><b>Malus ${e.pts} ${esc(th.unit)}</b>${e.date!==T?` (${esc(fmtDate(e.date))})`:''} : ${esc(e.label)}</div></div>`).join('');
+  main=top+main}
  const sub=[kid.theme==='clan'?kid.av.warrior:kid.av.title,rk.name].filter(Boolean).join(' · ');
  const HV=['D','E'].includes(TABSTYLE())?TABSTYLE():'';
  return `<div class="kid theme-${kid.theme}"><header class="kbar kbarK"><button class="back" data-act="home">‹ Retour</button>
@@ -1043,7 +1061,8 @@ function nextBar(kid,st){const nx=nextUnlock(kid.theme,st.total),pct=Math.round(
  return `<button class="nextrw" data-act="coll"><span>Prochaine récompense : <b>${esc(nx.u.name)}</b> · encore ${nx.u.at-st.total} ${THEMES[kid.theme].unit}</span><span class="meter"><i style="width:${pct}%"></i></span></button>`}
 function taskBtn(t,e,th,isDefi){const s=e&&e.status!=='cancelled'?e.status:'';const sub=s==='approved'?'Validé par les parents':s==='refused'?'À refaire, regarde bien !':s==='done'?'Bravo !':'';
  return `<button class="task ${s}" data-act="tick" data-t="${esc(t.id)}" ${isDefi?'data-defi="1"':''}><span class="ck">${I.check}</span><span class="lb">${esc(t.label)}${sub?`<small>${sub}</small>`:''}</span><span class="chip">+${+t.pts||0} ${th.icon}</span></button>`}
-function initView(kid,th,inits,T){const cfg=data().cfg,ents=(data().idx[kid.id+'|'+T]||[]).filter(e=>e.kind==='init'&&e.status!=='cancelled').sort((a,b)=>b.ts-a.ts);
+function initView(kid,th,inits,T){const LK=initLock(data().cfg,kid.id,T);if(LK)return `<div class="initbox lock"><h3>🔒 Initiatives verrouillées aujourd'hui</h3><p>Elles se débloquent quand <b>toutes</b> tes missions de la veille sont faites. Hier, tu en as fait <b>${LK.nd} sur ${LK.sch}</b>.</p><p>Termine toutes tes missions aujourd'hui, et demain tes initiatives seront ouvertes !</p></div>`;
+ const cfg=data().cfg,ents=(data().idx[kid.id+'|'+T]||[]).filter(e=>e.kind==='init'&&e.status!=='cancelled').sort((a,b)=>b.ts-a.ts);
  const cards=inits.map(i=>{const n=initCount(kid.id,i.id,T),mx=+i.max||1,full=n>=mx;
   return `<button class="init ${full?'full':''}" data-act="init" data-id="${esc(i.id)}" ${full?'aria-disabled="true"':''}><span class="ii">${esc(i.icon||'⭐')}</span><b>${esc(i.label)}</b><span class="chip">+${+i.pts||0} ${th.icon}</span><small>${full?'Maximum atteint aujourd\'hui':`Aujourd'hui : ${n}/${mx}`}</small></button>`}).join('');
  const st={done:'En attente des parents',approved:'Validé',refused:'Refusé'};
@@ -1067,8 +1086,8 @@ function worldParts(kid,st,rk){const th=THEMES[kid.theme],clan=kid.theme==='clan
  tro:`<div class="trophies"><div class="sub" style="margin-bottom:8px"><b>Trophées ${nbOn}/${BADGES.length}</b></div><div class="badges">${bdg}</div></div>`}}
 
 /* ================= espace parent ================= */
-const PTABS=[['today',"Aujourd'hui"],['history','Historique'],['tasks','Tâches'],['rewards','Récompenses'],['family','Famille'],['settings','Réglages']];
-function parentView(){const body={today:pToday,history:pHistory,tasks:pTasks,rewards:pRewards,family:pFamily,settings:pSettings}[S.ptab]();
+const PTABS=[['today',"Aujourd'hui"],['stats','Suivi'],['history','Historique'],['tasks','Tâches'],['rewards','Récompenses'],['family','Famille'],['settings','Réglages']];
+function parentView(){const body={today:pToday,stats:pStats,history:pHistory,tasks:pTasks,rewards:pRewards,family:pFamily,settings:pSettings}[S.ptab]();
  return `<div class="par"><div class="ptop"><div class="row"><h1>Espace parent</h1><button class="btn lite sm" data-act="home">Quitter</button></div>
  <div class="tabs">${PTABS.map(([k,l])=>`<button class="${S.ptab===k?'on':''}" data-act="ptab" data-k="${k}">${l}</button>`).join('')}</div></div><div class="pbody">${body}</div></div>`}
 const stLabel={done:'Coché',approved:'Validé',refused:'Refusé'};
@@ -1082,14 +1101,63 @@ function pToday(){const D=data(),cfg=D.cfg,d=S.pdate;
   if(ini.length){rows.push('<h3>Initiatives</h3>');ini.forEach(e=>rows.push(pEntry(e)))}
   const bon=(D.idx[k.id+'|'+d]||[]).filter(e=>e.kind==='bonus'&&e.status!=='cancelled');
   if(bon.length){rows.push('<h3>Bonus</h3>');bon.forEach(e=>rows.push(`<div class="lrow"><div class="t">${esc(e.label)}<small>+${e.pts}</small></div><button class="ab n" data-act="pset" data-id="${esc(e.id)}" data-s="cancelled" aria-label="Retirer">✕</button></div>`))}
-  const todo=(D.idx[k.id+'|'+d]||[]).filter(e=>e.status==='done').length;
-  return `<div class="pc"><h2>${avatar(k)}${esc(k.name)}</h2><div class="muted">${day.nd}/${day.sch} missions · ${day.total??(day.pts+day.bonus)} ${THEMES[k.theme].unit} ce jour · série ${st.run} j</div>
+  const mal=(D.idx[k.id+'|'+d]||[]).filter(e=>e.kind==='malus'&&e.status!=='cancelled');
+  if(mal.length){rows.push('<h3>Malus</h3>');mal.forEach(e=>rows.push(`<div class="lrow"><div class="t">${esc(e.label)}<small style="color:#c0392b">${e.pts}</small></div><button class="ab n" data-act="pset" data-id="${esc(e.id)}" data-s="cancelled" aria-label="Retirer">✕</button></div>`))}
+  const pz=pauseOf(cfg,k.id,d),todo=(D.idx[k.id+'|'+d]||[]).filter(e=>e.status==='done').length;
+  return `<div class="pc"><h2>${avatar(k)}${esc(k.name)}</h2><div class="muted">${day.nd}/${day.sch} missions · ${day.total??(day.pts+day.bonus)} ${THEMES[k.theme].unit} ce jour · série ${st.run} j</div>${pz?`<div class="pzline">${(PAUSE[pz.why]||PAUSE.autre)[0]} ${(PAUSE[pz.why]||PAUSE.autre)[1]} jusqu'au ${esc(fmtDate(pz.to))} · série protégée</div>`:''}
   ${todo?`<div class="btns"><button class="btn ok sm" data-act="pall" data-k="${esc(k.id)}">Tout valider (${todo})</button></div>`:''}${rows.join('')||'<div class="muted">Aucune mission ce jour.</div>'}</div>`}).join('');
  return `<div class="pc"><div class="nav"><button class="btn lite sm" data-act="pday" data-d="-1">‹</button><b>${esc(fmtDate(d))}</b><button class="btn lite sm" data-act="pday" data-d="1" ${d>=today()?'disabled style="opacity:.4"':''}>›</button></div></div>
  ${cards}<div class="pc"><h2>Donner un bonus</h2><div class="muted">Pour un effort que la liste ne prévoit pas. Il s'ajoute au jour affiché.</div>
  <div class="grid2"><label class="fld">Enfant<select id="b-kid">${cfg.kids.map(k=>`<option value="${esc(k.id)}">${esc(k.name)}</option>`).join('')}</select></label><label class="fld">Points<input id="b-pts" type="number" min="1" max="50" value="3"></label></div>
  <label class="fld">Pourquoi<input id="b-why" placeholder="ex. A aidé son frère sans qu'on lui demande"></label><button class="btn" data-act="bonus">Ajouter le bonus</button></div>
+ <div class="pc"><h2>Donner un malus</h2><div class="muted">Retire des points du mois (paliers et cadeau). Le grade, la collection et l'objectif famille ne bougent pas. L'enfant voit le malus et sa raison pendant 3 jours.</div>
+ <div class="grid2"><label class="fld">Enfant<select id="m-kid">${cfg.kids.map(k=>`<option value="${esc(k.id)}">${esc(k.name)}</option>`).join('')}</select></label><label class="fld">Points retirés<input id="m-pts" type="number" min="1" max="50" value="3"></label></div>
+ <label class="fld">Pourquoi (obligatoire)<input id="m-why" placeholder="ex. A refusé de ranger sa chambre"></label><button class="btn warn" data-act="malus">Retirer les points</button></div>
+ ${pausesCard(cfg)}
  <div class="sync" style="color:#5b6b80">${esc(syncLabel())}</div>`}
+function pausesCard(cfg){const T=today(),L=(cfg.pauses||[]).filter(p=>p.to>=T).sort((a,b)=>a.from<b.from?-1:1);
+ return `<div class="pc"><h2>Vacances ou maladie</h2><div class="muted">Pendant une pause, les missions deviennent facultatives : la série n'est pas cassée, et chaque mission faite rapporte quand même ses points.</div>
+ <div class="btns">${cfg.kids.map(k=>`<button class="btn lite sm" data-act="pzsick" data-k="${esc(k.id)}">🤒 ${esc(k.name)} malade aujourd'hui</button>`).join('')}</div>
+ <div class="grid2"><label class="fld">Enfant<select id="pz-kid"><option value="*">Tous les enfants</option>${cfg.kids.map(k=>`<option value="${esc(k.id)}">${esc(k.name)}</option>`).join('')}</select></label>
+ <label class="fld">Motif<select id="pz-why">${Object.entries(PAUSE).map(([k,v])=>`<option value="${k}">${v[0]} ${v[1]}</option>`).join('')}</select></label>
+ <label class="fld">Du<input id="pz-from" type="date" value="${T}"></label><label class="fld">Au (inclus)<input id="pz-to" type="date" value="${addDays(T,6)}"></label></div>
+ <button class="btn" data-act="pzadd">Ajouter la pause</button>
+ ${L.length?L.map(p=>{const k=cfg.kids.find(x=>x.id===p.kid),P=PAUSE[p.why]||PAUSE.autre;return `<div class="lrow"><div class="t">${P[0]} ${esc(k?k.name:'?')} · ${P[1]}<small>du ${esc(fmtDate(p.from))} au ${esc(fmtDate(p.to))}${p.from<=T?' · en cours':''}</small></div><button class="ab g" data-act="pzdel" data-id="${esc(p.id)}" aria-label="Supprimer la pause" title="Supprimer">🗑</button></div>`}).join(''):'<div class="muted">Aucune pause en cours ou à venir.</div>'}</div>`}
+function pStats(){const D=data(),cfg=D.cfg,T=today(),per=S.sper||'7';
+ const from=per==='7'?addDays(T,-6):per==='30'?addDays(T,-29):monthOf(T)+'-01',days=[];for(let d=from;d<=T;d=addDays(d,1))days.push(d);
+ const pc=(a,b)=>b?Math.round(a/b*100):null,col=r=>r===null?'#d5dde8':r>=.8?'#2e9e5b':r>=.5?'#f2a93b':'#e5484d';
+ const hb=(label,a,b)=>{const r=b?a/b:null;return `<div class="hb"><span>${label}</span><i><em style="width:${r===null?0:Math.round(r*100)}%;background:${col(r)}"></em></i><b>${r===null?'·':Math.round(r*100)+' %'}</b></div>`};
+ const cards=cfg.kids.map(k=>{const st=stats(k.id),u=THEMES[k.theme].unit;let sch=0,nd=0,pts=0,mal=0,perfect=0,paused=0,ref=0,pend=0;const byT={},byM={},byR={},refT={};
+  const bars=days.map(d=>{const di=st.days[d]||{...dayInfo(cfg,D.idx,k.id,d),sb:0},pz=pauseOf(cfg,k.id,d),ents=D.idx[k.id+'|'+d]||[];
+   ents.forEach(e=>{if(e.status==='refused'){ref++;refT[e.label]=(refT[e.label]||0)+1}if(e.status==='done')pend++});
+   pts+=di.pts+di.bonus+(di.sb||0)+(di.mal||0);mal+=di.mal||0;if(di.complete)perfect++;
+   if(pz){paused++;return {d,pz:1,r:null}}
+   if(d<T){sch+=di.sch;nd+=di.nd;const done=new Set(ents.filter(counts).map(e=>e.task));
+    scheduled(cfg,k.id,d).forEach(t=>{const h=done.has(t.id),o=byT[t.id]||(byT[t.id]={t,n:0,d:0});o.n++;if(h)o.d++;const m=byM[t.moment]||(byM[t.moment]=[0,0]);m[1]++;if(h)m[0]++;const r=byR[t.room]||(byR[t.room]=[0,0]);r[1]++;if(h)r[0]++})}
+   return {d,r:di.sch?di.nd/di.sch:null,today:d===T,c:di.complete}});
+  const n=bars.length,W=Math.max(6,Math.min(28,300/n)),svgW=n*W;
+  const chart=`<svg class="chart" viewBox="0 0 ${svgW} 74" preserveAspectRatio="none" role="img" aria-label="Missions faites par jour"><line x1="0" y1="10" x2="${svgW}" y2="10" stroke="#e6ebf2" stroke-dasharray="2 2"/><line x1="0" y1="60" x2="${svgW}" y2="60" stroke="#cfd8e3"/>
+   ${bars.map((b,i)=>{const x=i*W+W*.15,w=W*.7;if(b.pz)return `<rect x="${x}" y="10" width="${w}" height="50" rx="2" fill="url(#hatch)"/>`;const h=b.r===null?2:Math.max(2,b.r*50);return `<rect x="${x}" y="${60-h}" width="${w}" height="${h}" rx="2" fill="${b.r===null?'#d5dde8':col(b.r)}" opacity="${b.today?.45:1}"/>${b.c?`<circle cx="${x+w/2}" cy="${54-h}" r="${Math.min(3,W*.18)}" fill="#f2b134"/>`:''}`}).join('')}
+   ${bars.map((b,i)=>{const dd=parseD(b.d),show=n<=10||dd.getDate()===1||i%5===0||b.today;return show?`<text x="${i*W+W/2}" y="71" text-anchor="middle">${n<=10?JOURS[dd.getDay()].slice(0,2)+' '+dd.getDate():dd.getDate()}</text>`:''}).join('')}
+   <defs><pattern id="hatch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#eef2f7"/><line x1="0" y1="0" x2="0" y2="4" stroke="#b8c4d4" stroke-width="1.4"/></pattern></defs></svg>`;
+  const weak=Object.values(byT).filter(o=>o.n>=2&&o.d<o.n).sort((a,b)=>a.d/a.n-b.d/b.n||b.n-a.n).slice(0,4);
+  const refs=Object.entries(refT).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const rate=pc(nd,sch);
+  return `<div class="pc"><h2>${avatar(k)}${esc(k.name)}</h2>
+  <div class="kpis"><div class="kpi"><b>${pts}</b><span>${esc(u)}${mal?` <em>dont ${mal} malus</em>`:''}</span></div>
+  <div class="kpi"><b style="color:${col(rate===null?null:rate/100)}">${rate===null?'·':rate+' %'}</b><span>missions faites</span></div>
+  <div class="kpi"><b>${perfect}</b><span>jour${perfect>1?'s':''} parfait${perfect>1?'s':''}</span></div>
+  <div class="kpi"><b>${st.run} j</b><span>série en cours</span></div>
+  <div class="kpi"><b>${pend}</b><span>à valider</span></div>
+  <div class="kpi"><b>${ref}</b><span>refusée${ref>1?'s':''}</span></div></div>
+  ${chart}<div class="legend"><span><i style="background:#2e9e5b"></i>80 % et +</span><span><i style="background:#f2a93b"></i>50 à 79 %</span><span><i style="background:#e5484d"></i>moins de 50 %</span><span><i class="hz"></i>pause</span><span><i style="background:#f2b134;border-radius:50%"></i>parfait</span></div>
+  ${paused?`<div class="muted">${paused} jour${paused>1?'s':''} de pause, exclu${paused>1?'s':''} des taux.</div>`:''}
+  <h3>Par moment</h3>${MOMENTS.filter(m=>byM[m]).map(m=>hb(MLABEL[m],byM[m][0],byM[m][1])).join('')||'<div class="muted">Pas encore de jour complet sur la période.</div>'}
+  <h3>Par pièce</h3>${cfg.rooms.filter(r=>byR[r.id]).map(r=>hb(esc(r.icon)+' '+esc(r.label),byR[r.id][0],byR[r.id][1])).join('')||'<div class="muted">·</div>'}
+  <h3>Missions qui coincent</h3>${weak.length?weak.map(o=>hb(esc(o.t.label),o.d,o.n)).join(''):'<div class="muted">Aucune : tout est fait régulièrement.</div>'}
+  ${refs.length?`<h3>Le plus souvent refusées</h3>${refs.map(([l,c])=>`<div class="lrow"><div class="t">${esc(l)}</div><span class="st refused">${c} fois</span></div>`).join('')}`:''}</div>`}).join('');
+ return `<div class="pc"><div class="seg">${[['7','7 jours'],['30','30 jours'],['m','Ce mois']].map(([v,l])=>`<button class="${per===v?'on':''}" data-act="sper" data-v="${v}">${l}</button>`).join('')}</div>
+ <div class="muted">Les taux comptent les jours terminés (pas aujourd'hui) et excluent les jours de pause.</div></div>${cards}`}
 function pEntry(e){const s=e.status,id=esc(e.id);
  const acts=(s!=='approved'?`<button class="ab y" data-act="pset" data-id="${id}" data-s="approved" aria-label="Valider">✓</button>`:'')+(s!=='refused'?`<button class="ab n" data-act="pset" data-id="${id}" data-s="refused" aria-label="Refuser">✕</button>`:'');
  return `<div class="lrow"><div class="t">${esc(e.label)}<small>${e.pts} pt${e.pts>1?'s':''}${e.task==='autre'?' · initiative libre':''}</small></div><span class="st ${s}">${stLabel[s]||''}</span>${acts}<button class="ab g" data-act="pset" data-id="${id}" data-s="cancelled" aria-label="Supprimer" title="Supprimer">🗑</button></div>`}
@@ -1101,9 +1169,9 @@ function pRow(e,t,k,d,id,kind){const s=e&&e.status!=='cancelled'?e.status:'';con
  const r=data().cfg.rooms.find(x=>x.id===t.room);
  return `<div class="lrow"><div class="t">${esc(t.label)}<small>${esc(r?r.icon+' '+r.label:'')} · ${t.pts} pt${t.pts>1?'s':''}</small></div><span class="st ${s}">${s?stLabel[s]:'Pas fait'}</span>${acts}${rz}</div>`}
 function pHistory(){const D=data(),cfg=D.cfg,m=S.pmonth,T=today();
- const cards=cfg.kids.map(k=>{const st=stats(k.id),tot=st.months[m]||0,ti=tiersFor(cfg,m,k.id);let rows='';const n=daysIn(m);
+ const cards=cfg.kids.map(k=>{const st=stats(k.id),tot=Math.max(0,st.months[m]||0),ti=tiersFor(cfg,m,k.id);let rows='';const n=daysIn(m);
   for(let i=n;i>=1;i--){const d=m+'-'+pad(i);if(d>T)continue;const x=st.days[d]||dayInfo(cfg,D.idx,k.id,d);const tt=x.total??(x.pts+x.bonus);
-   rows+=`<tr><td>${esc(JOURS[parseD(d).getDay()].slice(0,3))} ${i}</td><td class="n">${x.nd}/${x.sch}</td><td class="n">${tt}</td><td>${x.complete?'Parfait':''}${x.sb?' +série':''}</td></tr>`}
+   rows+=`<tr><td>${esc(JOURS[parseD(d).getDay()].slice(0,3))} ${i}</td><td class="n">${x.nd}/${x.sch}</td><td class="n">${tt}</td><td>${x.complete?'Parfait':''}${x.sb?' +série':''}${x.pause?' '+(PAUSE[x.pause]||PAUSE.autre)[0]:''}${x.mal?` <span style="color:#c0392b">${x.mal}</span>`:''}</td></tr>`}
   return `<div class="pc"><h2>${avatar(k)}${esc(k.name)} · ${tot} pts</h2><div class="tierline">${ti.map(t=>`<span class="${tot>=t.pts?'on':''}">${t.n} ${t.pts}${t.gift?' · '+esc(t.gift):''}</span>`).join('')}</div>
   <div class="muted">Total depuis le début : ${st.total} · meilleure série : ${st.best} j · défis réussis : ${st.defis}</div>
   ${rows?`<table><thead><tr><th>Jour</th><th class="n">Missions</th><th class="n">Points</th><th></th></tr></thead><tbody>${rows}</tbody></table>`:'<div class="muted">Pas encore de données ce mois-ci.</div>'}</div>`}).join('');
@@ -1114,6 +1182,7 @@ function pTasks(){const cfg=data().cfg,kid=S.pkid||cfg.kids[0].id;
   <button class="btn lite sm" data-act="tnew" data-m="${m}">+ Ajouter</button></div>`}).join('');
  return `<div class="pc"><div class="seg">${cfg.kids.map(k=>`<button class="${k.id===kid?'on':''}" data-act="pkid" data-k="${esc(k.id)}">${esc(k.name)}</button>`).join('')}</div></div>${sec}
  <div class="pc"><h2>Initiatives</h2><div class="muted">Proposées à tous les enfants, à tout moment. Le maximum par jour évite qu'on coche dix fois la même chose.</div>
+ <label style="display:flex;gap:10px;align-items:flex-start;font-weight:800"><input type="checkbox" data-act="ilock" style="width:22px;height:22px;flex:none" ${cfg.initLock!==false?'checked':''}><span>Débloquer les initiatives seulement si toutes les missions de la veille sont faites<small style="display:block;font-weight:600;color:#5b6b80">Les jours de pause et les jours sans mission ne bloquent pas.</small></span></label>
  ${(cfg.initiatives||[]).map(i=>`<div class="lrow"><div class="t" style="${i.active===false?'opacity:.45':''}">${esc((i.icon||'')+' '+i.label)}<small>${i.pts} pt${i.pts>1?'s':''} · max ${i.max||1} par jour${i.kids&&i.kids.length?' · '+esc(i.kids.map(id=>(cfg.kids.find(k=>k.id===id)||{}).name).join(', ')):''}${i.active===false?' · en pause':''}</small></div><button class="btn lite sm" data-act="iedit" data-id="${esc(i.id)}">Modifier</button><button class="ab n" data-act="idelrow" data-id="${esc(i.id)}" aria-label="Supprimer" title="Supprimer">${S.confirm==='i'+i.id?'OK ?':'🗑'}</button></div>`).join('')}
  <div class="btns"><button class="btn lite sm" data-act="inew">+ Ajouter</button></div>
  <label class="fld">Points pour une « autre initiative » écrite par l'enfant<input id="i-other" type="number" min="0" max="20" value="${+cfg.initOther||2}"></label><button class="btn sm" data-act="iother">Enregistrer</button></div>
@@ -1241,12 +1310,12 @@ document.addEventListener('click',ev=>{S.last=Date.now();const b=ev.target.close
   if(id!=='none'&&(type==='tick'||type==='big'))setTimeout(()=>fxPreview(data().cfg.kids.find(x=>x.id===k.id),type,id,r.left+r.width/2,r.top+r.height/2),60);break}
  case 'cerplay':{const M=S.modal,k=cfg.kids.find(x=>x.id===M.kid),u=M.items[M.i];fxPreview(k,u.type,u.id,innerWidth/2,innerHeight/2);break}
  case 'cernext':{const M=S.modal;if(M.i<M.items.length-1){M.i++;sound('ok');renderModal()}else{S.modal=null;render()}break}
- case 'init':{const kid=cfg.kids.find(k=>k.id===S.kid),it=(cfg.initiatives||[]).find(x=>x.id===b.dataset.id),T=today();if(!kid||!it)break;
+ case 'init':{const kid=cfg.kids.find(k=>k.id===S.kid),it=(cfg.initiatives||[]).find(x=>x.id===b.dataset.id),T=today();if(!kid||!it)break;if(initLock(cfg,kid.id,T)){render();break}
   if(initCount(kid.id,it.id,T)>=(+it.max||1))return toast('Déjà fait le maximum aujourd\'hui. Bravo !');
   commit({t:'log',e:logEntry('i_'+uid(),kid.id,it.id,T,'init','done',(it.icon?it.icon+' ':'')+it.label,it.pts)});
   floatTxt(ev.clientX||200,ev.clientY||200,'+'+it.pts);fxTick(kid,b,ev.clientX||200,ev.clientY||200);sound('big');toast(THEMES[kid.theme].initMsg);render();break}
- case 'initother':S.modal={type:'initother'};renderModal();setTimeout(()=>{const i=$('#io-txt');if(i)i.focus()},50);break;
- case 'iosave':{const txt=val('io-txt'),kid=cfg.kids.find(k=>k.id===S.kid);if(!txt)return toast('Écris ce que tu as fait');if(!kid)break;
+ case 'initother':if(initLock(cfg,S.kid,today()))break;S.modal={type:'initother'};renderModal();setTimeout(()=>{const i=$('#io-txt');if(i)i.focus()},50);break;
+ case 'iosave':{const txt=val('io-txt'),kid=cfg.kids.find(k=>k.id===S.kid);if(!txt)return toast('Écris ce que tu as fait');if(!kid)break;if(initLock(cfg,kid.id,today())){S.modal=null;renderModal();render();break}
   commit({t:'log',e:logEntry('i_'+uid(),kid.id,'autre',today(),'init','done','✏️ '+txt,+cfg.initOther||2)});S.modal=null;sound('big');confetti(kid.theme);toast(THEMES[kid.theme].initMsg);render();break}
  case 'initundo':{const e=D.byId.get(b.dataset.id);if(e&&e.status==='done'){commit({t:'log',e:{...e,status:'cancelled',ts:Date.now()}});sound('undo')}render();break}
  case 'iedit':{const t=(cfg.initiatives||[]).find(x=>x.id===b.dataset.id);S.modal={type:'init',t:clone(t),isNew:false};renderModal();break}
@@ -1269,6 +1338,14 @@ document.addEventListener('click',ev=>{S.last=Date.now();const b=ev.target.close
  case 'pmark':{const t=cfg.tasks.find(x=>x.id===b.dataset.t);if(t)commit({t:'log',e:logEntry(b.dataset.id,b.dataset.k,t.id,S.pdate,b.dataset.kind,'approved',t.label,t.pts)});render();break}
  case 'pall':(D.idx[b.dataset.k+'|'+S.pdate]||[]).filter(e=>e.status==='done').forEach(e=>commit({t:'log',e:{...e,status:'approved',ts:Date.now()}}));
   {const wk=weekKey(S.pdate);D.log.filter(e=>e.kid===b.dataset.k&&e.kind==='defi'&&e.status==='done'&&e.id.startsWith(wk)&&e.date===S.pdate).forEach(e=>commit({t:'log',e:{...e,status:'approved',ts:Date.now()}}))}render();break;
+ case 'malus':{const p=Math.round(+val('m-pts')),why=val('m-why').trim();if(!(p>0))return toast('Indique un nombre de points positif');if(!why)return toast('Indique la raison du malus');
+  commit({t:'log',e:logEntry('m_'+uid(),val('m-kid'),'malus',S.pdate,'malus','approved',why,-p)});toast('Malus ajouté');render();break}
+ case 'pzsick':{const k=b.dataset.k,T=today();saveCfg(c=>{(c.pauses||(c.pauses=[])).push({id:uid(),kid:k,why:'malade',from:T,to:T})},'Pause ajoutée');render();break}
+ case 'pzadd':{const f=val('pz-from'),t=val('pz-to'),w=val('pz-why'),k=val('pz-kid');if(!f||!t)return toast('Indique les deux dates');if(t<f)return toast('La date de fin est avant le début');
+  const ks=k==='*'?data().cfg.kids.map(x=>x.id):[k];saveCfg(c=>{c.pauses=c.pauses||[];ks.forEach(id=>c.pauses.push({id:uid(),kid:id,why:w,from:f,to:t}))},'Pause ajoutée');render();break}
+ case 'pzdel':{const id=b.dataset.id;saveCfg(c=>{c.pauses=(c.pauses||[]).filter(p=>p.id!==id)},'Pause supprimée');render();break}
+ case 'ilock':saveCfg(c=>{c.initLock=c.initLock===false});render();break;
+ case 'sper':S.sper=b.dataset.v;render();break;
  case 'bonus':{const p=Math.round(+val('b-pts'));if(!(p>0))return toast('Indique un nombre de points positif');const k=val('b-kid');
   commit({t:'log',e:logEntry('b_'+uid(),k,'bonus',S.pdate,'bonus','approved',val('b-why')||'Bonus parent',p)});toast('Bonus ajouté');render();break}
  case 'tedit':{const t=cfg.tasks.find(x=>x.id===b.dataset.id);S.modal={type:'task',t:clone(t),isNew:false};renderModal();break}
