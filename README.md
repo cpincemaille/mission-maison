@@ -57,12 +57,17 @@ Tu peux aussi consulter l'onglet **Journal** du Google Sheet. Chaque tâche coch
 ## Fonctionnement
 
 **Pour les enfants**
-- Chaque enfant choisit son profil, puis le moment de la journée : matin, après l'école ou soir.
-- Son écran a deux onglets, dans l'en-tête : **Mes missions** (pour cocher) et **Ma progression** (décor, grade, série, prochaines récompenses, trophées). Les points du mois sont à côté du prénom, et la jauge des paliers reste toujours visible.
+- L'accueil montre les deux cartes personnages, avec le rang et les points du mois sur deux lignes.
+- Chaque enfant touche sa carte et arrive sur **son espace** :
+  - en haut, une phrase d'action (« Encore 2 missions pour finir ton matin ! », ou les points qui manquent pour le prochain palier) ;
+  - à gauche, son avatar en grand, son rang et la prochaine récompense de son univers (points cumulés) ;
+  - à droite, uniquement le mois : points, barre des 4 paliers avec les cadeaux, tuiles Grade, Trophées, Série (flamme) et Pouvoir (bouton « Essayer »), objectif famille ;
+  - deux grands boutons : **Cocher ce que j'ai fait** (il indique le moment en cours, par exemple « Cocher mon matin · 2/5 ») et **Mon univers** (décor, grade, série, trophées).
+- L'écran de cochage est organisé par moments : matin, après l'école, soir, **Défi** et **Initiatives**. Une mini barre des paliers se remplit dans l'en-tête. Quand un moment est terminé, l'enfant revient seul à son espace, avec une animation des points.
 - Les tâches sont rangées par pièce. Chaque tâche cochée rapporte des points : des proies pour le Clan, des engrenages pour le Labo d'inventions.
 - Un moment complet donne un bonus. Sept jours parfaits d'affilée donnent un bonus de série.
 - Le défi de la semaine rapporte plus de points.
-- **Initiatives** : un 4e onglet regroupe les coups de main spontanés (plier le linge des autres, débarrasser, passer le balai…).
+- **Initiatives** : un bouton dédié regroupe les coups de main spontanés (plier le linge des autres, débarrasser, passer le balai…).
   - Chaque initiative a un maximum par jour, réglable.
   - L'enfant peut aussi écrire une « autre initiative ». Tu la valides ou tu la refuses.
 - **15 rangs par univers**, prévus pour environ un an (sur une base d'une dizaine de tâches par jour, soit environ 400 points par mois) :
@@ -74,20 +79,34 @@ Tu peux aussi consulter l'onglet **Journal** du Google Sheet. Chaque tâche coch
 - **Machines** : 8 machines à construire pièce par pièce. Chacune coûte plus cher que la précédente. Ensuite viennent des versions dorées.
 - **Chemin des récompenses** : 72 récompenses par univers (rangs, accessoires, décors, pouvoirs, animations, cadres), puis des distinctions sans fin tous les 400 points (environ une par mois). Le rythme est rapide au début (18 récompenses le premier mois), puis une nouveauté tous les 10 à 12 jours environ à partir du 4e mois.
 - **Cérémonie** : chaque déblocage lance un écran de célébration animé sur la tablette.
-- **Pouvoirs animés**, que l'enfant équipe dans « Ma collection » (il touche son avatar pour l'ouvrir) :
+- **Pouvoirs animés**, que l'enfant équipe dans « Ma collection » (bouton sous son avatar ou « Prochaine récompense ») :
   - un effet quand il coche une mission (feuilles, griffures, lucioles… ou étincelles, laser, éclair…) ;
   - un effet quand il termine un moment (rugissement, tornade, esprit du clan… ou turbo, robot, fusée, portail…) ;
   - une animation de l'avatar et un cadre.
+  - Essayer un pouvoir (bouton « Essayer », toucher son avatar, ou l'équiper dans la collection) le déclenche sur **tout l'écran**.
+  - Dans la collection et l'éditeur d'avatar, le personnage reste visible pendant le défilement, et l'écran ne remonte plus après un changement.
 - **Barre « Prochaine récompense »** sous le prénom : elle montre toujours le prochain objectif proche.
 - **15 trophées**, de faciles à très longs (série de 100 jours, mille missions…).
 - **4 paliers par mois** : Bronze (4), Argent (3), Or (2), Platine (1). Toi seul fixes les seuils et les cadeaux. Tu peux les garder secrets (« Surprise ! »).
-- Une barre **Objectif famille** additionne les points des enfants. Tu fixes l'objectif, le seuil et la date de départ.
+- Une barre **Objectif famille** additionne les points du mois de tous les enfants. Elle repart à zéro le 1er de chaque mois. Tu fixes le nom, la récompense et le seuil mensuel.
+- **Compagnons** (onglet Famille, section Compagnons) :
+  - un enfant gagne un compagnon quand il atteint le palier choisi du mois (Or par défaut) et, si tu le demandes, l'objectif famille du mois ;
+  - il le choisit dans « Ma collection » parmi 4 (Clan : chaton apprenti, corbeau messager, hérisson, écureuil roux ; Labo : perroquet, souris à lunettes, chat de labo, chouette savante) et peut en changer ;
+  - le compagnon apparaît à côté de son avatar, partout dans l'application ;
+  - à partir du 15 du mois, si le palier de départ n'est pas atteint, son espace l'avertit ;
+  - si un mois terminé n'atteint pas le palier de départ (Bronze par défaut, réglable, ou « Jamais »), le compagnon part pour de bon. Il faut le regagner avec la même règle.
+
+- **Personnalisation libre** (dans « Couleurs et accessoires ») : en plus des couleurs, le chat peut changer d'oreilles, de longueur de poil, de marque blanche, de couleur de rayures, d'yeux vairons, de nez et d'expression ; l'inventeur, de coiffure, de couleur d'yeux, de taches de rousseur, de lunettes de vue, de couleur de tenue, de motif de t-shirt, d'expression et de pansement. Chaque option a une position par défaut.
 
 **Pour toi (espace parent, protégé par un code)**
 - **Aujourd'hui** : valider, refuser ou cocher une tâche à la place d'un enfant. Donner un bonus ponctuel.
   - Une tâche refusée apparaît en pointillé rouge « À refaire » chez l'enfant et ne compte plus.
+  - **Malus** : retire des points du mois (paliers et cadeau), avec une raison obligatoire que l'enfant voit pendant 3 jours. Le grade, la collection et l'objectif famille ne bougent pas.
+  - **Vacances ou maladie** : une pause par enfant, sur une période ou en un clic pour aujourd'hui. Les missions deviennent facultatives, la série n'est pas cassée, et les jours de pause sont exclus des taux de suivi.
+- **Suivi** : tableau de bord sur 7 jours, 30 jours ou le mois. Points, taux de missions faites, jours parfaits, série, missions à valider et non réalisées, graphique jour par jour, taux par moment et par pièce, missions qui coincent. Les jours avant la date de début du jeu (réglable en haut de l'onglet) sont ignorés.
 - **Historique** : les points jour par jour, les paliers atteints, la meilleure série.
 - **Tâches** : ajouter, modifier, mettre en pause ou supprimer des tâches. Régler les jours. Gérer les pièces et la liste des initiatives (points, maximum par jour, enfants concernés).
+  - Par défaut, les initiatives ne s'ouvrent que si toutes les missions de la veille sont faites (les jours de pause ne bloquent pas). Une case à cocher dans le bloc Initiatives désactive cette règle.
 - **Récompenses** : seuils et cadeaux par mois. Le bouton « Proposer des seuils » les calcule à partir du maximum possible du mois.
 - **Famille** : objectif commun et valeur des bonus automatiques.
 - **Réglages** : prénoms, univers, code, sons, lien pour ton téléphone, sauvegarde et restauration.

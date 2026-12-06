@@ -180,7 +180,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .nextrw{display:grid;gap:5px;margin-top:6px;text-align:left;width:min(560px,100%)}
 .nextrw>span:first-child{font-size:14px;color:var(--soft);font-weight:700}.nextrw b{font:800 14px Nunito;display:inline;color:var(--tx)}
 .nextrw .meter{height:10px;background:rgba(0,0,0,.3)}.nextrw .meter i{background:linear-gradient(90deg,var(--acc2),var(--acc))}
-.unlock{display:grid;gap:6px;text-align:left;width:100%}.unlock em{font-style:normal;color:var(--acc);font-weight:800;font-size:14px}
+.unlock{display:grid;gap:6px;text-align:left;width:100%}.unlock em{font-style:normal;color:var(--acc);font-weight:800;font-size:14px}.unlock .more{font:800 20px/8px Nunito;color:var(--soft);padding-left:12px;font-style:normal}.medal{flex:none;width:84px;height:100px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}.prog .pside{display:flex;flex-direction:column;gap:12px}.prog .pside .unlock{flex:1;align-content:center;gap:10px}.unlock .soon{gap:4px;padding:12px 14px}.unlock .soon b{font:700 20px Fredoka}.unlock .soon small{font-size:13px}.unlock .soon .meter{margin-top:4px}
 .soon{display:flex;flex-direction:column;background:rgba(0,0,0,.18);border-radius:12px;padding:7px 10px}.soon b{color:var(--tx);font-size:15px}.soon small{font-size:12px}
 .bigav{width:180px;height:180px;border-radius:40px;padding:10px;margin:0 auto;background:rgba(0,0,0,.2);position:relative;isolation:isolate}
 .box .bigav{background:#e9eef5}
@@ -196,7 +196,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .fr-plan{box-shadow:0 0 0 4px #5aa9e6,0 0 0 8px #0d3b66;outline:2px dashed #bfe3ff;outline-offset:2px}
 .fr-neon{animation:neon 1.6s ease-in-out infinite}
 @keyframes neon{0%,100%{box-shadow:0 0 0 4px #ff4fd8,0 0 18px 6px rgba(255,79,216,.6)}50%{box-shadow:0 0 0 4px #2ef2ff,0 0 18px 6px rgba(46,242,255,.6)}}
-.fr-etoiles::before,.fr-cosmos::before{content:"";position:absolute;inset:-7px;border-radius:inherit;z-index:-1;animation:frhue 4s linear infinite}@keyframes frhue{to{filter:hue-rotate(360deg)}}
+.fr-etoiles::before,.fr-cosmos::before{content:"";position:absolute;inset:-7px;padding:9px;border-radius:inherit;z-index:-1;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:frhue 4s linear infinite}@keyframes frhue{to{filter:hue-rotate(360deg)}}
 .fr-etoiles::before{background:conic-gradient(#fffbe6,#9fd8ff,#5a7bd6,#fffbe6,#ffd166,#9fd8ff,#fffbe6)}
 .fr-cosmos::before{background:conic-gradient(#7b61ff,#ff4fd8,#ffd166,#2ef2ff,#7b61ff)}
 /* animations d'avatar */
@@ -327,7 +327,7 @@ body.shake .kid{animation:shake .6s}@keyframes shake{20%{transform:translate(-6p
 .ktC{flex-direction:column;position:sticky;top:12px}
 .ktC .ktab{flex-direction:column;text-align:center;padding:16px 8px;gap:8px}.ktC .kti{width:60px;height:60px}.ktC .kti svg{width:34px;height:34px}.ktC .ktl b{font-size:18px}.ktC .ktl small{font-size:12px}
 @media(max-width:700px){.kbodyC{grid-template-columns:minmax(0,1fr)}.ktC{flex-direction:row;position:static}}
-.prog{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.prog{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:stretch}
 .prog .world{position:static}.pfull{grid-column:1/-1}
 .prog .badges{grid-template-columns:repeat(auto-fill,minmax(120px,1fr))!important;gap:10px}
 .prog .badge{font-size:13px!important;padding:10px 6px!important}.prog .badge svg{width:38px!important;height:38px!important}
@@ -366,6 +366,35 @@ body.shake .kid{animation:shake .6s}@keyframes shake{20%{transform:translate(-6p
 .tabs button{flex:none;padding:12px 14px;border-radius:14px 14px 0 0;font-weight:800;color:rgba(255,255,255,.75)}
 .tabs button.on{background:#f4f6f9;color:#14243a}
 .pbody{max-width:900px;margin:0 auto;padding:16px;display:grid;gap:16px}
+.kcard .kcpts{margin:2px 0 0;display:flex;align-items:center;gap:6px;font-weight:800}.kcard .kcpts b{font:700 24px Fredoka;color:#ffd166}.kcard .kcpts svg{width:20px;height:20px;color:#ffd166}
+.hubtop{display:flex}.hubgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:start}
+.hubav{background:var(--panel);border-radius:28px;padding:20px;display:grid;justify-items:center;gap:8px;text-align:center}.kav.big{width:230px;height:230px;border-radius:34px;padding:8px}
+.hubname b{display:block;font:700 30px Fredoka}.hubname span{font-weight:800;color:var(--soft)}.hubrank{font:800 15px Nunito;color:#14243a;background:var(--acc);border-radius:20px;padding:5px 14px}
+.kavtag2{font:800 14px Nunito;color:var(--tx);background:rgba(255,255,255,.1);border-radius:14px;padding:8px 14px}
+.hubinfo{display:grid;gap:12px}.hubpts{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:22px;padding:12px 18px}.hubpts .kpin{font-size:46px}.hubpts .kpin em{font-style:normal}.hubpts .kpin svg{width:32px;height:32px}.hubpts>span:nth-child(2){font:800 15px/1.2 Nunito;color:var(--soft)}
+.hubtoday{margin-left:auto;text-align:right;font:800 14px/1.2 Nunito;color:var(--soft)}.hubtoday b{font:700 26px Fredoka;color:var(--tx)}
+.hub .nextrw{width:100%;background:var(--panel);border-radius:18px;padding:10px 16px}
+.hubtiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.htile{background:var(--panel);border-radius:18px;padding:10px 14px;display:grid;gap:2px}.htile small{font:800 13px Nunito;color:var(--soft)}.htile b{font:700 28px Fredoka;color:var(--acc)}.htile b i{font-style:normal;font-size:16px;color:var(--soft)}.htile b.pw{font-size:19px;line-height:1.2}.htile span{font:700 13px Nunito;color:var(--soft)}
+.hubgo{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}.hgo{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:24px;background:var(--panel);text-align:left;color:var(--tx);border:3px solid transparent}.hgo.main{background:var(--acc);color:#14243a}.hgo b{display:block;font:700 26px Fredoka}.hgo small{font:800 14px Nunito;opacity:.8}.hgo em{margin-left:auto;font:700 40px Fredoka;font-style:normal}
+.hgi{width:54px;height:54px;border-radius:18px;background:rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center}.hgi svg{width:30px;height:30px}
+.khd{display:flex;align-items:center;gap:14px}.khd .kname{flex:1}.khdc{font:800 15px Nunito;color:var(--soft);background:var(--panel);padding:10px 16px;border-radius:16px}.khdc b{font:700 22px Fredoka;color:var(--tx)}
+@media(max-width:760px){.hubgrid{grid-template-columns:1fr}.hubgo{grid-template-columns:1fr}.kav.big{width:180px;height:180px}}
+.chk{display:flex!important;align-items:center;gap:10px;font-weight:700;margin:10px 0}.chk input{width:22px!important;height:22px;flex:none;margin:0}
+.hubcomp{display:block;width:100%;margin:0 0 14px;padding:12px 18px;border-radius:16px;text-align:left;font:800 17px Nunito;color:#14243a;background:var(--acc);animation:hpop 1.4s ease-out}.hubcomp.warn{background:#ffb4a2}
+.comps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}.compc{display:grid;justify-items:center;gap:2px;padding:10px 6px;border-radius:16px;background:rgba(0,0,0,.2);color:var(--tx);border:3px solid transparent}.compc svg{width:72px;height:72px}.compc b{font:800 13px Nunito;text-align:center}.compc small{font:700 12px Nunito;color:var(--soft)}.compc.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 22%,transparent)}.compc.lock svg{filter:grayscale(1) brightness(.55);opacity:.7}
+.fxflash{position:fixed;inset:0;pointer-events:none;z-index:55;background:radial-gradient(circle at 50% 45%,var(--c),transparent 70%);animation:fxflash .8s ease-out forwards}@keyframes fxflash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
+.hubtop{display:flex;align-items:center;gap:18px}.hubmsg{margin:0;flex:1;font:700 26px/1.15 Fredoka;color:var(--tx)}
+.hubav .kav.big{width:250px;height:250px}.hubnext{width:100%;display:grid;gap:4px;text-align:left;background:rgba(0,0,0,.18);border-radius:16px;padding:10px 12px;color:var(--tx)}.hubnext>span:first-child{font:800 12px Nunito;color:var(--soft)}.hubnext b{font:700 17px Fredoka;color:var(--acc)}.hubnext small{font:700 12px Nunito;color:var(--soft)}
+.htier{background:var(--panel);border-radius:22px;padding:16px 20px 12px}.htier .meter{height:18px;position:relative;margin:4px 18px 0 0}.htier .tmark{width:30px;height:30px;font-size:15px}
+.htier .tlabels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px;text-align:right}.htier .tlabels>div{display:grid;gap:1px;font:700 13px Nunito;color:var(--soft)}.htier .tlabels b{font:800 15px Nunito;color:var(--tx)}.htier .tlabels .got span{color:var(--acc)}.htier .tlabels em{font-style:normal;font:800 13px Nunito;color:#14243a;background:var(--acc);border-radius:10px;padding:1px 8px;justify-self:end}
+.hubtiles{grid-template-columns:repeat(4,minmax(0,1fr))!important}.htile.fl b{display:flex;align-items:center;gap:4px}.htile.fl svg{width:26px;height:26px}
+.htry{justify-self:start;margin-top:4px;font:800 14px Nunito;color:#14243a;background:var(--acc);border-radius:12px;padding:6px 14px}
+.hubpts.pop .kpin{animation:hpop 1.2s ease-out}@keyframes hpop{0%{transform:scale(1)}30%{transform:scale(1.35)}60%{transform:scale(.95)}100%{transform:scale(1)}}
+.minitier{width:min(640px,100%);margin-top:10px}.mtbar{position:relative;height:16px;margin-right:14px;border-radius:9px;background:rgba(0,0,0,.3)}.mtlab{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:8px 14px 0 0;text-align:right;font:800 13px Nunito;color:var(--soft)}.mtlab .got{color:var(--acc)}.minitier i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:linear-gradient(90deg,#8cc06b,var(--acc));transition:width .6s}.minitier b{position:absolute;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;font:900 14px/28px Nunito;text-align:center;color:#14243a;box-shadow:0 0 0 3px rgba(0,0,0,.35)}
+.kid .moments:has(.defitab){grid-template-columns:repeat(5,minmax(0,1fr))!important}.defitab{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 35%,var(--panel)),var(--panel))!important}
+.coll .cbox.hero{position:sticky;top:8px;z-index:6;box-shadow:0 14px 28px rgba(0,0,0,.35)}
+@media(max-height:700px),(max-width:760px){.coll .cbox.hero .bigav{width:120px;height:120px}}
+@media(max-width:760px){.hubtiles{grid-template-columns:repeat(2,minmax(0,1fr))!important}.hubmsg{font-size:20px}}
 .kban{display:flex;gap:12px;align-items:flex-start;margin:12px 0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);font:600 15px/1.35 Nunito;color:var(--tx)}.kban>span{font-size:26px;line-height:1}.kban b{display:block;font:800 16px Nunito;margin-bottom:2px}
 .initbox.lock{border:2px dashed rgba(255,255,255,.35)}.initbox.lock p{margin-top:6px}
 .kban.mal{background:rgba(229,72,77,.16);border-color:rgba(229,72,77,.45)}.kban.mal b{display:inline;margin:0}
@@ -553,37 +582,44 @@ function catSVG(a={},rank=0,extra='',kid){
  const dark=lum(fur)<.25,dk=dark?shade(fur,.35):shade(fur,-.32),dk2=dark?shade(fur,.18):shade(fur,-.16),lt=lum(fur)>.8?'#fffdf8':shade(fur,.34),inner='#c98a8a',scar='#f3d9c9',line=dark?'#e8e2d8':'#2a1d16';
  const white=pat==='bicolore'?'#fbf6ee':lt;
  const ears=a.ears||'',coat=a.coat||'',mark=a.mark||'',sp=a.stripe||dk,eyes2=a.eyes2||eyes,mood=a.mood||'',nc={brun:'#6b4a3a',noir:'#2a2222'}[a.nose]||'#b65e62';
- const EAR={'':['M23 52L19 3L53 27Z','M29 44L26 14L46 29Z',[19,4]],rondes:['M23 52L18 15Q19 4 30 7L53 27Z','M29 44L26 19Q27 12 33 14L46 29Z',[23,6]],larges:['M17 56L11 5L57 25Z','M25 47L19 16L49 28Z',[11,6]]}[ears]||[];
- let s=`<svg viewBox="-5 -9 130 130" ${extra}>`;
+ const EAR={'':['M24 50L19 -1L53 26Z','M30 42L25.5 11L46 28Z',[19,0]],rondes:['M24 50L18 12Q19 1 30 4L53 26Z','M30 42L25.5 16Q26.5 9 32.5 11L46 28Z',[23,3]],larges:['M18 54L11 2L57 24Z','M26 45L19 13L49 27Z',[11,3]]}[ears]||[];
+ const U='k'+(fur+eyes+eyes2+pat+coat+mark+ears).replace(/[^a-z0-9]/gi,''),G=n=>`url(#${U}${n})`,hi=shade(fur,dark?.3:.3),lo=shade(fur,dark?-.4:-.36),lo2=shade(fur,dark?-.6:-.58),ol=dark?'#07070a':shade(fur,-.74);
+ const HP=coat==='ras'?'M60 19C78 19 92 29 96 44C99 58 95 74 86 86C79 95 70 99 60 99C50 99 41 95 34 86C25 74 21 58 24 44C28 29 42 19 60 19Z':'M60 19C78 19 92 29 96 44C98 52 97 60 94 66L103 70L95 75L100 83L87 83C80 92 70 98 60 99C50 98 40 92 33 83L20 83L25 75L17 70L26 66C23 60 22 52 24 44C28 29 42 19 60 19Z';
+ let sd=7;const RN=()=>(sd=(sd*9301+49297)%233280)/233280,ST=(n,b,f,len,col,w,op)=>{let o='';for(let i=0;i<n;i++){const x=b[0]+RN()*(b[2]-b[0]),y=b[1]+RN()*(b[3]-b[1]),an=f(x,y)+(RN()-.5)*.35,l=len*(.6+RN()*.6);o+=`M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(an)*l).toFixed(1)} ${(Math.sin(an)*l).toFixed(1)}`}return `<path d="${o}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`};
+ const ig=(id,c)=>`<radialGradient id="${U}${id}" cx=".42" cy=".42" r=".62"><stop offset="0" stop-color="${shade(c,.6)}"/><stop offset=".5" stop-color="${c}"/><stop offset="1" stop-color="${shade(c,-.6)}"/></radialGradient>`;
+ let s=`<svg viewBox="-5 -9 130 130" ${extra}><defs><linearGradient id="${U}h" x1=".12" y1="0" x2=".88" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".5" stop-color="${fur}"/><stop offset="1" stop-color="${lo}"/></linearGradient><linearGradient id="${U}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".45" stop-color="${fur}"/><stop offset="1" stop-color="${lo2}"/></linearGradient>${ig('i1',eyes)}${ig('i2',eyes2)}<linearGradient id="${U}w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#d6ccbc"/></linearGradient><linearGradient id="${U}e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6a493"/><stop offset="1" stop-color="#70393a"/></linearGradient><radialGradient id="${U}s" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><radialGradient id="${U}br" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${lo2}" stop-opacity=".7"/><stop offset="1" stop-color="${lo2}" stop-opacity="0"/></radialGradient><clipPath id="${U}c"><path d="${HP}"/></clipPath></defs>`;
  if(h('aura'))s+=`<circle cx="60" cy="58" r="58" fill="#f6efd2" opacity=".22"/><circle cx="60" cy="58" r="48" fill="#f6efd2" opacity=".2"/>`;
  if(h('halo'))s+=`<g fill="#e8f4ff">${Array.from({length:12},(_,i)=>{const t=i/12*Math.PI*2;return `<circle cx="${(60+54*Math.cos(t)).toFixed(1)}" cy="${(56+50*Math.sin(t)).toFixed(1)}" r="${i%2?1.6:2.6}"/>`}).join('')}</g>`;
  if(h('brume'))s+=`<g class="drift" fill="#dfe9f2" opacity=".22"><ellipse cx="16" cy="96" rx="22" ry="9"/><ellipse cx="104" cy="88" rx="20" ry="8"/><ellipse cx="60" cy="116" rx="50" ry="8"/><ellipse cx="12" cy="58" rx="12" ry="6"/></g>`;
  // épaules et poitrail
- s+=`<path d="M12 120C14 100 28 90 44 86H76C92 90 106 100 108 120Z" fill="${fur}"/><path d="M12 120C14 104 22 95 32 90C26 100 24 110 26 120Z" fill="${dk2}"/><path d="M108 120C106 104 98 95 88 90C94 100 96 110 94 120Z" fill="${dk2}"/>`;
- s+=`<path d="M36 120L40 108L45 112L48 99L53 104L56 93L60 99L64 93L67 104L72 99L75 112L80 108L84 120Z" fill="${white}"/>`;
+ s+=`<path d="M10 121C12 106 21 97 34 93C41 91 46 88 48 84H72C74 88 79 91 86 93C99 97 108 106 110 121Z" fill="${G('b')}" stroke="${ol}" stroke-width="1.2"/><path d="M24 106Q31 98 41 95.5M96 106Q89 98 79 95.5" stroke="${hi}" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/><path d="M104 121C102 110 96 102 87 97C93 106 95 114 94 121Z" fill="${lo2}" opacity=".55"/>`+ST(40,[12,96,108,120],(x,y)=>Math.PI/2+(x-60)/70,6,lo,.8,.5)+ST(22,[14,96,58,118],(x,y)=>Math.PI/2+(x-60)/70,5,hi,.7,.45);
+ s+=`<path d="M40 121L43 109L47 113L50 101L54 106L57 96L60 102L63 96L66 106L70 101L73 113L77 109L80 121Z" fill="${pat==='bicolore'||mark?G('w'):white}" stroke="${shade(white,-.3)}" stroke-width=".7"/><ellipse cx="60" cy="95" rx="26" ry="7" fill="${G('s')}"/>`;
  if(pat==='tigre')s+=`<g stroke="${sp}" stroke-width="3.5" stroke-linecap="round"><path d="M20 104l9 4M18 113l9 3M100 104l-9 4M102 113l-9 3"/></g>`;
  if(h('cape'))s+=`<g fill="#4f8a3a" stroke="#2f5a22" stroke-width="1">${[[26,104,-40],[34,97,-25],[44,93,-10],[76,93,10],[86,97,25],[94,104,40],[20,115,-55],[100,115,55]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="4.5" transform="rotate(${r} ${x} ${y})"/>`).join('')}</g>`;
  if(h('plume'))s+=`<path d="M16 42C4 24 6 8 13 0c4 12 6 26 8 40z" fill="#e9e3d0" stroke="#a89a75" stroke-width="1.2"/><path d="M14 4l4 36" stroke="#a89a75" stroke-width="1"/><path d="M10 16l4 2M9 24l5 2" stroke="#8b6b4a" stroke-width="1.4"/>`;
  // oreilles
- {const [tx,ty]=EAR[2],E=`<path d="${EAR[0]}" fill="${fur}"/><path d="${EAR[1]}" fill="${inner}"/><path d="M30 40l7-6M31 33l6-5" stroke="${lt}" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>${ears==='rondes'?'':`<path d="M${tx} ${ty}l-3-4M${tx} ${ty}l1-5" stroke="${dk}" stroke-width="1.6" stroke-linecap="round"/>`}${h('touffes')?`<path d="M${tx} ${ty+1}l-6-7M${tx} ${ty+1}l-1-8M${tx} ${ty+1}l5-7" stroke="${dk}" stroke-width="2.4" stroke-linecap="round"/>`:''}`;
-  s+=`<g>${E}</g><g transform="translate(120 0) scale(-1 1)">${E}</g>`}
+ {const [tx,ty]=EAR[2],E=m=>`<path d="${EAR[0]}" fill="${m?lo:hi}" stroke="${ol}" stroke-width="1.2" stroke-linejoin="round"/><path d="${EAR[1]}" fill="${G('e')}"/>`+ST(7,[31,18,41,36],()=>-1.45,8,'#fff6ea',.6,.6)+`${ears==='rondes'?'':`<path d="M${tx} ${ty}l-3-4M${tx} ${ty}l1-5" stroke="${dk}" stroke-width="1.6" stroke-linecap="round"/>`}${h('touffes')?`<path d="M${tx} ${ty+1}l-6-7M${tx} ${ty+1}l-1-8M${tx} ${ty+1}l5-7" stroke="${dk}" stroke-width="2.4" stroke-linecap="round"/>`:''}`;
+  s+=`<g>${E(0)}</g><g transform="translate(120 0) scale(-1 1)">${E(1)}</g>`}
  if(h('encoche'))s+=`<path d="M87 12l8 7M86 19l8 6" stroke="${scar}" stroke-width="2.2" stroke-linecap="round"/>`;
  if(h('fleur'))s+=`<g transform="translate(86 33)">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-5" rx="3.2" ry="5" fill="#d58fd6" transform="rotate(${a})"/>`).join('')}<circle r="2.6" fill="#ffd166"/></g>`;
  // tête aux joues touffues
  if(coat==='long')s+=`<path d="M16 62L3 70L14 76L1 86L15 89L6 100L22 98L18 111L34 103L38 116L49 105L60 117L71 105L82 116L86 103L102 111L98 98L114 100L105 89L119 86L106 76L117 70L104 62Z" fill="${fur}"/><path d="M14 76L5 80M15 89L7 94M22 98L16 106M34 103L32 111M49 105L48 112M71 105L72 112M86 103L88 111M98 98L104 106M105 89L113 94M106 76L115 80" stroke="${dk2}" stroke-width="1.4" stroke-linecap="round"/><path d="M44 104L48 116L53 106L60 118L67 106L72 116L76 104Z" fill="${white}"/>`;
- s+=coat==='ras'?`<path d="M60 18C82 18 98 30 101 50C103 66 97 80 87 90C79 97 70 100 60 100C50 100 41 97 33 90C23 80 17 66 19 50C22 30 38 18 60 18Z" fill="${fur}"/>`
-  :`<path d="M60 18C82 18 98 30 101 50C103 60 100 68 96 74L107 78L97 83L104 91L89 89C82 96 72 100 60 100C48 100 38 96 31 89L16 91L23 83L13 78L24 74C20 68 17 60 19 50C22 30 38 18 60 18Z" fill="${fur}"/>`;
+ s+=`<path d="${HP}" fill="${G('h')}" stroke="${ol}" stroke-width="1.3" stroke-linejoin="round"/><g clip-path="url(#${U}c)">`;
+ s+=`<path d="M84 32C96 44 98 62 90 78C84 88 72 95 64 97C78 84 88 62 84 32Z" fill="${lo2}" opacity=".35"/>`;
  s+=`<path d="M60 20C50 20 41 26 38 35C46 31 53 31 60 35C67 31 74 31 82 35C79 26 70 20 60 20Z" fill="${dk2}" opacity=".7"/>`;
- if(coat!=='ras')s+=`<path d="M24 74L14 78L24 81M96 74L106 78L96 81M30 86L18 90M90 86L102 90" stroke="${dk2}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
- if(pat==='ecaille')s+=`<path d="M21 56q8-26 30-30q-2 22-16 36q-10 4-14-6z" fill="${sp}"/><path d="M84 88q14-4 18-18q2 14-8 22z" fill="#d9822b"/><path d="M68 24q18 2 26 20q-14-4-26-20z" fill="#d9822b"/>`;
- if(pat==='tigre')s+=`<g stroke="${sp}" stroke-width="3.6" stroke-linecap="round" fill="none"><path d="M60 22v12"/><path d="M50 25l3 9"/><path d="M70 25l-3 9"/><path d="M19 60h10"/><path d="M20 69l10-2"/><path d="M101 60H91"/><path d="M100 69l-10-2"/></g>`;
- if(pat==='bicolore')s+=`<path d="M60 44c-6 0-9 9-18 18c-7 14 4 34 18 34s25-20 18-34c-9-9-12-18-18-18z" fill="#fbf6ee"/>`;
- if(mark==='liste')s+=`<path d="M60 25C57 34 55.5 44 55.5 54C55.5 62 57.5 66 60 66C62.5 66 64.5 62 64.5 54C64.5 44 63 34 60 25Z" fill="#fbf6ee"/>`;
- if(mark==='museau')s+=`<path d="M41 71C41 60 51 58 60 62C69 58 79 60 79 71C79 85 70 93 60 93C50 93 41 85 41 71Z" fill="#fbf6ee"/>`;
- if(mark==='masque')s+=`<path d="M22 67C29 60 44 62 52 67L60 62L68 67C76 62 91 60 98 67C97 84 80 99 60 99C40 99 23 84 22 67Z" fill="#fbf6ee"/>`;
- s+=`<path d="M46 70C46 62 53 60 60 64C67 60 74 62 74 70C74 79 67 84 60 84C53 84 46 79 46 70Z" fill="${mark?'#fbf6ee':white}" opacity=".9"/><path d="M60 46V64" stroke="${dk2}" stroke-width="2" opacity=".5"/>`;
+ if(coat!=='ras')s+=`<path d="M26 66L18 70L26 74M94 66L102 70L94 74M33 82L22 83M87 82L98 83" stroke="${lo}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+ if(pat==='ecaille')s+=`<path d="M22 56q8-26 30-30q-2 22-16 36q-10 4-14-6z" fill="${sp}"/><path d="M82 88q14-4 16-18q2 14-8 22z" fill="#d9822b"/><path d="M68 24q18 2 26 20q-14-4-26-20z" fill="#d9822b"/>`;
+ if(pat==='tigre')s+=`<g stroke="${sp}" stroke-linecap="round" fill="none"><path d="M51 39L54 30L60 36L66 30L69 39" stroke-width="2.4" stroke-linejoin="round"/><path d="M60 21v9M55 22l1.4 6M65 22l-1.4 6" stroke-width="2"/><path d="M24 58q6-1 11 2M25 66q5 0 10 2M27 73q4 0 7 2" stroke-width="2.2"/><path d="M96 58q-6-1-11 2M95 66q-5 0-10 2M93 73q-4 0-7 2" stroke-width="2.2"/></g>`;
+ if(pat==='bicolore')s+=`<path d="M60 42C56 42 53 52 47 59C41 70 44 86 52 95C56 99 64 99 68 95C76 86 79 70 73 59C67 52 64 42 60 42Z" fill="${G('w')}"/>`;
+ if(mark==='liste')s+=`<path d="M60 22C57 32 55.5 44 55.5 54C55.5 62 57.5 66 60 66C62.5 66 64.5 62 64.5 54C64.5 44 63 32 60 22Z" fill="${G('w')}"/>`;
+ if(mark==='museau')s+=`<path d="M42 71C42 60 51 58 60 62C69 58 78 60 78 71C78 85 70 94 60 94C50 94 42 85 42 71Z" fill="${G('w')}"/>`;
+ if(mark==='masque')s+=`<path d="M20 66C28 59 44 61 52 66L60 61L68 66C76 61 92 59 100 66C99 84 80 100 60 100C40 100 21 84 20 66Z" fill="${G('w')}"/>`;
+ s+=`<ellipse cx="43" cy="49" rx="13" ry="6" fill="${G('br')}" transform="rotate(-14 43 49)"/><ellipse cx="77" cy="49" rx="13" ry="6" fill="${G('br')}" transform="rotate(14 77 49)"/><path d="M30 63Q38 57 48 62" stroke="${hi}" stroke-width="5" fill="none" opacity=".3" stroke-linecap="round"/>`;
+ s+=ST(70,[24,26,96,94],(x,y)=>Math.atan2(y-36,x-60),4.2,lo,.55,.42)+ST(34,[24,34,62,90],(x,y)=>Math.atan2(y-36,x-60),3.8,hi,.55,.4);
+ s+=`</g><path d="M28 34C24 42 22.5 52 24 60" stroke="#cfe3ff" stroke-width="1.5" fill="none" opacity=".5" stroke-linecap="round"/>`;
+ s+=`<path d="M47 71C47 63 53 61 60 65C67 61 73 63 73 71C73 80 67 85 60 85C53 85 47 80 47 71Z" fill="${G('w')}"/><path d="M54 88Q60 91.5 66 88Q64.4 94 60 94.6Q55.6 94 54 88Z" fill="${G('w')}" opacity=".9"/><path d="M58.6 44Q57.8 56 58.8 64" stroke="${hi}" stroke-width="2.4" fill="none" opacity=".45" stroke-linecap="round"/>`;
  // fourrure du crâne
- s+=`<path d="M50 21l2-5M56 19l1-5M64 19l-1-5M70 21l-2-5" stroke="${dk}" stroke-width="1.6" stroke-linecap="round"/>`;
+ s+=`<path d="M50 21.5l1.6-4.5M56 19.8l.8-4.6M64 19.8l-.8-4.6M70 21.5l-1.6-4.5" stroke="${ol}" stroke-width="1.2" stroke-linecap="round"/>`;
  if(h('baies'))s+=`<g fill="#c0392b" stroke="#7b1f17" stroke-width=".8">${[[40,101],[46,99.5],[52,99],[58,99.5],[64,99.5],[70,99],[76,99.5],[82,101]].map(([x,y])=>`<circle cx="${x}" cy="${y+2}" r="3"/>`).join('')}</g>`;
  if(h('collierplumes'))s+=`<path d="M40 101Q60 110 80 101" stroke="#8b6b4a" stroke-width="1.6" fill="none"/><g stroke="#a89a75" stroke-width=".8">${[[44,104,'#e9e3d0'],[52,107,'#c9a27a'],[68,107,'#e9e3d0'],[76,104,'#c9a27a']].map(([x,y,c])=>`<ellipse cx="${x}" cy="${y+5}" rx="2.4" ry="6" fill="${c}"/>`).join('')}</g>`;
  if(h('croc')||h('pierre'))s+=`<path d="M44 101Q60 112 76 101" stroke="#8b6b4a" stroke-width="1.6" fill="none"/>`;
@@ -596,32 +632,34 @@ function catSVG(a={},rank=0,extra='',kid){
  if(h('fougeres'))s+=`<g fill="#5aa65a" stroke="#356b35" stroke-width=".8">${[[32,28,-50],[40,22,-35],[49,18,-15],[60,16,0],[71,18,15],[80,22,35],[88,28,50]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="3.5" ry="9" transform="rotate(${r} ${x} ${y})"/>`).join('')}</g>`;
  if(h('couronne'))s+=`<path d="M36 28L40 12L49 23L60 6L71 23L80 12L84 28Q60 20 36 28Z" fill="#f2b134" stroke="#a8741a" stroke-width="1.2"/><circle cx="60" cy="18" r="2.6" fill="#e63946"/><circle cx="45" cy="22" r="1.8" fill="#2ec4b6"/><circle cx="75" cy="22" r="1.8" fill="#2ec4b6"/>`;
  // regard de guerrière
- s+=[[1,43],[-1,77]].map(([d,cx])=>{const x=v=>cx+d*(v-43);const ec=d>0?eyes:eyes2;return `<g class="ceye ${d>0?'l':'r'}"><path d="M${x(32)} 55Q${x(42)} 46 ${x(54)} 56Q${x(43)} 61 ${x(32)} 55Z" fill="${ec}"/><path d="M${x(36)} 55Q${x(43)} 50 ${x(50)} 56Q${x(43)} 58 ${x(36)} 55Z" fill="${shade(ec,-.25)}" opacity=".5"/><ellipse cx="${x(43.5)}" cy="55.5" rx="2.1" ry="5.6" fill="#0d0d0d"/><circle cx="${x(46)}" cy="52.8" r="1.5" fill="#fff"/><circle cx="${x(41)}" cy="57.5" r=".8" fill="#fff" opacity=".8"/><path d="M${x(31)} 54.5Q${x(42)} 45 ${x(55)} 56" stroke="${line}" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>`}).join('');
+ s+=[[1,43],[-1,77]].map(([d,cx])=>{const x=v=>cx+d*(v-43),gi=G(d>0?'i1':'i2');return `<g class="ceye ${d>0?'l':'r'}"><path d="M${x(31)} 51.6Q${x(44)} 45.6 ${x(55)} 57.8Q${x(43)} 63 ${x(31)} 51.6Z" fill="${ol}" opacity=".6"/><path d="M${x(32.2)} 52.2Q${x(44)} 46.8 ${x(54)} 57.4Q${x(43)} 61.8 ${x(32.2)} 52.2Z" fill="${gi}"/><ellipse cx="${x(43.4)}" cy="55" rx="1.7" ry="4.9" transform="rotate(${-12*d} ${x(43.4)} 55)" fill="#050505"/><circle cx="${x(46)}" cy="52.4" r="1.4" fill="#fff"/><circle cx="${x(40.4)}" cy="57.4" r=".7" fill="#fff" opacity=".7"/><path d="M${x(30.6)} 51.4Q${x(44)} 45 ${x(55.4)} 57.8" stroke="${ol}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${x(30.6)} 51.4l${-2.6*d} -1" stroke="${ol}" stroke-width="1.4" stroke-linecap="round"/></g>`}).join('');
   if(h('yeuxlune'))s+=`<g class="pulse"><ellipse cx="43" cy="55" rx="13" ry="9" fill="#bfe9ff" opacity=".45"/><ellipse cx="77" cy="55" rx="13" ry="9" fill="#bfe9ff" opacity=".45"/></g>`;
  if(h('cicatrice'))s+=`<path d="M70 38L86 64" stroke="${scar}" stroke-width="2.4" stroke-linecap="round"/><path d="M74 46l4-2M79 54l4-2" stroke="${scar}" stroke-width="1.6"/>`;
  // museau, nez, crocs
  const fang=(y)=>`<path d="M52.5 ${y}L54 ${y+4.4}L55.6 ${y+.8}Z" fill="#fff" stroke="#d9d2c4" stroke-width=".5"/><path d="M67.5 ${y}L66 ${y+4.4}L64.4 ${y+.8}Z" fill="#fff" stroke="#d9d2c4" stroke-width=".5"/>`;
  if(mood==='rugissante')s+=`<path d="M49 80Q60 76 71 80Q69 94 60 95Q51 94 49 80Z" fill="#5a1f24"/><path d="M53 89Q60 85 67 89Q65 94 60 94.5Q55 94 53 89Z" fill="#d9606c"/>${fang(80.6)}<path d="M53 92.6L54.4 89.6L55.8 92.8ZM67 92.6L65.6 89.6L64.2 92.8Z" fill="#fff"/><path d="M60 77V79.5" stroke="${line}" stroke-width="1.8" stroke-linecap="round"/>`;
- else{s+=`<path d="M60 77V80M60 80Q55 85 50 82M60 80Q65 85 70 82" stroke="${line}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+ else{s+=`<path d="M60 76.6V79.6M60 79.6Q56.5 83 52.4 81.4M60 79.6Q63.5 83 67.6 81.4" stroke="${ol}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
   if(mood==='joueuse')s+=`<path d="M56.5 82Q60 90.5 63.5 82Q60 84 56.5 82Z" fill="#e57b88" stroke="#b9505c" stroke-width=".6"/>`;else if(mood!=='calme')s+=fang(82.6)}
- s+=`<path d="M55 71.5H65L60 77Z" fill="${nc}"/><path d="M56.5 72.3H60" stroke="${shade(nc,.45)}" stroke-width="1" stroke-linecap="round"/>`;
+ s+=`<path d="M55.4 71.2Q60 69.8 64.6 71.2Q63 75 60 76.8Q57 75 55.4 71.2Z" fill="${nc}" stroke="${ol}" stroke-width=".6"/><path d="M57.4 71.5Q59.4 70.9 61.2 71.3" stroke="${shade(nc,.5)}" stroke-width=".9" fill="none" stroke-linecap="round"/>`;
  s+=`<g fill="${line}" opacity=".45"><circle cx="51" cy="74" r=".8"/><circle cx="53" cy="77" r=".8"/><circle cx="69" cy="74" r=".8"/><circle cx="67" cy="77" r=".8"/></g>`;
- s+=`<g stroke="${dark?'#ddd':'#3a2a22'}" stroke-width="1.1" opacity=".55" stroke-linecap="round"><path d="M46 75l-30-5M46 78l-29 2M47 81l-26 7M74 75l30-5M74 78l29 2M73 81l26 7"/></g>`;
+ s+=`<g fill="none" stroke-linecap="round"><path d="M48 74.6Q32 69.6 14 70.6M47.5 77.6Q31 77.6 13 81.6M48 80.1Q34 83.6 20 91.6M72 74.6Q88 69.6 106 70.6M72.5 77.6Q89 77.6 107 81.6M72 80.1Q86 83.6 100 91.6" stroke="#000" stroke-width=".9" opacity=".18"/><path d="M48 74Q32 69 14 70M47.5 77Q31 77 13 81M48 79.5Q34 83 20 91M72 74Q88 69 106 70M72.5 77Q89 77 107 81M72 79.5Q86 83 100 91" stroke="#f8f4ec" stroke-width=".6" opacity=".95"/></g>`;
  if(h('etoiles'))s+=`<g fill="#fffbe6">${[[34,40],[86,38],[40,112],[82,112],[60,104],[26,84],[94,84]].map(([x,y])=>`<path d="M${x} ${y-3.5}l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z"/>`).join('')}</g>`;
  if(h('lucioles'))s+=`<g class="orbit" style="transform-origin:60px 58px">${[[60,2],[110,78],[10,78]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#fff59a" opacity=".35"/><circle cx="${x}" cy="${y}" r="2.4" fill="#fffbd0"/>`).join('')}</g>`;
  return s+'</svg>'}
 function invSVG(a={},rank=0,extra='',kid){
  const W=wornAcc(kid||{theme:'atelier',av:a},rank),h=k=>W.has(k),skin=a.skin||'#f6d3b3',hair=a.hair||'#3b2a1e',base=a.gog||'#ff8c42',cloth=a.cloth||base,gog=h('or')?'#ffd166':base,hs=a.hstyle||'',im=a.mood||'';
- const sk2=shade(skin,-.14),sk3=shade(skin,-.32),hl=shade(hair,lum(hair)<.2?.35:.22),cl2=shade(cloth,-.22);
- let s=`<svg viewBox="0 0 120 120" ${extra}>`;
+ const sk2=shade(skin,-.14),sk3=shade(skin,-.32),hl=shade(hair,lum(hair)<.2?.35:.22),cl2=shade(cloth,-.22),ol=shade(skin,-.7),hol=shade(hair,-.6),ie=a.ieye||'#3a6ea5';
+ const U='v'+(skin+hair+base+cloth+gog+ie).replace(/[^a-z0-9]/gi,''),G=n=>`url(#${U}${n})`;
+ const FACE='M60 27C76.5 27 89 40 89 57C89 70 84 80 76 85C71 88 66 89 60 89C54 89 49 88 44 85C36 80 31 70 31 57C31 40 43.5 27 60 27Z';
+ let s=`<svg viewBox="0 0 120 120" ${extra}><defs><linearGradient id="${U}f" x1=".15" y1="0" x2=".85" y2="1"><stop offset="0" stop-color="${shade(skin,.14)}"/><stop offset=".55" stop-color="${skin}"/><stop offset="1" stop-color="${sk2}"/></linearGradient><linearGradient id="${U}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(cloth,.25)}"/><stop offset=".5" stop-color="${cloth}"/><stop offset="1" stop-color="${shade(cloth,-.3)}"/></linearGradient><linearGradient id="${U}h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${shade(hair,lum(hair)<.2?.4:.3)}"/><stop offset=".5" stop-color="${hair}"/><stop offset="1" stop-color="${shade(hair,-.4)}"/></linearGradient><linearGradient id="${U}m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".5" stop-color="#9aa6b6"/><stop offset="1" stop-color="#5a6575"/></linearGradient><radialGradient id="${U}l" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#e8fbff"/><stop offset=".4" stop-color="#7fd0f0"/><stop offset="1" stop-color="#1f5f86"/></radialGradient><radialGradient id="${U}i" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="${shade(ie,.45)}"/><stop offset="1" stop-color="${shade(ie,-.45)}"/></radialGradient><radialGradient id="${U}s" cx=".5" cy="0" r="1"><stop offset="0" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient><clipPath id="${U}fc"><path d="${FACE}"/></clipPath></defs>`;
  if(h('aura'))s+=`<circle cx="60" cy="60" r="58" fill="#ffd166" opacity=".22"/><circle cx="60" cy="60" r="47" fill="#ffd166" opacity=".16"/>`;
  if(h('orbites'))s+=`<g fill="none" stroke="#9fd8ff" stroke-width="1.6" opacity=".9"><ellipse cx="60" cy="56" rx="56" ry="18" transform="rotate(-25 60 56)"/><ellipse cx="60" cy="56" rx="56" ry="18" transform="rotate(25 60 56)"/></g><circle cx="10" cy="80" r="3.5" fill="#9fd8ff"/><circle cx="110" cy="80" r="3.5" fill="#ffd166"/>`;
  if(h('etincelles'))s+=`<g fill="#ffd166">${[[14,30],[106,26],[10,64],[110,60],[60,2],[26,10],[94,10]].map(([x,y],i)=>`<path class="twinkle" style="animation-delay:${i*.15}s" d="M${x} ${y-5}l1.4 3.6 3.6 1.4-3.6 1.4-1.4 3.6-1.4-3.6-3.6-1.4 3.6-1.4z"/>`).join('')}</g>`;
  if(h('cape'))s+=`<path d="M10 120Q16 88 40 88H80Q104 88 110 120Z" fill="#c1121f"/><path d="M40 88L32 120M80 88L88 120" stroke="#8b0d17" stroke-width="2"/>`;
  if(h('jetpack'))s+=`<rect x="8" y="80" width="16" height="34" rx="7" fill="#8d99ae"/><rect x="96" y="80" width="16" height="34" rx="7" fill="#8d99ae"/><path d="M11 114q5 10 10 0M99 114q5 10 10 0" fill="#ff8c42"/>`;
  if(hs==='queue')s+=`<path d="M80 34C100 32 108 52 102 74C99 64 94 56 86 52Z" fill="${hair}"/><path d="M86 52C94 56 99 64 102 74" stroke="${hl}" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="83" y="40" width="7" height="7" rx="2" transform="rotate(30 86 43)" fill="${base}"/>`;
- s+=`<rect x="52" y="78" width="16" height="16" fill="${sk2}"/>`;
- s+=`<path d="M16 120C18 101 32 92 50 90H70C88 92 102 101 104 120Z" fill="${cloth}"/><path d="M86 95C96 100 102 110 104 120H90Z" fill="${cl2}"/><path d="M49 90.5Q60 101 71 90.5" stroke="${cl2}" stroke-width="3" fill="none"/>`;
+ s+=`<path d="M51 76H69V95H51Z" fill="${sk2}"/><path d="M51 81Q60 89 69 81V87Q60 93 51 87Z" fill="${sk3}" opacity=".5"/>`;
+ s+=`<path d="M14 121C16 102 30 93 49 90L60 96L71 90C90 93 104 102 106 121Z" fill="${G('c')}" stroke="${shade(cloth,-.55)}" stroke-width="1.1"/><path d="M49 90Q60 102 71 90L68.5 89.4Q60 98.6 51.5 89.4Z" fill="${cl2}"/><path d="M30 112Q34 104 40 101M88 108Q84 103 80 101" stroke="${cl2}" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".7"/>`;
  if(h('blouse'))s+=`<path d="M16 120C18 101 32 92 50 90L58 120ZM104 120C102 101 88 92 70 90L62 120Z" fill="#f4f7fb"/><path d="M50 90L56 104L50 106M70 90L64 104L70 106" fill="none" stroke="#cdd6e2" stroke-width="1.6"/><rect x="74" y="106" width="12" height="9" rx="1.5" fill="none" stroke="#cdd6e2" stroke-width="1.4"/><path d="M77 106v-5M81 106v-4" stroke="#3a86ff" stroke-width="1.8"/>`;
  else if(!h('boussole')&&!h('noeud')){const tee=a.tee||'';
   if(tee==='')s+=`<path d="M62 99l-7 10h5l-3 9 9-12h-5l3-7z" fill="#fff" opacity=".9"/>`;
@@ -634,30 +672,30 @@ function invSVG(a={},rank=0,extra='',kid){
  if(h('boussole'))s+=`<path d="M55 97Q60 104 65 97" stroke="#a8741a" stroke-width="1.4" fill="none"/><circle cx="60" cy="111" r="6.5" fill="#ffd166" stroke="#a8741a" stroke-width="1.5"/><path d="M60 106l2 5h-4zM60 116l-2-5h4z" fill="#e63946"/>`;
  if(h('cle'))s+=`<g transform="translate(84 104) rotate(-30)"><rect x="-2.5" y="0" width="5" height="15" rx="2" fill="#dfe7ef"/><circle cx="0" cy="0" r="6" fill="#dfe7ef"/><circle cx="0" cy="-2" r="2.6" fill="${cloth}"/></g>`;
  if(h('badge'))s+=`<path d="M52 92l-14 14" stroke="#3a86ff" stroke-width="1.6"/><rect x="29" y="105" width="16" height="12" rx="2" fill="#fff" stroke="#3a86ff" stroke-width="1.4"/><rect x="32" y="108" width="6" height="6" fill="#ffd166"/>`;
- s+=`<ellipse cx="31" cy="61" rx="6" ry="8" fill="${skin}"/><ellipse cx="89" cy="61" rx="6" ry="8" fill="${skin}"/><ellipse cx="31.5" cy="61" rx="3" ry="5" fill="${sk2}"/><ellipse cx="88.5" cy="61" rx="3" ry="5" fill="${sk2}"/>`;
- s+=`<ellipse cx="60" cy="58" rx="29" ry="31" fill="${skin}"/><path d="M33 66Q36 86 60 89Q84 86 87 66Q82 82 60 84Q38 82 33 66Z" fill="${sk2}" opacity=".55"/>`;
- if(hs==='')s+=`<path d="M31 60C28 44 30 32 38 26L33 15L46 21L47 8L57 18L64 4L69 18L81 8L80 22L93 17L87 30C92 38 92 48 89 60C86 50 80 44 72 42C66 47 55 47 49 42C43 45 36 51 31 60Z" fill="${hair}"/><path d="M45 23L51 30M63 12L64 25M76 16L74 28M39 34L44 38" stroke="${hl}" stroke-width="2.2" stroke-linecap="round"/>`;
- else if(hs==='boucles')s+=`<path d="M31 60C29 40 42 25 60 24C78 25 91 40 89 60C84 47 74 41 60 41C46 41 36 47 31 60Z" fill="${hair}"/><g fill="${hair}">${[[32,54,6.5],[31,44,7.5],[35,34,8],[43,26,8],[53,21,8.5],[64,20,8.5],[74,23,8],[82,30,8],[88,40,7.5],[89,51,6.5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g><g fill="none" stroke="${hl}" stroke-width="1.6" stroke-linecap="round">${[[35,34],[53,21],[74,23],[88,40]].map(([x,y])=>`<path d="M${x-3} ${y-1}a3.5 3.5 0 0 1 5 -1"/>`).join('')}</g>`;
- else if(hs==='meche'||hs==='queue')s+=`<path d="M31 60C27 40 40 23 60 23C80 23 93 38 89 60C86 50 82 44 76 41C66 46 50 47 39 40C35 46 33 52 31 60Z" fill="${hair}"/><path d="M38 41C46 28 66 25 86 37C72 31 54 32 44 40Z" fill="${shade(hair,-.12)}"/><path d="M46 31C58 26 70 27 80 32" stroke="${hl}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
- else if(hs==='crete')s+=`<path d="M31 58C30 38 44 27 60 27C76 27 90 38 89 58C84 46 74 42 60 42C46 42 36 46 31 58Z" fill="${hair}" opacity=".35"/><path d="M50 41L48 22L54 26L55 10L60 19L65 6L67 21L72 15L71 28L75 26L70 41Z" fill="${hair}"/><path d="M56 15L58 30M65 10L64 28" stroke="${hl}" stroke-width="2" stroke-linecap="round"/>`;
+ s+=`<ellipse cx="31" cy="61" rx="6" ry="8" fill="${G('f')}" stroke="${ol}" stroke-width="1"/><ellipse cx="89" cy="61" rx="6" ry="8" fill="${sk2}" stroke="${ol}" stroke-width="1"/><path d="M30 57Q27.5 61 29.6 66M90 57Q92.5 61 90.4 66" stroke="${sk3}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
+ s+=`<path d="${FACE}" fill="${G('f')}" stroke="${ol}" stroke-width="1.2"/><g clip-path="url(#${U}fc)"><path d="M86 58C87 70 82 80 70 87C78 79 84 70 86 58Z" fill="${sk2}" opacity=".8"/><path d="M33 47Q60 37 87 47Q60 45 33 53Z" fill="${G('s')}"/><ellipse cx="46" cy="44" rx="10" ry="5" fill="#fff" opacity=".18"/><path d="M61 61Q62.4 65.4 62.8 68" stroke="${shade(skin,.3)}" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/></g>`;
+ if(hs==='')s+=`<path d="M31 60C28 44 30 32 38 26L33 15L46 21L47 8L57 18L64 4L69 18L81 8L80 22L93 17L87 30C92 38 92 48 89 60C86 50 80 44 72 42C66 47 55 47 49 42C43 45 36 51 31 60Z" fill="${G('h')}" stroke="${hol}" stroke-width="1.1" stroke-linejoin="round"/><path d="M45 23L51 30M63 12L64 25M76 16L74 28M39 34L44 38" stroke="${hl}" stroke-width="2.2" stroke-linecap="round"/>`;
+ else if(hs==='boucles')s+=`<path d="M31 60C29 40 42 25 60 24C78 25 91 40 89 60C84 47 74 41 60 41C46 41 36 47 31 60Z" fill="${G('h')}"/><g fill="${G('h')}" stroke="${hol}" stroke-width=".8">${[[32,54,6.5],[31,44,7.5],[35,34,8],[43,26,8],[53,21,8.5],[64,20,8.5],[74,23,8],[82,30,8],[88,40,7.5],[89,51,6.5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}"/>`).join('')}</g><g fill="none" stroke="${hl}" stroke-width="1.6" stroke-linecap="round">${[[35,34],[53,21],[74,23],[88,40]].map(([x,y])=>`<path d="M${x-3} ${y-1}a3.5 3.5 0 0 1 5 -1"/>`).join('')}</g>`;
+ else if(hs==='meche'||hs==='queue')s+=`<path d="M31 60C27 40 40 23 60 23C80 23 93 38 89 60C86 50 82 44 76 41C66 46 50 47 39 40C35 46 33 52 31 60Z" fill="${G('h')}" stroke="${hol}" stroke-width="1.1"/><path d="M38 41C46 28 66 25 86 37C72 31 54 32 44 40Z" fill="${shade(hair,-.12)}"/><path d="M46 31C58 26 70 27 80 32" stroke="${hl}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+ else if(hs==='crete')s+=`<path d="M31 58C30 38 44 27 60 27C76 27 90 38 89 58C84 46 74 42 60 42C46 42 36 46 31 58Z" fill="${hair}" opacity=".35"/><path d="M50 41L48 22L54 26L55 10L60 19L65 6L67 21L72 15L71 28L75 26L70 41Z" fill="${G('h')}" stroke="${hol}" stroke-width="1"/><path d="M56 15L58 30M65 10L64 28" stroke="${hl}" stroke-width="2" stroke-linecap="round"/>`;
  else if(hs==='rase')s+=`<path d="M31 58C30 38 44 27 60 27C76 27 90 38 89 58C84 46 74 42 60 42C46 42 36 46 31 58Z" fill="${hair}" opacity=".6"/><path d="M40 34L42 36M48 30L49 32M58 28V30M68 29L67 31M77 32L75 34" stroke="${hair}" stroke-width="1.2" stroke-linecap="round"/>`;
  if(h('crayon'))s+=`<g transform="translate(93 48) rotate(35)"><rect x="-3" y="-16" width="6" height="26" fill="#ffd166"/><path d="M-3 10h6l-3 7z" fill="#f6d3b3"/><rect x="-3" y="-19" width="6" height="4" fill="#f29e9e"/></g>`;
  if(h('helice'))s+=`<path d="M35 30a25 18 0 0150 0z" fill="#e63946"/><path d="M35 30h50" stroke="#9d0208" stroke-width="3"/><rect x="58" y="6" width="4" height="8" fill="#5c677d"/><g class="spin"><ellipse cx="50" cy="6" rx="11" ry="3.5" fill="#2ec4b6"/><ellipse cx="70" cy="6" rx="11" ry="3.5" fill="#ffd166"/></g>`;
  if(h('casque'))s+=`<path d="M27 58a33 36 0 0166 0" fill="none" stroke="#3a3a3a" stroke-width="6"/><rect x="21" y="52" width="12" height="18" rx="5" fill="#3a3a3a"/><rect x="87" y="52" width="12" height="18" rx="5" fill="#3a3a3a"/><path d="M60 24V6" stroke="#5c677d" stroke-width="3"/><circle cx="60" cy="5" r="5" fill="#e63946"/>`;
  if(h('rouages'))s+=`<g fill="#ffd166" stroke="#a8741a" stroke-width="1"><path fill-rule="evenodd" d="${gearD(42,22,9,6.5,8,2.5)}"/><path fill-rule="evenodd" d="${gearD(60,13,11,8,9,3)}"/><path fill-rule="evenodd" d="${gearD(78,22,9,6.5,8,2.5)}"/></g>`;
- s+=`<path d="M29 41Q60 29 91 41" stroke="#2b2b2b" stroke-width="6" fill="none"/><rect x="55" y="34" width="10" height="5" rx="2" fill="#5c677d"/>`;
- s+=[47,73].map(x=>`<circle cx="${x}" cy="37" r="11" fill="${gog}"/><circle cx="${x}" cy="37" r="11" fill="none" stroke="${shade(gog,-.3)}" stroke-width="1.5"/><circle cx="${x}" cy="37" r="8" fill="#2b3a4a"/><circle cx="${x}" cy="37" r="6.6" fill="#9fd8ff"/><ellipse cx="${x-2.4}" cy="34.4" rx="2.6" ry="1.8" fill="#fff" opacity=".9"/>`).join('');
+ s+=`<path d="M29 41Q60 30 91 41" stroke="#3b2a20" stroke-width="5.6" fill="none"/><path d="M29 39.6Q60 28.6 91 39.6" stroke="#6b4a36" stroke-width=".9" fill="none" stroke-dasharray="2 2"/><rect x="55.5" y="34" width="9" height="5.4" rx="1.8" fill="${G('m')}" stroke="#3d4654" stroke-width=".8"/>`;
+ s+=[47,73].map(x=>`<circle cx="${x}" cy="37" r="11.6" fill="${G('m')}" stroke="#3d4654" stroke-width="1.1"/><circle cx="${x}" cy="37" r="10" fill="none" stroke="${gog}" stroke-width="2.4"/><circle cx="${x}" cy="37" r="8.4" fill="#22303f"/><circle cx="${x}" cy="37" r="7.2" fill="${G('l')}"/><path d="M${x-5} 33.6Q${x-2} 31 ${x+1} 31.6" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/><circle cx="${x+3.4}" cy="40" r=".9" fill="#fff" opacity=".6"/>${[0,90,180,270].map(r=>`<circle cx="${(x+10.8*Math.cos(r*Math.PI/180)).toFixed(1)}" cy="${(37+10.8*Math.sin(r*Math.PI/180)).toFixed(1)}" r=".7" fill="#4b5563"/>`).join('')}`).join('');
  if(h('yeuxrobot'))s+=`<g class="pulse"><circle cx="47" cy="37" r="6.6" fill="#7fffd4"/><circle cx="73" cy="37" r="6.6" fill="#7fffd4"/></g>`;
- s+=`<path d="M41 52Q48 48 55 51M65 51Q72 48 79 52" stroke="${shade(hair,-.1)}" stroke-width="3" fill="none" stroke-linecap="round" ${im==='eureka'?'transform="translate(0 -3.5)"':''}/>`;
- s+=[48,72].map(x=>`<ellipse cx="${x}" cy="60" rx="6" ry="7" fill="#fff"/><circle cx="${x+.5}" cy="61" r="4.2" fill="${a.ieye||'#3a6ea5'}"/><circle cx="${x+.5}" cy="61" r="2.1" fill="#111"/><circle cx="${x+2}" cy="59" r="1.4" fill="#fff"/>`).join('');
+ s+=`<path d="M41 52Q48 48 55 51M65 51Q72 48 79 52" stroke="${shade(hair,-.2)}" stroke-width="2.5" fill="none" stroke-linecap="round" ${im==='eureka'?'transform="translate(0 -3.5)"':''}/>`;
+ s+=[48,72].map(x=>`<path d="M${x-7} 60Q${x} 52.6 ${x+7} 60Q${x} 65.4 ${x-7} 60Z" fill="#fff"/><circle cx="${x+.3}" cy="60" r="4.1" fill="${G('i')}"/><circle cx="${x+.3}" cy="60" r="1.9" fill="#0b0b0b"/><circle cx="${x+1.7}" cy="58.5" r="1.1" fill="#fff"/><path d="M${x-7.5} 60Q${x} 52.2 ${x+7.5} 60" stroke="${ol}" stroke-width="1.7" fill="none" stroke-linecap="round"/><path d="M${x-5} 63Q${x} 64.6 ${x+5} 63" stroke="${sk3}" stroke-width=".7" fill="none"/>`).join('');
  if(a.specs&&!h('monocle')&&!h('visiere'))s+=a.specs==='rondes'?`<g fill="none" stroke="#2b2b2b" stroke-width="1.8"><circle cx="48" cy="60" r="8.5"/><circle cx="72" cy="60" r="8.5"/><path d="M56.5 59Q60 56.5 63.5 59M39.5 59L32 57M80.5 59L88 57"/></g>`
   :`<g fill="none" stroke="#2b2b2b" stroke-width="1.8"><rect x="39" y="53" width="18" height="14" rx="3"/><rect x="63" y="53" width="18" height="14" rx="3"/><path d="M57 58Q60 56 63 58M39 58L32 57M81 58L88 57"/></g>`;
- s+=`<path d="M58 65Q57 70 60 71Q62 71 62.5 69" stroke="${sk3}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`;
+ s+=`<path d="M57 69.2Q60 71.4 63 69.2" stroke="${sk3}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
  if(im==='')s+=`<path d="M49 75Q60 86 71 75Q60 79 49 75Z" fill="#7a2e2e"/><path d="M52 76.2Q60 79 68 76.2L67 78Q60 80.5 53 78Z" fill="#fff"/>`;
  else if(im==='sourire')s+=`<path d="M50 75Q60 83 70 75" stroke="#7a2e2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
  else if(im==='concentre')s+=`<path d="M52 77Q60 78.5 68 76" stroke="#7a2e2e" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M63.5 77.3Q68.5 77.5 68 82Q64.5 82.5 63.5 77.3Z" fill="#e57b88" stroke="#b9505c" stroke-width=".6"/>`;
  else if(im==='eureka')s+=`<ellipse cx="60" cy="78" rx="4.6" ry="5.6" fill="#7a2e2e"/><ellipse cx="60" cy="80.5" rx="2.8" ry="2" fill="#e57b88"/>`;
- s+=`<circle cx="39" cy="71" r="5" fill="#f29e9e" opacity=".45"/><circle cx="81" cy="71" r="5" fill="#f29e9e" opacity=".45"/>`;
+ s+=`<ellipse cx="40" cy="71" rx="5" ry="3.2" fill="#f29e9e" opacity=".3"/><ellipse cx="80" cy="71" rx="5" ry="3.2" fill="#f29e9e" opacity=".25"/>`;
  if(a.freck!=='non')s+=`<g fill="${sk3}" opacity=".5"><circle cx="42" cy="67" r=".9"/><circle cx="45" cy="69" r=".9"/><circle cx="40" cy="70" r=".9"/><circle cx="78" cy="67" r=".9"/><circle cx="75" cy="69" r=".9"/><circle cx="80" cy="70" r=".9"/></g>`;
  if(a.patch){const [px,py,pr]=a.patch==='nez'?[60,66.5,-18]:[80,73,28];s+=`<g transform="translate(${px} ${py}) rotate(${pr})"><rect x="-7.5" y="-2.8" width="15" height="5.6" rx="2.6" fill="#f2c7a0" stroke="#d9a77c" stroke-width=".7"/><rect x="-2.6" y="-2.8" width="5.2" height="5.6" fill="#e8b48a"/><g fill="#d9a77c"><circle cx="-5" cy="-1" r=".45"/><circle cx="-5" cy="1" r=".45"/><circle cx="5" cy="-1" r=".45"/><circle cx="5" cy="1" r=".45"/></g></g>`}
  if(h('cambouis'))s+=`<path d="M32 73c4-4 10-3 12 1c1 4-4 6-8 5c-3 2-6-2-4-6z" fill="#3a3a3a" opacity=".55"/>`;
@@ -666,7 +704,144 @@ function invSVG(a={},rank=0,extra='',kid){
  if(h('ampoule'))s+=`<g transform="translate(102 16)"><circle r="13" fill="#ffd166" opacity=".35"/><circle r="9" fill="#ffd166"/><rect x="-4.5" y="8" width="9" height="7" rx="2" fill="#8d99ae"/><path d="M-3.5 -1l3.5 5 3.5-5" stroke="#ff8c42" stroke-width="1.8" fill="none"/></g>`;
  if(h('drone'))s+=`<g class="orbit" style="transform-origin:60px 60px;animation-duration:5s"><g transform="translate(106 22)"><rect x="-7" y="-3" width="14" height="7" rx="3" fill="#cfd6e0"/><circle cx="0" cy="1" r="1.8" fill="#e63946"/><path d="M-12 -5h8M4 -5h8" stroke="#5c677d" stroke-width="2"/></g></g>`;
  return s+'</svg>'}
-const avatar=(kid,rank=0,extra='')=>kid.theme==='atelier'?invSVG(kid.av,rank,extra,kid):catSVG(kid.av,rank,extra,kid);
+// Compagnons : chaque dessin tient dans une boîte locale 0..50, tourné vers la gauche.
+const OL = '#2a1a10';
+function COMP(id, U) {
+  const g = (a, b, c, n) => `<linearGradient id="${U}${n}" x1="0" y1="0" x2="${c ? 1 : 0}" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const ln = `stroke="${OL}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"`;
+  const eye = (x, y, r, col = '#2a1a10', iris) => `${iris ? `<circle cx="${x}" cy="${y}" r="${r}" fill="${iris}" ${ln}/><circle cx="${x}" cy="${y}" r="${r * .5}" fill="#120a06"/>` : `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`}<circle cx="${x - r * .35}" cy="${y - r * .4}" r="${r * .32}" fill="#fff"/>`;
+  switch (id) {
+    // ---------- clan ----------
+    case 'chaton': return `<defs>${g('#c9b8a3', '#8c7560', 0, 'a')}${g('#efe6da', '#cdbfae', 0, 'b')}</defs>
+      <path d="M38 44Q50 40 47 28Q45 22 41 25Q44 31 40 37" fill="url(#${U}a)" ${ln}/>
+      <path d="M14 46Q12 30 24 27Q36 26 38 38Q40 46 30 47Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M20 46Q20 36 26 34Q31 37 30 46Z" fill="url(#${U}b)"/>
+      <path d="M17 46q1-5 5-5q3 0 3 5M27 46q1-5 5-5q3 0 3 5" fill="url(#${U}b)" ${ln}/>
+      <path d="M8 16L9 2L18 9M30 9L37 2L38 16" fill="url(#${U}a)" ${ln}/><path d="M10.5 12L11 6L15 9.5M32 9.5L35.5 6L36 12" fill="#e9a0a0"/>
+      <ellipse cx="23" cy="18" rx="15.5" ry="13" fill="url(#${U}a)" ${ln}/>
+      <path d="M17 7q2 3 1 6M23 5v6M29 7q-2 3-1 6" fill="none" stroke="#6b5442" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="23" cy="23.5" rx="8" ry="5.5" fill="url(#${U}b)"/>
+      ${eye(16.5, 17, 4, 0, '#8fd16a')}${eye(29.5, 17, 4, 0, '#8fd16a')}
+      <path d="M21.5 21.5h3l-1.5 1.8z" fill="#d98a8a"/><path d="M23 23.3q-1.5 2-3.5 1M23 23.3q1.5 2 3.5 1" fill="none" stroke="${OL}" stroke-width="1"/>
+      <path d="M12 23l-8-1M12 25l-8 2M34 23l8-1M34 25l8 2" stroke="#fff" stroke-width=".8" opacity=".8"/>`;
+    case 'corbeau': return `<defs>${g('#3b4250', '#14171d', 0, 'a')}${g('#56606f', '#262b34', 1, 'b')}</defs>
+      <path d="M34 34l14 6l-2-9z" fill="#1b1f26" ${ln}/>
+      <path d="M12 26Q12 12 24 12Q34 13 37 26Q39 38 28 40Q16 41 12 26Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M22 24Q30 21 37 28Q40 35 33 38Q26 36 22 24Z" fill="url(#${U}b)" ${ln}/>
+      <path d="M26 28q4 2 7 7M27 31q3 2 5 5" fill="none" stroke="#7d8898" stroke-width=".9"/>
+      <circle cx="18" cy="13" r="9" fill="url(#${U}a)" ${ln}/>
+      <path d="M10 11L0 15L10 17Z" fill="#9aa0a8" ${ln}/><path d="M10 15L2 15.2" stroke="${OL}" stroke-width=".8"/>
+      ${eye(15, 11, 2.3, 0, '#f2c84b')}
+      <path d="M20 40v5M27 40v5M17 45h6M24 45h6" stroke="#6d5a3a" stroke-width="1.6" stroke-linecap="round"/>`;
+    case 'herisson': return `<defs>${g('#8a6a4c', '#4e3a28', 0, 'a')}${g('#f0dcc0', '#cfb08c', 0, 'b')}</defs>
+      <path d="M8 40Q6 18 26 14Q46 14 47 34Q48 42 40 44Z" fill="url(#${U}a)" ${ln}/>
+      ${Array.from({ length: 14 }, (_, i) => { const t = Math.PI * (1.05 + i * .068); const x = 28 + 20 * Math.cos(t * 1), y = 32 + 18 * Math.sin(t); return `<path d="M${(28 + 13 * Math.cos(t)).toFixed(1)} ${(32 + 13 * Math.sin(t)).toFixed(1)}L${(x + 4 * Math.cos(t)).toFixed(1)} ${(y + 4 * Math.sin(t)).toFixed(1)}" stroke="#3a2a1c" stroke-width="1.6" stroke-linecap="round"/>` }).join('')}
+      <path d="M2 34Q3 24 12 24Q20 25 20 35Q19 44 10 44Q3 43 2 34Z" fill="url(#${U}b)" ${ln}/>
+      <circle cx="2.5" cy="33" r="2.4" fill="${OL}"/><circle cx="1.8" cy="32.2" r=".7" fill="#fff"/>
+      ${eye(9.5, 30.5, 2)}<ellipse cx="12" cy="36" rx="2.5" ry="1.5" fill="#e9a0a0" opacity=".7"/>
+      <path d="M13 44v2M22 44v2M34 44v2" stroke="${OL}" stroke-width="2" stroke-linecap="round"/>`;
+    case 'loutre': return `<defs>${g('#9a6b45', '#5d3e26', 0, 'a')}${g('#f1dfc5', '#d4b893', 0, 'b')}</defs>
+      <path d="M30 46Q46 46 46 36Q46 32 42 33Q42 41 32 41" fill="url(#${U}a)" ${ln}/>
+      <path d="M12 47Q9 32 14 22Q19 15 26 18Q33 23 32 36Q32 47 24 48Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M16 46Q14 34 19 26Q25 26 27 36Q28 46 22 47Z" fill="url(#${U}b)"/>
+      <path d="M15 30q4 3 4 7M28 30q-3 3-4 7" fill="none" stroke="${OL}" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="16.5" cy="37.5" r="2.4" fill="#7a5134" ${ln}/><circle cx="25" cy="37.5" r="2.4" fill="#7a5134" ${ln}/>
+      <circle cx="10" cy="6" r="3" fill="#7a5134" ${ln}/><circle cx="30" cy="6" r="3" fill="#7a5134" ${ln}/>
+      <ellipse cx="20" cy="13" rx="12" ry="10" fill="url(#${U}a)" ${ln}/>
+      <ellipse cx="20" cy="17" rx="7" ry="4.8" fill="url(#${U}b)"/>
+      ${eye(14.5, 11.5, 2.3)}${eye(25.5, 11.5, 2.3)}
+      <ellipse cx="20" cy="15" rx="2.3" ry="1.6" fill="${OL}"/><path d="M20 16.5v1.5q-2 1.6-3.5.6M20 18q2 1.6 3.5.6" fill="none" stroke="${OL}" stroke-width=".9"/>
+      <path d="M14 17l-9-1M14 19l-8 2M26 17l9-1M26 19l8 2" stroke="#fff" stroke-width=".7" opacity=".85"/>`;
+    case 'ecureuil': return `<defs>${g('#d4743a', '#9a4a1e', 0, 'a')}${g('#f6e6cf', '#e0c49c', 0, 'b')}</defs>
+      <path d="M30 46Q50 46 48 26Q47 8 34 8Q28 9 31 14Q41 14 40 26Q39 36 28 38" fill="url(#${U}a)" ${ln}/>
+      <path d="M37 13q4 5 3 12M43 18q1 6-1 11" fill="none" stroke="#f0a36a" stroke-width="1.2" opacity=".8"/>
+      <path d="M10 46Q8 32 16 26Q26 24 28 36Q29 46 20 47Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M14 45Q13 35 18 30Q23 32 23 40Q23 46 18 46Z" fill="url(#${U}b)"/>
+      <ellipse cx="13" cy="35" rx="3" ry="2.5" fill="#a85a2a" ${ln}/><circle cx="12" cy="33" r="3" fill="#8a6038" ${ln}/>
+      <path d="M8 11L9 2L15 8M21 8L25 1L27 10" fill="url(#${U}a)" ${ln}/>
+      <ellipse cx="17" cy="17" rx="11" ry="9.5" fill="url(#${U}a)" ${ln}/>
+      <ellipse cx="13" cy="21" rx="6" ry="4" fill="url(#${U}b)"/>
+      ${eye(12, 15, 2.4)}${eye(21.5, 15, 2.2)}
+      <circle cx="7.5" cy="20" r="1.4" fill="${OL}"/>`;
+    // ---------- labo ----------
+    case 'perroquet': return `<defs>${g('#4fc46a', '#1e7d3c', 0, 'a')}${g('#e94b3c', '#a8261c', 0, 'b')}${g('#3fa0e6', '#1f5fa0', 1, 'c')}</defs>
+      <path d="M26 36L34 50L38 48L30 34Z" fill="url(#${U}b)" ${ln}/><path d="M30 35L42 48L45 45L33 33Z" fill="url(#${U}c)" ${ln}/>
+      <path d="M12 26Q10 12 22 10Q34 11 35 26Q36 38 26 40Q14 40 12 26Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M22 22Q31 20 35 28Q36 36 29 38Q24 33 22 22Z" fill="url(#${U}c)" ${ln}/>
+      <path d="M24 30q5 0 9 3" fill="none" stroke="#ffd166" stroke-width="1.4"/>
+      <circle cx="18" cy="12" r="9.5" fill="url(#${U}a)" ${ln}/>
+      <path d="M16 3Q15-2 20 1Q20 4 18 5M20 3.5Q22-1 25 3Q23 5 21 5.5" fill="#e94b3c" ${ln}/>
+      <ellipse cx="14.5" cy="11.5" rx="4" ry="3.6" fill="#fff" ${ln}/>
+      ${eye(14, 11.5, 1.8)}
+      <path d="M9 10Q2 10 3 17Q4 21 7 19Q6 15 10 15Z" fill="#f2c84b" ${ln}/><path d="M9.5 15Q6 16 6.5 19" fill="none" stroke="${OL}" stroke-width="1"/>
+      <path d="M17 40v4M24 40v4M14 44h6M21 44h6" stroke="#7d8898" stroke-width="1.6" stroke-linecap="round"/>`;
+    case 'souris': return `<defs>${g('#b9bec7', '#7d838f', 0, 'a')}${g('#f2c4c8', '#d8949b', 0, 'b')}</defs>
+      <path d="M32 42Q46 46 47 34Q47 28 43 30" fill="none" stroke="#d8949b" stroke-width="2" stroke-linecap="round"/>
+      <path d="M12 46Q10 32 18 27Q28 26 32 36Q34 46 24 47Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M16 45Q15 36 20 32Q25 34 26 41Q26 46 21 46Z" fill="#e6e8ec"/>
+      <circle cx="17" cy="38" r="2.2" fill="url(#${U}b)" ${ln}/>
+      <circle cx="8" cy="8" r="7" fill="url(#${U}a)" ${ln}/><circle cx="8" cy="8" r="4.2" fill="url(#${U}b)"/>
+      <circle cx="30" cy="8" r="7" fill="url(#${U}a)" ${ln}/><circle cx="30" cy="8" r="4.2" fill="url(#${U}b)"/>
+      <path d="M8 22Q8 10 19 10Q30 11 29 21Q28 28 18 29Q11 29 6 26Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M8 17h22" stroke="#4a3a2a" stroke-width="1.6"/>
+      <circle cx="13.5" cy="17.5" r="4.2" fill="#bfe3ff" stroke="#b5813a" stroke-width="1.8"/><circle cx="23.5" cy="17.5" r="4.2" fill="#bfe3ff" stroke="#b5813a" stroke-width="1.8"/>
+      ${eye(13.5, 17.5, 1.9)}${eye(23.5, 17.5, 1.9)}
+      <circle cx="5.5" cy="24.5" r="1.8" fill="#d8949b" ${ln}/>
+      <path d="M8 25l-7-1M8 26.5l-6 2" stroke="#fff" stroke-width=".7"/>`;
+    case 'chatlabo': return `<defs>${g('#f2a65a', '#c26a26', 0, 'a')}${g('#fff4e4', '#f0d6b4', 0, 'b')}</defs>
+      <path d="M36 46Q50 44 46 30Q44 26 41 28Q44 36 36 40" fill="url(#${U}a)" ${ln}/>
+      <path d="M12 47Q10 30 22 27Q34 27 37 38Q38 47 28 48Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M18 47Q18 36 24 34Q29 37 29 47Z" fill="url(#${U}b)"/>
+      <path d="M20 33q3 1 5 0M31 34q2 2 3 6" fill="none" stroke="#a5521a" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M6 16L7 3L16 9M28 9L35 3L36 16" fill="url(#${U}a)" ${ln}/><path d="M8.5 12L9 6.5L13 9.5M30.5 9.5L33.5 6.5L34 12" fill="#ffb8a8"/>
+      <ellipse cx="21" cy="18" rx="15" ry="12.5" fill="url(#${U}a)" ${ln}/>
+      <path d="M15 8q2 3 1 5M21 6v5M27 8q-2 3-1 5" fill="none" stroke="#a5521a" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="21" cy="23.5" rx="8" ry="5.5" fill="url(#${U}b)"/>
+      ${eye(14.5, 17, 3.6, 0, '#5ab0e6')}${eye(27.5, 17, 3.6, 0, '#5ab0e6')}
+      <path d="M19.5 21.5h3l-1.5 1.8z" fill="#e27a7a"/><path d="M21 23.3q-1.5 2-3.5 1M21 23.3q1.5 2 3.5 1" fill="none" stroke="${OL}" stroke-width="1"/>
+      <path d="M10 23l-8-1M10 25l-8 2M32 23l8-1M32 25l8 2" stroke="#fff" stroke-width=".8"/>
+      <path d="M13 31Q21 35 29 31" fill="none" stroke="#2f8fd6" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="34.5" r="2.4" fill="#ffd166" ${ln}/>`;
+    case 'chouette': return `<defs>${g('#a88160', '#6a4b32', 0, 'a')}${g('#f3e3c8', '#d9bf98', 0, 'b')}</defs>
+      <path d="M8 18Q4 36 12 44Q22 49 32 44Q40 36 36 18Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M13 26Q12 40 22 44Q32 40 31 26Q22 22 13 26Z" fill="url(#${U}b)"/>
+      ${[[17, 31], [22, 34], [27, 31], [19, 38], [25, 38]].map(([x, y]) => `<path d="M${x - 2} ${y}q2 2 4 0" fill="none" stroke="#a88160" stroke-width="1.2"/>`).join('')}
+      <path d="M6 22Q2 32 8 40Q10 30 12 24Z" fill="#5a3e28" ${ln}/><path d="M38 22Q42 32 36 40Q34 30 32 24Z" fill="#5a3e28" ${ln}/>
+      <path d="M6 6L12 10M38 6L32 10" stroke="${OL}" stroke-width="1.4"/>
+      <path d="M5 4Q8 14 8 18Q22 24 36 18Q36 14 39 4Q30 9 22 9Q14 9 5 4Z" fill="url(#${U}a)" ${ln}/>
+      <circle cx="15" cy="15" r="6.5" fill="url(#${U}b)" ${ln}/><circle cx="29" cy="15" r="6.5" fill="url(#${U}b)" ${ln}/>
+      ${eye(15, 15, 3.6, 0, '#f2a93b')}${eye(29, 15, 3.6, 0, '#f2a93b')}
+      <circle cx="29" cy="15" r="6.2" fill="none" stroke="#d4a64a" stroke-width="1.6"/><path d="M35 17q3 6 1 12" fill="none" stroke="#d4a64a" stroke-width=".8"/>
+      <path d="M20 19L22 25L24 19Z" fill="#f2c84b" ${ln}/>
+      <path d="M17 45v3M27 45v3" stroke="#f2c84b" stroke-width="2" stroke-linecap="round"/>`;
+  }
+  return '';
+}
+const COMPS = {
+  clan: [['chaton', 'Chaton apprenti', 'sol'], ['corbeau', 'Corbeau messager', 'epaule'], ['herisson', 'Hérisson', 'sol'], ['ecureuil', 'Écureuil roux', 'sol']],
+  atelier: [['perroquet', 'Perroquet', 'epaule'], ['souris', 'Souris à lunettes', 'epaule'], ['chatlabo', 'Chat de labo', 'sol'], ['chouette', 'Chouette savante', 'epaule']]
+};
+// placement dans le repère de l'avatar
+function compPlace(theme, id, U) {
+  const pos = (COMPS[theme].find(c => c[0] === id) || [])[2];
+  const T = theme === 'clan'
+    ? (pos === 'epaule' ? 'translate(84 52) scale(.82)' : 'translate(80 82) scale(.86)')
+    : (pos === 'epaule' ? 'translate(80 50) scale(.8)' : 'translate(78 76) scale(.86)');
+  return `<g class="comp" transform="${T}">${COMP(id, U)}</g>`;
+}
+
+let CU=0;const compTh=kid=>kid.theme==='atelier'?'atelier':'clan';
+const avatar=(kid,rank=0,extra='')=>{let s=kid.theme==='atelier'?invSVG(kid.av,rank,extra,kid):catSVG(kid.av,rank,extra,kid);
+ const c=kid.av&&kid.av.comp;if(c&&kid.id&&COMPS[compTh(kid)].some(x=>x[0]===c)&&compState(kid).has)s=s.replace(/<\/svg>$/,compPlace(compTh(kid),c,'cp'+(CU++))+'</svg>');return s};
+const compCfg=cfg=>({on:true,tier:2,fam:true,lose:0,...(cfg.comp||{})});
+function famMonth(cfg,m){let s=0;for(const k of cfg.kids){const ds=stats(k.id).days;for(const d in ds)if(d.startsWith(m))s+=ds[d].total}return s}
+function compState(kid){const D=data(),cfg=D.cfg,C=compCfg(cfg);if(!C.on)return {on:false};const key='comp_'+kid.id;if(D.st[key])return D.st[key];
+ const st=stats(kid.id),T=today(),cur=monthOf(T),g0=cfg.start?cfg.start.slice(0,7):'';const ms=Object.keys(st.months).filter(m=>m>=g0);if(!ms.includes(cur))ms.push(cur);ms.sort();
+ const ti=+C.tier,lt=+C.lose;let has=false,since='',lost='';
+ for(const m of ms){const pts=Math.max(0,st.months[m]||0),tr=tiersFor(cfg,m,kid.id);
+  if(has&&m<cur&&lt>=0&&pts<tr[lt].pts){has=false;lost=m}
+  if(!has&&pts>=tr[ti].pts&&(!C.fam||famMonth(cfg,m)>=cfg.family.target)){has=true;since=m;lost=''}}
+ const tc=tiersFor(cfg,cur,kid.id),warn=has&&since<cur&&lt>=0&&+T.slice(8)>=15&&st.month<tc[lt].pts;
+ return D.st[key]={on:true,has,since,lost,warn,need:lt>=0?tc[lt]:null,goal:tc[ti]}}
 
 /* ================= décors ================= */
 function sitCat(x,y,s,fur,eyes,pat,flip){const dk=lum(fur)<.25?shade(fur,.3):shade(fur,-.3),lt=lum(fur)>.8?'#fffdf8':shade(fur,.3);
@@ -838,7 +1013,11 @@ function fxBig(kid){if(reduced())return;const id=equipped(kid,'big',stats(kid.id
   case 'tesla':spawn('<div class="flashall"></div>',W/2,H/2,Math.max(W,H)*2,'','blink',.9);for(let i=0;i<6;i++)spawn(`<svg viewBox="0 0 40 100"><path d="M24 0L8 46h12L6 100l30-60H22L32 0z" fill="#bfe9ff" stroke="#fff" stroke-width="2"/></svg>`,rnd(40,W-40),rnd(80,H-80),rnd(80,140),'','zap',.5,i*.15);break;
   case 'portail':spawn('<div class="vortex"></div>',W/2,H/2,Math.min(W,H)*.7,'','portal',2.2,0,'ease-in-out');break;
   default:confetti(kid.theme)}}
-function fxPreview(kid,type,id,x,y){const k=clone(kid);k.av.eq={...(k.av.eq||{}),[type]:id};if(type==='tick')fxTick(k,null,x,y);else if(type==='big')fxBig(k)}
+function fxScreen(kid,id){if(reduced())return;const k=clone(kid);if(id)k.av.eq={...(k.av.eq||{}),tick:id};const W=innerWidth,H=innerHeight,f=document.createElement('div');
+ f.className='fxflash';f.style.setProperty('--c',kid.theme==='clan'?'rgba(242,177,52,.55)':'rgba(255,140,66,.55)');document.body.appendChild(f);setTimeout(()=>f.remove(),900);
+ const P=[];for(let r=0;r<3;r++)for(let c=0;c<4;c++)P.push([W*(c+.5)/4+rnd(-50,50),H*(r+.5)/3+rnd(-40,40)]);P.sort(()=>Math.random()-.5);
+ P.forEach(([x,y],i)=>setTimeout(()=>fxTick(k,null,x,y),i*75))}
+function fxPreview(kid,type,id,x,y){const k=clone(kid);k.av.eq={...(k.av.eq||{}),[type]:id};if(type==='tick')fxScreen(k,id);else if(type==='big')fxBig(k)}
 
 /* ----- cérémonie de déblocage ----- */
 function checkUnlocks(kid){if(!kid||S.modal)return;const total=stats(kid.id).total,n=unlocks(kid.theme).filter(u=>u.at<=total).length+honors(total),seen=LS.get('mm_seen',{});
@@ -870,10 +1049,13 @@ function collView(){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid);
  const nx=nextUnlock(kid.theme,st.total);
  const path=L.map(u=>{const done=u.at<=st.total,isNext=u===nx.u;const pct=isNext?Math.round((st.total-nx.from)/Math.max(1,u.at-nx.from)*100):0;
   return `<div class="step ${done?'done':isNext?'next':'lock'}"><span class="sp">${u.at}</span><div><span class="sk">${esc(UTYPE[u.type])}</span><b>${esc(u.name)}</b>${isNext?`<div class="meter"><i style="width:${pct}%"></i></div><small>encore ${u.at-st.total} ${u1}</small>`:''}</div>${done?`<span class="sc">${I.check}</span>`:''}</div>`}).join('');
- return `<div class="kid theme-${kid.theme} coll"><header class="kbar"><button class="back" data-act="kidback">‹ Mes missions</button><div class="kname"><b>Ma collection</b><span>${got+h} récompenses débloquées${h?` dont ${h} ${h>1?HONOR[kid.theme][1]:HONOR[kid.theme][0].toLowerCase()}`:''}</span></div>
+ return `<div class="kid theme-${kid.theme} coll"><header class="kbar"><button class="back" data-act="kidback">‹ Mon espace</button><div class="kname"><b>Ma collection</b><span>${got+h} récompenses débloquées${h?` dont ${h} ${h>1?HONOR[kid.theme][1]:HONOR[kid.theme][0].toLowerCase()}`:''}</span></div>
  <div class="kpts"><b>${th.icon}${st.total}</b><span>${u1} au total</span></div></header>
  <div class="cgrid"><div class="ccol"><section class="cbox hero"><div class="bigav${avClass(kid,st.total)}" data-act="kpow" role="button" aria-label="Lancer mon pouvoir" style="cursor:pointer">${avatar(kid,st.total)}</div><h2>${esc(kid.name)}</h2><span class="sub">${esc([kid.theme==='clan'?kid.av.warrior:kid.av.title,rk.name].filter(Boolean).join(' · '))}</span>
  <button class="btn lite" data-act="avatar" data-id="${esc(kid.id)}">Couleurs et accessoires</button></section>
+ ${(()=>{const cs=compState(kid);if(!cs.on)return '';const L2=COMPS[compTh(kid)];
+  return `<section class="cbox compbox"><h3>Mon compagnon</h3><p class="sub">${cs.has?(kid.av.comp?'Il t\'accompagne partout. Touche-en un autre pour changer.':'Un compagnon veut te rejoindre ! Choisis-le.'):cs.lost?'Ton compagnon est parti après un mois difficile. Tu peux en regagner un.':''}${cs.has?'':` Atteins le palier ${cs.goal.n} ce mois-ci${compCfg(cfg).fam?' et l\'objectif famille du mois':''} pour qu\'un compagnon te rejoigne.`}${cs.warn&&cs.need?` Attention : atteins le palier ${cs.need.n} (${cs.need.pts} ${u1}) avant la fin du mois, sinon il partira.`:''}</p>
+  <div class="comps">${L2.map(([id,nm])=>`<button class="compc ${cs.has?'':'lock'} ${kid.av.comp===id&&cs.has?'sel':''}" ${cs.has?`data-act="compick" data-id="${id}"`:'disabled'}><svg viewBox="-4 -4 58 58">${COMP(id,'cc'+id)}</svg><b>${esc(nm)}</b><small>${!cs.has?'🔒':kid.av.comp===id?'Avec moi':'Choisir'}</small></button>`).join('')}</div></section>`})()}
  <section class="cbox"><h3>Mes pouvoirs</h3><p class="sub">Touche un pouvoir pour l'équiper et le voir en action.</p>${pw('tick','Quand je coche une mission')}${pw('big','Quand je termine un moment')}${pw('idle','Animation de mon personnage')}</section>
  <section class="cbox"><h3>Mes cadres</h3>${pw('frame','Autour de mon personnage')}</section></div>
  <section class="cbox"><h3>Le chemin des récompenses</h3><p class="sub">${L.length} récompenses à gagner, puis des ${HONOR[kid.theme][1]} tous les ${HONOR_STEP} ${u1}.</p><div class="path">${path}
@@ -951,7 +1133,7 @@ function fixTiers(t){t=(t||[]).map(x=>({...x}));while(t.length<4){const l=t[t.le
 function tiersFor(cfg,month,kid){const R=cfg.rewards||{};if(R[month]&&R[month][kid])return fixTiers(R[month][kid].tiers);
  const prev=Object.keys(R).filter(m=>m<month&&R[m][kid]).sort().pop();return prev?fixTiers(R[prev][kid].tiers):autoTiers(cfg,month,kid)}
 const surpriseFor=(cfg,month,kid)=>!!(cfg.rewards&&cfg.rewards[month]&&cfg.rewards[month][kid]&&cfg.rewards[month][kid].surprise);
-function familyProgress(cfg){const f=cfg.family;let s=0;for(const k of cfg.kids){const st=stats(k.id);for(const d in st.days)if(d>=f.start)s+=st.days[d].total}return s}
+function familyProgress(cfg){return famMonth(cfg,monthOf(today()))}
 const initsFor=(cfg,kid)=>(cfg.initiatives||[]).filter(i=>i.active!==false&&(!i.kids||!i.kids.length||i.kids.includes(kid)));
 const initCount=(kid,initId,date)=>(data().idx[kid+'|'+date]||[]).filter(e=>e.kind==='init'&&e.task===initId&&counts(e)).length;
 
@@ -960,7 +1142,8 @@ const S={screen:'home',kid:null,moment:curMoment(),ptab:'today',pdate:today(),pm
 const app=$('#app'),modal=$('#modal');
 function go(screen,extra={}){Object.assign(S,{screen},extra);render();window.scrollTo(0,0)}
 function render(){const D=data();if(!DEVICE.setup||!D.cfg){app.innerHTML=setupView();renderModal();return}
- app.innerHTML=S.screen==='kid'?kidView():S.screen==='coll'?collView():S.screen==='parent'?parentView():homeView();renderModal();
+ const RK=S.screen+'|'+(S.ktab||'')+'|'+(S.ptab||''),sy=window.scrollY,keep=S._rk===RK;S._rk=RK;
+ app.innerHTML=S.screen==='kid'?kidView():S.screen==='coll'?collView():S.screen==='parent'?parentView():homeView();renderModal();window.scrollTo(0,keep?sy:0);
  if((S.screen==='kid'||S.screen==='coll')&&!S.modal)setTimeout(()=>checkUnlocks(data().cfg.kids.find(k=>k.id===S.kid)),400)}
 function softRender(){const a=document.activeElement;if(S.modal)return;if(S.screen==='parent'&&a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;if(S.screen==='parent'&&!['today','history','settings'].includes(S.ptab))return;if(S.screen==='coll')return;if(!DEVICE.setup)return;render()}
 function syncLabel(){if(!DEVICE.api)return 'Mode local : données sur cet appareil uniquement';
@@ -985,7 +1168,7 @@ function homeView(){const {cfg}=data(),fp=familyProgress(cfg),f=cfg.family,m=mon
  const cards=cfg.kids.map(k=>{const st=stats(k.id),rk=rankOf(k,st.total),di=st.days[today()]||dayInfo(cfg,data().idx,k.id,today()),th=THEMES[k.theme];
   const pct=di.sch?Math.round(di.nd/di.sch*100):0;
   return `<button class="kcard" data-act="kid" data-id="${esc(k.id)}" style="background:${k.theme==='clan'?'#1b3a27':'#14507f'}">${homeArt(k.theme)}
-  <div class="av">${avatar(k,st.total)}</div><h2>${esc(k.name)}</h2><p>${esc(rk.name)} · ${st.month} ${th.unit} ce mois</p>
+  <div class="av">${avatar(k,st.total)}</div><h2>${esc(k.name)}</h2><p>${esc(rk.name)}</p><p class="kcpts">${th.icon}<b>${st.month}</b> ${th.unit} ce mois</p>
   <div class="meter" style="--m:${k.theme==='clan'?'#8cc06b':'#ffd166'}"><i style="width:${pct}%"></i></div><p style="margin:8px 0 0;font-size:15px">${di.nd}/${di.sch} missions aujourd'hui</p></button>`}).join('');
  return `<div class="home"><div class="home-top"><h1>Mission Maison<small>${esc(fmtDate(today()))} · qui part en mission ?</small></h1>
  <button class="plock" data-act="pin" aria-label="Espace parent">${I.lock}</button></div>
@@ -1051,27 +1234,53 @@ function kidView(){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid);i
  <div class="tlabels">${tiers.map((t,i)=>`<div class="${st.month>=t.pts?'got':''}"><b>${t.n} · ${t.pts}</b>${sur?'Surprise !':esc(t.gift||'À découvrir')}</div>`).join('')}</div></div>`;
  const sch=scheduled(cfg,kid.id,T),mom=S.moment,inits=initsFor(cfg,kid.id);
  const momNav=`<nav class="moments">${MOMENTS.map(x=>{const mm=di.mom[x];return `<button class="mom ${x===mom?'on':''} ${mm.n&&mm.d===mm.n?'full':''}" data-act="mom" data-m="${x}"><b>${MLABEL[x]}</b><span>${mm.n?`${mm.d}/${mm.n} · ${esc(th.moments[x])}`:'Rien à faire'}</span></button>`}).join('')}
- <button class="mom initab ${mom==='init'?'on':''}" data-act="mom" data-m="init"><b>Initiatives</b><span>${initLock(cfg,kid.id,T)?'🔒 Verrouillées':`${di.ninit?di.ninit+" aujourd'hui · ":''}${esc(th.moments.init)}`}</span></button></nav>`;
+ ${(()=>{const df=defis(cfg,kid.id),wk=weekKey(T);if(!df.length)return '';const dn=df.filter(t=>{const e=D.byId.get(`${wk}_${kid.id}_${t.id}`);return e&&e.status!=='cancelled'&&e.status!=='refused'}).length;return `<button class="mom defitab ${mom==='defi'?'on':''} ${dn===df.length?'full':''}" data-act="mom" data-m="defi"><b>Défi ⭐</b><span>${dn===df.length?'Relevé !':'À relever cette semaine'}</span></button>`})()}<button class="mom initab ${mom==='init'?'on':''}" data-act="mom" data-m="init"><b>Initiatives</b><span>${initLock(cfg,kid.id,T)?'🔒 Verrouillées':`${di.ninit?di.ninit+" aujourd'hui · ":''}${esc(th.moments.init)}`}</span></button></nav>`;
  let main='';
  if(mom==='init')main=initView(kid,th,inits,T);
+ else if(mom==='defi'){const df=defis(cfg,kid.id),wk=weekKey(T);main=`<div class="defi"><h3>Défi de la semaine</h3><p>${esc(th.defiTxt)}</p>${df.map(t=>taskBtn(t,D.byId.get(`${wk}_${kid.id}_${t.id}`),th,true)).join('')}</div>`}
  else{const list=sch.filter(t=>t.moment===mom);
   if(!list.length)main=`<div class="empty">Pas de mission pour ce moment aujourd'hui.</div>`;
   else{const order=cfg.rooms.map(r=>r.id),groups={};list.forEach(t=>(groups[t.room]||(groups[t.room]=[])).push(t));
    main=`<div class="rooms">${Object.keys(groups).sort((a,b)=>order.indexOf(a)-order.indexOf(b)).map(rid=>{const r=cfg.rooms.find(x=>x.id===rid)||{label:rid,icon:'🏠'};
     return `<section class="room"><h3><span class="ri">${esc(r.icon)}</span>${esc(r.label)}</h3>${groups[rid].map(t=>taskBtn(t,D.byId.get(`${T}_${kid.id}_${t.id}`),th)).join('')}</section>`}).join('')}</div>`}
-  const df=defis(cfg,kid.id),wk=weekKey(T);
-  if(df.length)main+=`<div class="defi"><h3>Défi de la semaine</h3><p>${esc(th.defiTxt)}</p>${df.map(t=>taskBtn(t,D.byId.get(`${wk}_${kid.id}_${t.id}`),th,true)).join('')}</div>`}
+  }
  {const pz=pauseOf(cfg,kid.id,T),ml=[0,1,2].flatMap(i=>(D.idx[kid.id+'|'+addDays(T,-i)]||[]).filter(e=>e.kind==='malus'&&counts(e)));let top='';
   if(pz&&mom!=='init'){const P=PAUSE[pz.why]||PAUSE.autre;top+=`<div class="kban"><span>${P[0]}</span><div><b>${pz.why==='malade'?'Repose-toi bien !':pz.why==='vacances'?'Bonnes vacances !':'Pause'}</b>${pz.to>T?` Jusqu'au ${esc(fmtDate(pz.to))}.`:''} Tes missions sont facultatives et ta série est protégée. Chaque mission faite te rapporte quand même des ${esc(th.unit)}.</div></div>`}
   if(ml.length)top+=ml.map(e=>`<div class="kban mal"><span>⚠️</span><div><b>Malus ${e.pts} ${esc(th.unit)}</b>${e.date!==T?` (${esc(fmtDate(e.date))})`:''} : ${esc(e.label)}</div></div>`).join('');
   main=top+main}
- const sub=[kid.theme==='clan'?kid.av.warrior:kid.av.title,rk.name].filter(Boolean).join(' · ');
- const HV=['D','E'].includes(TABSTYLE())?TABSTYLE():'';
- return `<div class="kid theme-${kid.theme}"><header class="kbar kbarK"><button class="back" data-act="home">‹ Retour</button>
- <div class="kavw"><button class="kav${avClass(kid,st.total)}" data-act="kpow" aria-label="Lancer mon pouvoir">${avatar(kid,st.total)}</button><button class="kavtag" data-act="coll">Collection</button></div>
- <div class="kname"><div class="knrow"><b>${esc(kid.name)}</b><span class="kpin">${th.icon}<em>${st.month}</em><small>${th.unit}<br>en ${MOIS[+m.slice(5)-1]}</small></span></div><span>${esc(sub)}</span></div>${nextBar(kid,st)}
- ${HV?tabNav(kid,st,rk,di,HV):''}${HV==='E'?'':`<div class="kpts"><b>${th.icon}${st.month}</b><span>${th.unit} en ${MOIS[+m.slice(5)-1]}</span></div>`}</header>
- ${tierBar}${kidBody(kid,st,rk,di,momNav,main,cfg)}</div>`}
+ const sub=[kid.theme==='clan'?kid.av.warrior:kid.av.title,rk.name].filter(Boolean).join(' · '),tab=S.ktab||'hub',MO=MOIS[+m.slice(5)-1];
+ const nbOn=BADGES.filter(([k,v])=>st[k]>=v).length,pw=equipped(kid,'tick',st.total),pu=pw&&unlocks(kid.theme).find(u=>u.id===pw),fam=famBlock(cfg,familyProgress(cfg));
+ const ico=`<svg viewBox="0 0 24 24">${(kid.theme==='clan'?I.paw:I.gear).replace(/<\/?svg[^>]*>/g,'')}</svg>`;
+ const MW={matin:'ton matin',aprem:"ton après-école",soir:'ta soirée'};let cm=S.moment&&MOMENTS.includes(S.moment)?S.moment:curMoment();
+ const fullM=x=>{const q=di.mom[x];return !q||!q.n||q.d===q.n};if(fullM(cm))cm=MOMENTS.find(x=>!fullM(x))||'';
+ const nt=tiers.find(t=>st.month<t.pts),pz=pauseOf(cfg,kid.id,T);
+ const msg=pz?(pz.why==='vacances'?'Bonnes vacances ! Tes missions sont facultatives.':'Repose-toi bien ! Ta série est protégée.')
+  :cm?`Encore ${di.mom[cm].n-di.mom[cm].d} mission${di.mom[cm].n-di.mom[cm].d>1?'s':''} pour finir ${MW[cm]} !`
+  :nt?`Journée terminée, bravo ! Plus que ${nt.pts-st.month} ${th.unit} pour le palier ${nt.n}${!sur&&nt.gift?' : '+esc(nt.gift):''}.`:'Tous les paliers sont atteints ce mois-ci. Incroyable !';
+ const hubTier=`<div class="htier"><div class="meter"><i style="width:${pct}%"></i>${tiers.map((t,i)=>`<span class="tmark ${st.month>=t.pts?'got':''}" style="left:${(i+1)*25}%;background:${TIER_COL[i]}">${TIER_NUM[i]}</span>`).join('')}</div>
+ <div class="tlabels">${tiers.map((t,i)=>`<div class="${st.month>=t.pts?'got':''} ${t===nt?'nx':''}"><b>${t.n} · ${t.pts}</b><span>${st.month>=t.pts?'Gagné !':sur?'Surprise !':esc(t.gift||'')}</span>${t===nt?`<em>encore ${t.pts-st.month}</em>`:''}</div>`).join('')}</div></div>`;
+ const flame=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7c0 2 1 3 2 3c0-3-1-5 1-8z" fill="#ff8c42"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 1-2.5 1.5-3.5c.3 1 .8 1.5 1.5 1.5c0-1-.3-2 0-3z" fill="#ffd166"/></svg>`;
+ const nx=nextUnlock(kid.theme,st.total),npct=Math.round((st.total-nx.from)/Math.max(1,nx.u.at-nx.from)*100),pop=S.hubPop;S.hubPop=0;
+ const MY={matin:'mon matin',aprem:'mon après-école',soir:'ma soirée'};const ctaT=cm?`Cocher ${MY[cm]}`:'Bravo, journée terminée !',ctaS=cm?`${di.mom[cm].d}/${di.mom[cm].n} · ${di.nd} sur ${di.sch} aujourd'hui`:'Défi de la semaine et initiatives encore ouverts';
+ if(tab==='hub')return `<div class="kid hub theme-${kid.theme}"><div class="hubtop"><button class="back" data-act="home">‹ Accueil</button><p class="hubmsg">${msg}</p></div>
+ ${(()=>{const cs=compState(kid);if(!cs.on)return '';const t=cs.has&&!kid.av.comp?'Un compagnon veut te rejoindre ! Touche ici pour le choisir.':cs.warn&&cs.need?`Ton compagnon s'inquiète : atteins le palier ${cs.need.n} avant la fin du mois, sinon il partira.`:!cs.has&&cs.lost&&cs.lost===monthOf(addDays(T.slice(0,8)+'01',-1))?'Ton compagnon est parti après un mois difficile. Palier '+cs.goal.n+' + objectif famille pour en retrouver un.':'';return t?`<button class="hubcomp ${cs.warn?'warn':''}" data-act="coll">${t}</button>`:''})()}
+ <div class="hubgrid"><section class="hubav"><button class="kav big${avClass(kid,st.total)}" data-act="kpow" aria-label="Lancer mon pouvoir">${avatar(kid,st.total)}</button>
+  <div class="hubname"><b>${esc(kid.name)}</b><span>${esc(kid.theme==='clan'?kid.av.warrior||'':kid.av.title||'')}</span></div>
+  <div class="hubrank">${esc(rk.name)}</div>
+  <button class="hubnext" data-act="coll"><span>Prochaine récompense de ton univers</span><b>${esc(nx.u.name)}</b><span class="meter"><i style="width:${npct}%"></i></span><small>encore ${nx.u.at-st.total} ${th.unit} au total · Ma collection ›</small></button></section>
+ <section class="hubinfo"><div class="hubpts ${pop?'pop':''}"><span class="kpin">${th.icon}<em>${st.month}</em></span><span>${esc(th.unit)}<br>en ${MO}</span><span class="hubtoday"><b>${di.nd}/${di.sch}</b> missions<br>aujourd'hui</span></div>
+  ${hubTier}
+  <div class="hubtiles"><div class="htile"><small>Mon grade</small><b>${rk.i+1}<i>/${rk.count}</i></b><span>${esc(rk.name)}</span></div>
+  <div class="htile"><small>Mes trophées</small><b>${nbOn}<i>/${BADGES.length}</i></b><span>à décrocher dans ton univers</span></div>
+  <div class="htile fl"><small>Ma série</small><b>${flame}${st.run}<i> j</i></b><span>${st.run?`journée${st.run>1?'s':''} parfaite${st.run>1?'s':''} d'affilée`:'Fais une journée parfaite !'}</span></div>
+  <div class="htile"><small>Mon pouvoir</small><b class="pw">${pu?esc(pu.name):'Bientôt'}</b>${pu?`<button class="htry" data-act="kpow">Essayer</button>`:`<span>Dès 25 ${esc(th.unit)}</span>`}</div></div>
+  ${fam}</section></div>
+ <nav class="hubgo"><button class="hgo main" data-act="ktab" data-k="missions"><span class="hgi">${I.check}</span><span><b>${ctaT}</b><small>${ctaS}</small></span><em>›</em></button>
+ <button class="hgo" data-act="ktab" data-k="progress"><span class="hgi">${ico}</span><span><b>Mon univers</b><small>${esc(kid.theme==='clan'?(kid.av.clan||CLANS[0]):'Mon labo')} · ${kid.theme==='clan'?'camp, rang, trophées':'labo, machines, trophées'}</small></span><em>›</em></button></nav></div>`;
+ const hd=`<header class="khd"><button class="back" data-act="ktab" data-k="hub">‹ Mon espace</button><button class="kav${avClass(kid,st.total)}" data-act="kpow" aria-label="Lancer mon pouvoir">${avatar(kid,st.total)}</button>
+ <div class="kname"><div class="knrow"><b>${esc(kid.name)}</b><span class="kpin">${th.icon}<em>${st.month}</em><small>${th.unit}<br>en ${MO}</small></span></div><div class="minitier"><div class="mtbar"><i style="width:${pct}%"></i>${tiers.map((t,i)=>`<b class="${st.month>=t.pts?'got':''}" style="left:${(i+1)*25}%;background:${TIER_COL[i]}">${st.month>=t.pts?'✓':TIER_NUM[i]}</b>`).join('')}</div><div class="mtlab">${tiers.map(t=>`<span class="${st.month>=t.pts?'got':''}">${t.n} · ${t.pts}</span>`).join('')}</div></div></div>
+ ${tab==='missions'?`<span class="khdc"><b>${di.nd}/${di.sch}</b> aujourd'hui</span>`:''}</header>`;
+ return `<div class="kid theme-${kid.theme}">${hd}${tab==='missions'?`<main class="kmain">${momNav}${main}</main>`:progressView(kid,st,rk)}</div>`}
 const TABSTYLE=()=>'E';
 function tabNav(kid,st,rk,di,V){const tab=S.ktab||'missions',th=THEMES[kid.theme],nbOn=BADGES.filter(([k,v])=>st[k]>=v).length;
  const b=(k,ic,label,sub)=>`<button class="ktab ${tab===k?'on':''}" data-act="ktab" data-k="${k}"><span class="kti">${ic}</span><span class="ktl"><b>${label}</b><small>${sub}</small></span></button>`;
@@ -1110,8 +1319,8 @@ function worldParts(kid,st,rk){const th=THEMES[kid.theme],clan=kid.theme==='clan
  const bdg=BADGES.map(([k,v,nc,na],i)=>{const on=st[k]>=v,col=TIER_COL[Math.floor(i/5)];return `<div class="badge ${on?'on':''}" title="${esc(clan?nc:na)}"><svg viewBox="0 0 24 24" style="color:${on?col:'currentColor'}">${(clan?I.paw:I.gear).replace(/<\/?svg[^>]*>/g,'')}</svg>${esc(clan?nc:na)}</div>`}).join('');
  const nbOn=BADGES.filter(([k,v])=>st[k]>=v).length;
  return {scene,cap,mach,
- rank:`<div class="rankcard"><div class="emb">${rk.i+1}<small>/${rk.count}</small></div><div style="flex:1"><b>${esc(rk.name)}</b><div class="meter"><i style="width:${npct}%;background:var(--acc)"></i></div><div class="sub">${nx?`Rang suivant : ${esc(nx[0])}, ${toNext}`:toNext}</div></div></div>`,
- unlock:`<button class="unlock" data-act="coll"><span>Bientôt</span>${unlocks(kid.theme).filter(u=>u.at>st.total).slice(0,3).map(u=>`<div class="soon"><b>${esc(u.name)}</b><small>${esc(UTYPE[u.type])} · à ${u.at} ${th.unit}</small></div>`).join('')||'<div class="soon"><b>Tout est débloqué !</b></div>'}<em>Voir ma collection ›</em></button>`,
+ rank:`<div class="rankcard"><svg class="medal" viewBox="0 0 64 76" aria-label="Rang ${rk.i+1} sur ${rk.count}"><path d="M18 0h12l6 22H24z" fill="#c0392b"/><path d="M46 0H34l-6 22h12z" fill="#2f6fb3"/><circle cx="32" cy="46" r="27" fill="#a8741a"/><circle cx="32" cy="46" r="23" fill="var(--acc)"/><circle cx="32" cy="46" r="18" fill="none" stroke="#fff3c4" stroke-width="1.5" stroke-dasharray="2 3" opacity=".8"/><text x="32" y="${rk.i+1>9?51:53}" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${rk.i+1>9?19:23}" fill="#14243a">${rk.i+1}</text><text x="32" y="66" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="10" fill="#14243a" opacity=".8">/${rk.count}</text></svg><div style="flex:1"><b>${esc(rk.name)}</b><div class="meter"><i style="width:${npct}%;background:var(--acc)"></i></div><div class="sub">${nx?`Rang suivant : ${esc(nx[0])}, ${toNext}`:toNext}</div></div></div>`,
+ unlock:(()=>{const nu=unlocks(kid.theme).filter(u=>u.at>st.total);return `<button class="unlock" data-act="coll"><span>Bientôt</span>${nu.length?`<div class="soon"><b>${esc(nu[0].name)}</b><small>${esc(UTYPE[nu[0].type])} · encore ${nu[0].at-st.total} ${th.unit}</small><span class="meter"><i style="width:${(()=>{const pv=unlocks(kid.theme).filter(u=>u.at<=st.total).pop();const f=pv?pv.at:0;return Math.round((st.total-f)/Math.max(1,nu[0].at-f)*100)})()}%"></i></span></div>${nu.length>1?'<i class="more">…</i>':''}`:'<div class="soon"><b>Tout est débloqué !</b></div>'}<em>Voir ma collection ›</em></button>`})(),
  stat:`<div class="stat"><b>${st.run}</b><span>${esc(th.streak)} d'affilée${st.run&&st.run%7?` · bonus dans ${7-st.run%7} j`:''}</span></div>`,
  tro:`<div class="trophies"><div class="sub" style="margin-bottom:8px"><b>Trophées ${nbOn}/${BADGES.length}</b></div><div class="badges">${bdg}</div></div>`}}
 
@@ -1230,10 +1439,17 @@ function pRewards(){const cfg=data().cfg,m=S.rmonth;
   <div class="btns"><button class="btn lite sm" data-act="rauto" data-k="${esc(k.id)}">Proposer des seuils (40 / 60 / 75 / 90 %)</button></div></div>`}).join('')+
  `<div class="btns"><button class="btn" data-act="rsavetiers">Enregistrer les récompenses de ${esc(fmtMonth(m))}</button>${cfg.rewards&&cfg.rewards[m]?`<button class="btn lite" data-act="rclear">${S.confirm==='rc'+m?'Confirmer ?':'Effacer les réglages de ce mois'}</button>`:''}</div>`}
 function pFamily(){const cfg=data().cfg,f=cfg.family,fp=familyProgress(cfg);
- return `<div class="pc"><h2>Objectif commun</h2><div class="muted">Les points des enfants depuis la date de départ s'additionnent. Progression actuelle : <b>${fp} / ${f.target}</b>.</div>
+ return `<div class="pc"><h2>Objectif commun</h2><div class="muted">Les points du mois de tous les enfants s'additionnent. La barre repart à zéro le 1er de chaque mois. Ce mois-ci : <b>${fp} / ${f.target}</b>.</div>
  <label class="fld">Nom de l'objectif<input id="f-title" value="${esc(f.title)}"></label><label class="fld">Récompense commune<input id="f-reward" value="${esc(f.reward)}"></label>
- <div class="grid2"><label class="fld">Points à atteindre<input id="f-target" type="number" min="10" value="${f.target}"></label><label class="fld">Compté depuis le<input id="f-start" type="date" value="${esc(f.start)}"></label></div>
- <div class="btns"><button class="btn" data-act="fsave">Enregistrer</button><button class="btn lite" data-act="freset">Objectif atteint : repartir aujourd'hui</button></div></div>
+ <label class="fld">Points à atteindre chaque mois, tous les enfants ensemble<input id="f-target" type="number" min="10" value="${f.target}"></label>
+ <div class="btns"><button class="btn" data-act="fsave">Enregistrer</button></div></div>
+ ${(()=>{const C=compCfg(cfg),TN=['Bronze','Argent','Or','Platine'];return `<div class="pc"><h2>Compagnons</h2><div class="muted">Un enfant gagne un compagnon quand il atteint le palier choisi dans le mois${C.fam?" et que l'objectif famille du mois est atteint":''}. Il le choisit parmi 4 et peut en changer. Après un mois trop faible, le compagnon s'en va pour de bon : il faudra le regagner.</div>
+ <label class="chk"><input id="c-on" type="checkbox" ${C.on?'checked':''}> Activer les compagnons</label>
+ <div class="grid2"><label class="fld">Palier du mois pour le gagner<select id="c-tier">${TN.map((n,i)=>`<option value="${i}" ${+C.tier===i?'selected':''}>${n}</option>`).join('')}</select></label>
+ <label class="fld">Il part si le mois n'atteint pas<select id="c-lose"><option value="-1" ${+C.lose<0?'selected':''}>Jamais (il reste toujours)</option>${TN.slice(0,3).map((n,i)=>`<option value="${i}" ${+C.lose===i?'selected':''}>le palier ${n}</option>`).join('')}</select></label></div>
+ <label class="chk"><input id="c-fam" type="checkbox" ${C.fam?'checked':''}> Exiger aussi l'objectif famille du mois</label>
+ ${cfg.kids.map(k=>{const cs=compState(k),c=COMPS[compTh(k)].find(x=>x[0]===k.av.comp);return `<div class="muted">${esc(k.name)} : ${!cs.on?'désactivé':cs.has?`compagnon gagné${c?' ('+esc(c[1])+')':', pas encore choisi'}${cs.warn?' · risque de partir ce mois-ci':''}`:cs.lost?'compagnon parti après un mois trop faible':'pas encore de compagnon'}</div>`}).join('')}
+ <button class="btn" data-act="csave">Enregistrer</button></div>`})()}
  <div class="pc"><h2>Bonus automatiques</h2><div class="grid2"><label class="fld">Bonus « moment complet »<input id="f-bm" type="number" min="0" value="${cfg.bonusMoment}"></label><label class="fld">Bonus tous les 7 jours parfaits<input id="f-bs" type="number" min="0" value="${cfg.bonusStreak}"></label></div>
  <button class="btn" data-act="bsave">Enregistrer</button></div>`}
 function pSettings(){const cfg=data().cfg;const link=DEVICE.api?location.href.split(/[?#]/)[0]+'?api='+encodeURIComponent(DEVICE.api):'';
@@ -1255,7 +1471,7 @@ function accPicker(k){const th=THEMES[k.theme],pts=stats(k.id).total,hide=k.av.h
  return `<b>Mes accessoires</b><div class="accs">${unlocks(k.theme).filter(u=>u.type==='acc').map(u=>{const id=u.id;
   return u.at<=pts?`<button class="acc ${hide.includes(id)?'':'on'}" data-act="avacc" data-v="${id}">${esc(u.name)}<small>${hide.includes(id)?'Rangé':w.has(id)?'Porté':'Caché par un autre'}</small></button>`
   :`<div class="acc lock">${esc(u.name)}<small>à ${u.at} ${u1}</small></div>`}).join('')}</div><div class="muted">Deux accessoires au même endroit : le plus récent s'affiche. Range-le pour voir l'autre.</div>`}
-function renderModal(){const M=S.modal;if(!M){modal.innerHTML='';return}
+function renderModal(){const M=S.modal;if(!M){modal.innerHTML='';S._mk='';return}const ob=modal.querySelector('.box'),mst=ob?ob.scrollTop:0,MK=M.type+'|'+(M.kid||M.id||''),mkeep=S._mk===MK;S._mk=MK;queueMicrotask(()=>{const nb=modal.querySelector('.box');if(nb&&mkeep)nb.scrollTop=mst});
  if(M.type==='unlock'){modal.innerHTML=unlockModal(M);return}
  if(M.type==='pin')modal.innerHTML=`<div class="ov" data-act="mclose"><div class="box" data-stop><h2 style="text-align:center">Code parent</h2><div class="pin">${[0,1,2,3].map(i=>`<i class="${i<M.v.length?'on':''}"></i>`).join('')}</div><div class="err">${esc(M.err||'')}</div>
  <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="pd" data-n="${n}">${n}</button>`).join('')}<button data-act="mclose">✕</button><button data-act="pd" data-n="0">0</button><button data-act="pd" data-n="b">⌫</button></div></div></div>`;
@@ -1333,7 +1549,7 @@ function tick(btn,ev){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid
  commit({t:'log',e:logEntry(id,kid.id,t.id,T,isDefi?'defi':'task','done',t.label,t.pts)});
  const r=btn.getBoundingClientRect(),fx=ev.clientX||r.left+40,fy=ev.clientY||r.top+r.height/2;floatTxt(fx,fy,'+'+t.pts);fxTick(kid,btn,fx,fy);
  const after=stats(kid.id).days[T].mom;const th=THEMES[kid.theme];
- const m=t.moment;if(!isDefi&&after[m]&&after[m].n&&after[m].d===after[m].n&&!(before[m]&&before[m].d===before[m].n)){sound('big');setTimeout(()=>fxBig(kid),250);toast(th.doneMsg(m))}
+ const m=t.moment;if(!isDefi&&after[m]&&after[m].n&&after[m].d===after[m].n&&!(before[m]&&before[m].d===before[m].n)){sound('big');setTimeout(()=>fxBig(kid),250);toast(th.doneMsg(m));setTimeout(()=>{if(S.screen==='kid'&&S.ktab==='missions'&&!S.modal){S.ktab='hub';S.moment=curMoment();S.hubPop=1;render()}},2200)}
  else if(isDefi){sound('big');setTimeout(()=>fxBig(kid),250);toast('Défi relevé ! Quelle énergie !')}else sound('ok');
  render()}
 document.addEventListener('click',ev=>{S.last=Date.now();const b=ev.target.closest('[data-act]');if(!b)return;
@@ -1347,15 +1563,15 @@ document.addEventListener('click',ev=>{S.last=Date.now();const b=ev.target.close
  case 'su-create':{const pin=val('su-pin');if(!/^\d{4}$/.test(pin)){S.setup.err='Le code doit faire 4 chiffres.';return render()}
   const c=defaultConfig(val('su-n1'),val('su-n2'),pin);DEVICE.setup=true;LS.set('mm_device',DEVICE);S.setup=null;commit({t:'config',config:c});go('home');break}
  case 'home':S.modal=null;go('home');break;
- case 'kid':S.moment=curMoment();S.ktab='missions';go('kid',{kid:b.dataset.id});break;
+ case 'kid':S.moment=curMoment();S.ktab='hub';go('kid',{kid:b.dataset.id});break;
  case 'ktab':S.ktab=b.dataset.k;render();window.scrollTo(0,0);break;
  case 'mom':S.moment=b.dataset.m;render();break;
  case 'tick':tick(b,ev);break;
- case 'kpow':{const k=cfg.kids.find(x=>x.id===S.kid);if(!k)break;const now=Date.now();if(now-(S.powT||0)<900)break;S.powT=now;
-  const r=b.getBoundingClientRect();b.classList.remove('kbump');void b.offsetWidth;b.classList.add('kbump');
-  if(equipped(k,'tick',stats(k.id).total))fxTick(k,b,r.left+r.width/2,r.top+r.height/2);break}
+ case 'kpow':{const k=cfg.kids.find(x=>x.id===S.kid);if(!k)break;const now=Date.now();if(now-(S.powT||0)<1200)break;S.powT=now;
+  b.classList.remove('kbump');void b.offsetWidth;b.classList.add('kbump');
+  if(equipped(k,'tick',stats(k.id).total)){sound('big');fxScreen(k)}else toast('Ton premier pouvoir arrive très vite !');break}
  case 'coll':go('coll');break;
- case 'kidback':go('kid');break;
+ case 'kidback':S.ktab='hub';go('kid');break;
  case 'equip':{const k=cfg.kids.find(x=>x.id===S.kid);if(!k)break;const type=b.dataset.type,id=b.dataset.id,r=b.getBoundingClientRect();
   saveCfg(c=>{const x=c.kids.find(y=>y.id===k.id);x.av.eq={...(x.av.eq||{}),[type]:id}});render();
   if(id!=='none'&&(type==='tick'||type==='big'))setTimeout(()=>fxPreview(data().cfg.kids.find(x=>x.id===k.id),type,id,r.left+r.width/2,r.top+r.height/2),60);break}
@@ -1420,7 +1636,9 @@ document.addEventListener('click',ev=>{S.last=Date.now();const b=ev.target.close
  case 'rsavetiers':saveCfg(c=>{c.rewards=c.rewards||{};const R=c.rewards[S.rmonth]=c.rewards[S.rmonth]||{};
   document.querySelectorAll('[data-rk]').forEach(card=>{const k=card.dataset.rk;R[k]={surprise:card.querySelector('[data-sur]').checked,tiers:TIER_N.map((n,i)=>({n,pts:Math.max(1,Math.round(+card.querySelector(`[data-tp="${i}"]`).value||0)),gift:card.querySelector(`[data-tg="${i}"]`).value.trim()}))};R[k].tiers.sort((x,y)=>x.pts-y.pts).forEach((t,i)=>t.n=TIER_N[i])})});
   toast('Récompenses enregistrées');render();break;
- case 'fsave':saveCfg(c=>{c.family.title=val('f-title')||'Objectif famille';c.family.reward=val('f-reward');c.family.target=Math.max(10,Math.round(+val('f-target')||800));c.family.start=val('f-start')||today()});toast('Objectif enregistré');render();break;
+ case 'fsave':saveCfg(c=>{c.family.title=val('f-title')||'Objectif famille';c.family.reward=val('f-reward');c.family.target=Math.max(10,Math.round(+val('f-target')||800));});toast('Objectif enregistré');render();break;
+ case 'csave':saveCfg(c=>{c.comp={on:document.getElementById('c-on').checked,tier:+val('c-tier'),lose:+val('c-lose'),fam:document.getElementById('c-fam').checked}});toast('Compagnons enregistrés');render();break;
+ case 'compick':{const id=b.dataset.id;saveCfg(c=>{const k=c.kids.find(x=>x.id===S.kid);k.av={...k.av,comp:k.av.comp===id?'':id}});sound('big');render();break}
  case 'freset':saveCfg(c=>{c.family.start=today()});toast('Nouveau départ pour la famille !');render();break;
  case 'bsave':saveCfg(c=>{c.bonusMoment=Math.max(0,Math.round(+val('f-bm')||0));c.bonusStreak=Math.max(0,Math.round(+val('f-bs')||0))});toast('Bonus enregistrés');render();break;
  case 'ksave':saveCfg(c=>{document.querySelectorAll('[data-kn]').forEach(i=>{const k=c.kids[+i.dataset.kn];if(k&&i.value.trim())k.name=i.value.trim()});document.querySelectorAll('[data-kt]').forEach(s=>{const k=c.kids[+s.dataset.kt];if(k&&k.theme!==s.value){k.theme=s.value;k.av=s.value==='clan'?{fur:'#d9822b',eyes:'#59c26a',pattern:'uni',warrior:'',clan:CLANS[0]}:{skin:'#f6d3b3',hair:'#3b2a1e',gog:'#ff8c42',title:''}}})});toast('Enfants enregistrés');render();break;
