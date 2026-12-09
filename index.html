@@ -395,6 +395,26 @@ body.shake .kid{animation:shake .6s}@keyframes shake{20%{transform:translate(-6p
 .task.skip{opacity:.5;cursor:default;filter:grayscale(.6)}.task.skip .ck{font-size:20px}
 @media(max-width:760px){.tcols{grid-template-columns:1fr}}
 .chk{display:flex!important;align-items:center;gap:10px;font-weight:700;margin:10px 0}.chk input{width:22px!important;height:22px;flex:none;margin:0}
+.comp .cmpin{transform-box:fill-box;transform-origin:50% 100%;animation:cbob 3.4s ease-in-out infinite}
+@keyframes cbob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-1.2px) scale(1.01,1.04)}}
+.comp.joy .cmpin{animation:cjump .65s cubic-bezier(.3,.7,.4,1) 1}.comp.joy2 .cmpin{animation:cjump .65s cubic-bezier(.3,.7,.4,1) 2,cspin .9s ease-in-out 1.3s 1}
+@keyframes cjump{0%{transform:translateY(0)}30%{transform:translateY(-16px) rotate(-8deg)}60%{transform:translateY(0) scale(1.12,.86)}80%{transform:translateY(-3px)}100%{transform:none}}
+@keyframes cspin{0%{transform:none}50%{transform:rotate(-12deg) translateY(-6px)}100%{transform:none}}
+.comp.worry .cmpin{animation:cworry 2.6s ease-in-out infinite}@keyframes cworry{0%,100%{transform:rotate(0) translateY(1px)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.cdrop{animation:cdrop 2.2s ease-in infinite}@keyframes cdrop{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(10px);opacity:0}}
+.chrt{position:fixed;z-index:70;pointer-events:none;animation:chrt 1.5s ease-out forwards;opacity:0}@keyframes chrt{0%{opacity:0;transform:translate(0,0) scale(.5)}15%{opacity:1;transform:translate(0,-8px) scale(1.1)}100%{opacity:0;transform:translate(var(--dx),-70px) scale(.9)}}
+@media (prefers-reduced-motion:reduce){.comp .cmpin,.cdrop{animation:none!important}}
+.bilan{position:relative;overflow:hidden}.bconf i{position:absolute;width:11px;height:19px;border-radius:3px;opacity:.85;animation:bconf 4s ease-in-out infinite alternate;pointer-events:none}@keyframes bconf{to{transform:translateY(18px) rotate(160deg)}}
+.btitle{margin:4px 0 0;text-align:center;font:700 42px Fredoka;color:var(--tx)}.btitle small{display:block;font:700 18px Nunito;color:var(--soft);margin-top:4px}
+.bgrid{display:grid;grid-template-columns:300px 1fr;gap:22px;margin-top:20px;position:relative}.bhero{background:var(--panel);border-radius:28px;padding:18px;text-align:center;align-self:start}.bhero .kav.big{width:240px;height:240px;margin:0 auto;pointer-events:none}.bhero h2{margin:6px 0 4px;font:700 28px Fredoka;color:var(--tx)}
+.bcomp{margin-top:12px;background:rgba(0,0,0,.2);border-radius:14px;padding:10px;font-weight:800;font-size:15px;color:var(--tx)}
+.btiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.bt2{background:var(--panel);border-radius:20px;padding:14px 16px;display:grid;gap:3px;align-content:start;color:var(--tx)}
+.bt2 small{font:800 12px Nunito;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}.bt2 b{font:700 32px Fredoka}.bt2 b.sm{font-size:24px}.bt2 b i{font-style:normal;font-size:18px;color:var(--soft)}.bt2 span{font-weight:700;color:var(--soft);font-size:14px}.bt2 .up{font-style:normal;color:#8cc06b;font-weight:900}
+.bt2.big{grid-column:span 2;display:flex;align-items:center;gap:16px}.bt2.big>div{display:grid;gap:3px}.bmedal{width:72px;height:86px;flex:none}.bt2.gift{background:linear-gradient(135deg,#f2b134,#e58a1f)}.bt2.gift small,.bt2.gift span,.bt2.gift b{color:#2a1a08}
+.bt2 b.fl{display:flex;align-items:center;gap:4px}.bfl{width:28px;height:28px}
+.bgo{display:block;margin:20px auto 0;font:800 22px Nunito;color:#14243a;background:var(--acc);border-radius:20px;padding:16px 40px;box-shadow:0 7px 0 rgba(0,0,0,.3);animation:hpop 2.4s ease-in-out infinite}
+@media(max-width:760px){.bgrid{grid-template-columns:1fr}.btiles{grid-template-columns:repeat(2,minmax(0,1fr))}.btitle{font-size:30px}}
+.meter:has(.tmark){overflow:visible}.meter:has(.tmark)>i{border-radius:inherit}.htier .meter{margin:10px 18px 4px 0}
 .hubcomp{display:block;width:100%;margin:0 0 14px;padding:12px 18px;border-radius:16px;text-align:left;font:800 17px Nunito;color:#14243a;background:var(--acc);animation:hpop 1.4s ease-out}.hubcomp.warn{background:#ffb4a2}
 .comps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}.compc{display:grid;justify-items:center;gap:2px;padding:10px 6px;border-radius:16px;background:rgba(0,0,0,.2);color:var(--tx);border:3px solid transparent}.compc svg{width:72px;height:72px}.compc b{font:800 13px Nunito;text-align:center}.compc small{font:700 12px Nunito;color:var(--soft)}.compc.sel{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 22%,transparent)}.compc.lock svg{filter:grayscale(1) brightness(.55);opacity:.7}
 .fxflash{position:fixed;inset:0;pointer-events:none;z-index:55;background:radial-gradient(circle at 50% 45%,var(--c),transparent 70%);animation:fxflash .8s ease-out forwards}@keyframes fxflash{0%{opacity:0}18%{opacity:1}100%{opacity:0}}
@@ -848,12 +868,16 @@ function compPlace(theme, id, U) {
   const T = theme === 'clan'
     ? (pos === 'epaule' ? 'translate(84 52) scale(.82)' : 'translate(80 82) scale(.86)')
     : (pos === 'epaule' ? 'translate(80 50) scale(.8)' : 'translate(78 76) scale(.86)');
-  return `<g class="comp" transform="${T}">${COMP(id, U)}</g>`;
+  return `<g class="comp" transform="${T}"><g class="cmpin">${COMP(id, U)}</g></g>`;
 }
 
 let CU=0;const compTh=kid=>kid.theme==='atelier'?'atelier':'clan';
 const avatar=(kid,rank=0,extra='')=>{let s=kid.theme==='atelier'?invSVG(kid.av,rank,extra,kid):catSVG(kid.av,rank,extra,kid);
- const c=kid.av&&kid.av.comp;if(c&&kid.id&&COMPS[compTh(kid)].some(x=>x[0]===c)&&compState(kid).has)s=s.replace(/<\/svg>$/,compPlace(compTh(kid),c,'cp'+(CU++))+'</svg>');return s};
+ const c=kid.av&&kid.av.comp;if(c&&kid.id&&COMPS[compTh(kid)].some(x=>x[0]===c)&&compState(kid).has)s=s.replace(/<\/svg>$/,compPlace(compTh(kid),c,'cp'+(CU++)).replace('class="comp"',compState(kid).warn?'class="comp worry"':'class="comp"').replace(/<\/g><\/g>$/,compState(kid).warn?'<g class="cdrop"><path d="M4 -2q-4 6 0 8q4-2 0-8z" fill="#8fd3ff" stroke="#2a1a10" stroke-width="1"/></g></g></g>':'</g></g>')+'</svg>');return s};
+function compJoy(big){if(reduced())return;const els=[...document.querySelectorAll('.kav .comp,.bigav .comp')];if(!els.length)return;
+ els.forEach(g=>{g.classList.remove('joy','joy2');void g.getBoundingClientRect();g.classList.add(big?'joy2':'joy');setTimeout(()=>g.classList.remove('joy','joy2'),1600)});
+ const r=els[0].getBoundingClientRect();if(!r.width)return;const n=big?7:3;
+ for(let i=0;i<n;i++){const h=document.createElement('div');h.className='chrt';h.textContent=['❤','✨','❤','⭐'][i%4];h.style.left=(r.left+r.width*(.2+Math.random()*.6))+'px';h.style.top=(r.top+r.height*.2)+'px';h.style.setProperty('--dx',(Math.random()*40-20)+'px');h.style.animationDelay=(i*90)+'ms';h.style.fontSize=(big?22:16)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1600+i*90)}}
 const compCfg=cfg=>({on:true,tier:2,fam:true,lose:0,...(cfg.comp||{})});
 function famMonth(cfg,m){let s=0;for(const k of cfg.kids){const ds=stats(k.id).days;for(const d in ds)if(d.startsWith(m))s+=ds[d].total}return s}
 function compState(kid){const D=data(),cfg=D.cfg,C=compCfg(cfg);if(!C.on)return {on:false};const key='comp_'+kid.id;if(D.st[key])return D.st[key];
@@ -1083,6 +1107,7 @@ function collView(){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid);
  <section class="cbox"><h3>Le chemin des récompenses</h3><p class="sub">${L.length} récompenses à gagner, puis des ${HONOR[kid.theme][1]} tous les ${HONOR_STEP} ${u1}.</p><div class="path">${path}
  <div class="step ${h?'done':'lock'}"><span class="sp">${HONOR_START+HONOR_STEP}+</span><div><span class="sk">Distinctions sans fin</span><b>${esc(HONOR[kid.theme][0])}</b><small>${h?`Tu en as ${h}`:'Après le dernier rang'}</small></div></div></div></section></div></div>`}
 
+const APP_VERSION='2026.12.09',APP_VERSION_TXT='9 décembre 2026';
 /* ================= stockage + synchro ================= */
 let DEVICE=LS.get('mm_device',{api:'',setup:false});
 let SERVER=LS.get('mm_server',{config:null,log:[]});
@@ -1097,8 +1122,24 @@ const touch=()=>{ver++};
 function commit(op){if(DEVICE.api){QUEUE.push(op);LS.set('mm_queue',QUEUE);touch();flush()}else{applyLocal(op);touch()}}
 function applyLocal(op){if(op.t==='config')SERVER.config=op.config;else{const i=SERVER.log.findIndex(e=>e.id===op.e.id);if(i>=0)SERVER.log[i]=op.e;else SERVER.log.push(op.e)}LS.set('mm_server',SERVER)}
 function setServer(j){SERVER={config:j.config||null,log:Array.isArray(j.log)?j.log:[]};LS.set('mm_server',SERVER);lastSync=Date.now();LS.set('mm_last',lastSync);touch()}
+/* fusion des réglages : seules les parties modifiées sur cet appareil remplacent celles du serveur */
+const SJ=x=>JSON.stringify(x);
+function cfgPatch(a,b){a=a||{};b=b||{};const P={set:{},del:[],kids:{},tasks:{}};
+ for(const k of new Set([...Object.keys(a),...Object.keys(b)])){if(k==='kids'||k==='tasks')continue;if(SJ(a[k])!==SJ(b[k])){if(k in b)P.set[k]=b[k];else P.del.push(k)}}
+ for(const key of ['kids','tasks']){const A=new Map((a[key]||[]).map(x=>[x.id,x])),B=new Map((b[key]||[]).map(x=>[x.id,x]));
+  for(const [id,x] of B)if(SJ(A.get(id))!==SJ(x))P[key][id]=x;for(const id of A.keys())if(!B.has(id))P[key][id]=null;
+  const ao=(a[key]||[]).map(x=>x.id).filter(id=>B.has(id)),bo=(b[key]||[]).map(x=>x.id).filter(id=>A.has(id));if(ao.join()!==bo.join())P[key+'Order']=(b[key]||[]).map(x=>x.id)}
+ return P}
+function applyPatch(base,P){const c=clone(base);for(const k in P.set)c[k]=clone(P.set[k]);for(const k of P.del)delete c[k];
+ for(const key of ['kids','tasks']){const arr=(c[key]||[]).slice();for(const id in P[key]){const i=arr.findIndex(x=>x.id===id),v=P[key][id];if(v===null){if(i>=0)arr.splice(i,1)}else if(i>=0)arr[i]=clone(v);else arr.push(clone(v))}
+  const ord=P[key+'Order'];if(ord){const pos=new Map(ord.map((id,i)=>[id,i]));arr.sort((x,y)=>(pos.has(x.id)?pos.get(x.id):1e9)-(pos.has(y.id)?pos.get(y.id):1e9))}c[key]=arr}
+ return c}
+async function mergeOps(ops){if(!ops.some(o=>o.t==='config'&&o.patch))return ops;
+ const r=await fetch(DEVICE.api+(DEVICE.api.includes('?')?'&':'?')+'t='+Date.now());const j=await r.json();if(j.error)throw new Error(j.error);
+ let cfg=j.config;for(const o of ops)if(o.t==='config')cfg=o.patch&&cfg?applyPatch(cfg,o.patch):o.config;
+ return [...ops.filter(o=>o.t!=='config'),{t:'config',config:cfg}]}
 async function flush(){if(!DEVICE.api||flushing||!QUEUE.length)return;flushing=true;gen++;const sending=QUEUE.slice();
- try{const r=await fetch(DEVICE.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ops:sending})});const j=await r.json();if(j.error)throw new Error(j.error);
+ try{const toSend=await mergeOps(sending);const r=await fetch(DEVICE.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ops:toSend})});const j=await r.json();if(j.error)throw new Error(j.error);
   QUEUE=QUEUE.slice(sending.length);LS.set('mm_queue',QUEUE);setServer(j);syncState='ok'}catch(e){syncState='off'}
  flushing=false;touch();softRender();if(QUEUE.length&&syncState==='ok')flush()}
 async function pull(){if(!DEVICE.api)return;if(QUEUE.length)return flush();if(flushing)return;const g=gen;
@@ -1249,7 +1290,34 @@ function homeArt(theme){
   ${shadeBot}</svg>`}
 
 /* ================= espace enfant ================= */
+function bilanMonth(cfg,kid){const T=today(),cur=monthOf(T),M=monthOf(addDays(cur+'-01',-1)),g0=cfg.start?cfg.start.slice(0,7):'';
+ if(g0&&M<g0)return '';if(kid.bilanSeen&&kid.bilanSeen>=M)return '';const st=stats(kid.id);if(!(M in st.months))return '';return M}
+function bilanView(kid,M){const D=data(),cfg=D.cfg,st=stats(kid.id),th=THEMES[kid.theme],u=th.unit;
+ const [y,mo]=M.split('-').map(Number),nm=MOIS[mo-1],nx=MOIS[mo%12],Nx=nx[0].toUpperCase()+nx.slice(1),dm=(nm[0]==='a'||nm[0]==='o')?"d'":'de ';
+ const pts=Math.max(0,st.months[M]||0),PM=monthOf(addDays(M+'-01',-1)),pp=PM in st.months&&!(cfg.start&&PM<cfg.start.slice(0,7))?Math.max(0,st.months[PM]):null,diff=pp===null?null:pts-pp;
+ const ti=tiersFor(cfg,M,kid.id);let hi=-1;ti.forEach((t,i)=>{if(pts>=t.pts)hi=i});
+ const g0=cfg.start&&cfg.start.slice(0,7)===M?cfg.start:M+'-01',end=addDays(monthOf(addDays(M+'-28',5))+'-01',-1);
+ let nd=0,perf=0,run=0,best=0;for(let d=g0;d<=end&&d<today();d=addDays(d,1)){const x=st.days[d];if(x&&x.pause){continue}nd++;if(x&&x.complete){perf++;run++;best=Math.max(best,run)}else if(!x||x.sch)run=0}
+ const mine=D.log.filter(e=>e.kid===kid.id&&counts(e)&&e.date.slice(0,7)===M),ndef=mine.filter(e=>e.kind==='defi').length,ntask=mine.filter(e=>e.kind==='task').length,ninit=mine.filter(e=>e.kind==='init').length;
+ const fam=famMonth(cfg,M),famOk=fam>=cfg.family.target,cs=compState(kid),cn=(COMPS[compTh(kid)].find(c=>c[0]===kid.av.comp)||[])[1];
+ const compTxt=!cs.on?'':cs.lost===M?'Ton compagnon est parti à cause d\'un mois trop difficile. Tu peux le regagner !':cs.has&&cs.since===M?`${cn?'Ton '+esc(cn.toLowerCase()):'Un compagnon'} t'a rejoint ce mois-ci !`:cs.has&&cs.since<M?`${cn?'Ton '+esc(cn.toLowerCase()):'Ton compagnon'} est resté avec toi tout le mois.`:'';
+ const MED=['#cd7f32','#b8c2cc','#f4c430','#7fd1e8'],medal=hi<0?'':`<svg viewBox="0 0 64 76" class="bmedal"><path d="M18 0h12l6 22H24z" fill="#c0392b"/><path d="M46 0H34l-6 22h12z" fill="#2f6fb3"/><circle cx="32" cy="46" r="27" fill="#00000033"/><circle cx="32" cy="46" r="24" fill="${MED[hi]}"/><text x="32" y="52" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="${ti[hi].n.length>5?11:15}" fill="#14243a">${esc(ti[hi].n)}</text></svg>`;
+ const flame=`<svg viewBox="0 0 24 24" class="bfl"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-7c0 2 1 3 2 3c0-3-1-5 1-8z" fill="#ff8c42"/><path d="M12 12c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1.5 1-2.5 1.5-3.5c.3 1 .8 1.5 1.5 1.5c0-1-.3-2 0-3z" fill="#ffd166"/></svg>`;
+ const conf=Array.from({length:14},(_,i)=>`<i style="left:${(i*37+7)%100}%;top:${(i*53+3)%100}%;background:${['#f2b134','#e56b6f','#7fd1e8','#8cc06b'][i%4]};transform:rotate(${i*41%90-45}deg);animation-delay:${i*.15}s"></i>`).join('');
+ return `<div class="kid bilan theme-${kid.theme}"><div class="bconf">${conf}</div><div class="hubtop"><button class="back" data-act="home">‹ Accueil</button></div>
+ <h1 class="btitle">Bilan ${dm}${nm}<small>${perf||pts?'Le mois est terminé. Regarde tout ce que tu as accompli !':'Le mois est terminé. Un nouveau départ t\'attend !'}</small></h1>
+ <div class="bgrid"><section class="bhero"><div class="kav big">${avatar(kid,st.total)}</div><h2>${esc(kid.name)}</h2><span class="hubrank">${esc(rankOf(kid,st.total).name)}</span>${compTxt?`<div class="bcomp">${compTxt}</div>`:''}</section>
+ <div><div class="btiles"><div class="bt2 big">${medal}<div><small>Palier du mois</small><b>${pts} ${esc(u)}</b><span>${hi<0?`Le palier ${esc(ti[0].n)} était à ${ti[0].pts}. Ce mois-ci, tu peux y arriver !`:`Palier ${esc(ti[hi].n)} atteint.`}${diff===null?'':diff>=0?` <em class="up">+${diff}</em> par rapport à ${MOIS[+PM.slice(5)-1]}.`:` ${diff} par rapport à ${MOIS[+PM.slice(5)-1]}.`}</span></div></div>
+ <div class="bt2 ${hi<0?'':'gift'}"><small>${hi<0?'Cadeau':'Cadeau gagné'}</small><b class="sm">${hi<0?'Pas cette fois':esc(ti[hi].gift||'Surprise !')}</b><span>${hi<0?'Vise le premier palier !':'À réclamer à tes parents'}</span></div>
+ <div class="bt2"><small>Journées parfaites</small><b>${perf}<i> / ${nd}</i></b><span>Toutes les missions faites</span></div>
+ <div class="bt2"><small>Meilleure série du mois</small><b class="fl">${flame}${best} j</b><span>Ton record : ${st.best} jour${st.best>1?'s':''}</span></div>
+ <div class="bt2"><small>Défis relevés</small><b>${ndef}</b><span>${ndef?'Bravo pour ton courage !':'Le défi t\'attend ce mois-ci'}</span></div>
+ <div class="bt2"><small>Objectif famille</small><b class="sm">${famOk?'Atteint ✓':'Pas atteint'}</b><span>${famOk?esc(cfg.family.reward||''):`${fam} / ${cfg.family.target} ensemble`}</span></div>
+ <div class="bt2"><small>Missions cochées</small><b>${ntask}</b><span>Sur tout le mois</span></div>
+ <div class="bt2"><small>Initiatives</small><b>${ninit}</b><span>${esc(th.initName||'Coups de main en plus')}</span></div></div>
+ <button class="bgo" data-act="bilanok" data-m="${M}">${Nx}, c'est parti ! ›</button></div></div></div>`}
 function kidView(){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid);if(!kid){S.screen='home';return homeView()}
+ {const BM=bilanMonth(cfg,kid);if(BM)return bilanView(kid,BM)}
  const T=today(),th=THEMES[kid.theme],st=stats(kid.id),rk=rankOf(kid,st.total),di=st.days[T]||dayInfo(cfg,D.idx,kid.id,T),m=monthOf(T);
  const tiers=tiersFor(cfg,m,kid.id),sur=surpriseFor(cfg,m,kid.id);let pct=0;
  for(let i=0;i<4;i++){const lo=i?tiers[i-1].pts:0,hi=tiers[i].pts;if(st.month>=hi){pct=(i+1)*25;continue}pct=i*25+Math.max(0,(st.month-lo)/Math.max(1,hi-lo))*25;break}
@@ -1497,6 +1565,7 @@ function pSettings(){const cfg=data().cfg;const link=DEVICE.api?location.href.sp
  ${DEVICE.api?`<div class="muted">Pour suivre depuis ton téléphone, ouvre ce lien dessus :</div><input readonly value="${esc(link)}" id="s-link"><div class="btns"><button class="btn sm" data-act="copy" data-src="s-link">Copier le lien</button><button class="btn lite sm" data-act="syncnow">Synchroniser maintenant</button></div>`:''}
  <label class="fld">Adresse du script Google<input id="s-api" value="${esc(DEVICE.api)}" placeholder="https://script.google.com/macros/s/…/exec"></label><div class="err" id="s-err"></div>
  <button class="btn lite sm" data-act="apisave">${DEVICE.api?'Changer d\'adresse':'Connecter et envoyer mes données'}</button></div>
+ <div class="pc about"><h2>À propos</h2><div class="muted">Version de l'application : <b>${APP_VERSION}</b> (${APP_VERSION_TXT}). Compare ce numéro d'un appareil à l'autre : il doit être le même partout.</div></div>
  <div class="pc"><h2>Sauvegarde</h2><div class="muted">Copie ce texte dans une note pour garder une sauvegarde. Colle-le ici pour restaurer.</div>
  <textarea id="s-json"></textarea><div class="btns"><button class="btn lite sm" data-act="exp">Afficher la sauvegarde</button><button class="btn lite sm" data-act="copy" data-src="s-json">Copier</button><button class="btn bad sm" data-act="imp">Restaurer depuis le texte</button></div><div class="err" id="s-ierr"></div></div>
  <div class="pc"><h2>Cet appareil</h2><div class="muted">Efface uniquement les données de cet appareil. Le tableau Google n'est pas touché.</div><button class="btn bad sm" data-act="wipe">${S.wipe?'Confirmer l\'effacement':'Déconnecter cet appareil'}</button></div>`}
@@ -1572,7 +1641,7 @@ function toast(msg){const el=document.createElement('div');el.className='toast';
 /* ================= actions ================= */
 const val=id=>{const e=document.getElementById(id);return e?e.value.trim():''};
 let UNDO=null;
-function saveCfg(fn,undoMsg){const prev=clone(data().cfg),c=clone(prev);fn(c);commit({t:'config',config:c});if(undoMsg){UNDO=prev;toastUndo(undoMsg)}}
+function saveCfg(fn,undoMsg){const prev=clone(data().cfg),c=clone(prev);fn(c);commit({t:'config',config:c,patch:cfgPatch(prev,c)});if(undoMsg){UNDO=prev;toastUndo(undoMsg)}}
 function toastUndo(msg){document.querySelectorAll('.toast').forEach(t=>t.remove());const el=document.createElement('div');el.className='toast';el.innerHTML=`${esc(msg)} <button class="btn sm" data-act="undo" style="margin-left:10px">Annuler</button>`;document.body.appendChild(el);setTimeout(()=>el.remove(),7000)}
 function ask(key){if(S.confirm===key){S.confirm=null;return true}S.confirm=key;render();setTimeout(()=>{if(S.confirm===key){S.confirm=null;render()}},4000);return false}
 function logEntry(id,kid,task,date,kind,status,label,pts){const k=data().cfg.kids.find(x=>x.id===kid);return {id,date,kid,kidName:k?k.name:'',task,kind,label,pts:+pts||0,status,ts:Date.now()}}
@@ -1586,7 +1655,7 @@ function tick(btn,ev){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid
  const after=stats(kid.id).days[T].mom;const th=THEMES[kid.theme];
  const m=t.moment;if(!isDefi&&after[m]&&after[m].n&&after[m].d===after[m].n&&!(before[m]&&before[m].d===before[m].n)){sound('big');setTimeout(()=>fxBig(kid),250);toast(th.doneMsg(m));setTimeout(()=>{if(S.screen==='kid'&&S.ktab==='missions'&&!S.modal){S.ktab='hub';S.moment=curMoment();S.hubPop=1;render()}},2200)}
  else if(isDefi){sound('big');setTimeout(()=>fxBig(kid),250);toast('Défi relevé ! Quelle énergie !')}else sound('ok');
- render()}
+ render();const bigJ=isDefi||(after[m]&&after[m].n&&after[m].d===after[m].n);setTimeout(()=>compJoy(bigJ),60)}
 document.addEventListener('click',ev=>{S.last=Date.now();const b=ev.target.closest('[data-act]');if(!b)return;
  if(b.dataset.act==='mclose'&&ev.target.closest('[data-stop]')&&b.classList.contains('ov'))return;
  const a=b.dataset.act,D=data(),cfg=D.cfg;
@@ -1635,6 +1704,7 @@ document.addEventListener('click',ev=>{S.last=Date.now();const b=ev.target.close
  case 'pday':S.pdate=addDays(S.pdate,+b.dataset.d);if(S.pdate>addDays(today(),30))S.pdate=addDays(today(),30);render();break;
  case 'pskip':{const K=b.dataset.k+'|'+b.dataset.d,id=b.dataset.t,lim=addDays(today(),-90);saveCfg(c=>{const sk=c.skips||(c.skips={});const a=sk[K]||[];sk[K]=a.includes(id)?a.filter(x=>x!==id):[...a,id];if(!sk[K].length)delete sk[K];for(const x in sk)if(x.split('|')[1]<lim)delete sk[x]});render();break}
  case 'tmove':{const id=b.dataset.id,dir=+b.dataset.d;saveCfg(c=>{const t=c.tasks.find(x=>x.id===id);if(!t)return;const same=c.tasks.filter(x=>x.kid===t.kid&&x.moment===t.moment),i=same.indexOf(t),o=same[i+dir];if(!o)return;const a=c.tasks.indexOf(t),bb=c.tasks.indexOf(o);c.tasks[a]=o;c.tasks[bb]=t});render();break}
+ case 'bilanok':{const M=b.dataset.m;saveCfg(c=>{const k=c.kids.find(x=>x.id===S.kid);if(k)k.bilanSeen=M});sound('big');const k=cfg.kids.find(x=>x.id===S.kid);S.ktab='hub';S.moment=curMoment();go('kid');if(k)setTimeout(()=>{fxBig(k);compJoy(true)},250);break}
  case 'tview':S.tview=b.dataset.k;render();break;
  case 'msave':{saveCfg(c=>{const M={sem:{},we:{}};document.querySelectorAll('[data-mc]').forEach(x=>{const [ty,m,f]=x.dataset.mc.split('.');const o=M[ty][m]||(M[ty][m]={});o[f]=f==='on'?x.checked:f==='end'?+x.value:x.value.trim()||MDEF[ty][m].n});for(const ty of ['sem','we']){if(+M[ty].aprem.end<=+M[ty].matin.end)M[ty].aprem.end=+M[ty].matin.end+1}c.moments=M});S.moment=curMoment();toast('Moments enregistrés');render();break}
  case 'mreset':saveCfg(c=>{delete c.moments});toast('Moments par défaut rétablis');render();break;
@@ -1679,7 +1749,7 @@ document.addEventListener('click',ev=>{S.last=Date.now();const b=ev.target.close
   toast('Récompenses enregistrées');render();break;
  case 'fsave':saveCfg(c=>{c.family.title=val('f-title')||'Objectif famille';c.family.reward=val('f-reward');c.family.target=Math.max(10,Math.round(+val('f-target')||800));});toast('Objectif enregistré');render();break;
  case 'csave':saveCfg(c=>{c.comp={on:document.getElementById('c-on').checked,tier:+val('c-tier'),lose:+val('c-lose'),fam:document.getElementById('c-fam').checked}});toast('Compagnons enregistrés');render();break;
- case 'compick':{const id=b.dataset.id;saveCfg(c=>{const k=c.kids.find(x=>x.id===S.kid);k.av={...k.av,comp:k.av.comp===id?'':id}});sound('big');render();break}
+ case 'compick':{const id=b.dataset.id;saveCfg(c=>{const k=c.kids.find(x=>x.id===S.kid);k.av={...k.av,comp:k.av.comp===id?'':id}});sound('big');render();setTimeout(()=>compJoy(true),60);break}
  case 'freset':saveCfg(c=>{c.family.start=today()});toast('Nouveau départ pour la famille !');render();break;
  case 'bsave':saveCfg(c=>{c.bonusMoment=Math.max(0,Math.round(+val('f-bm')||0));c.bonusStreak=Math.max(0,Math.round(+val('f-bs')||0))});toast('Bonus enregistrés');render();break;
  case 'ksave':saveCfg(c=>{document.querySelectorAll('[data-kn]').forEach(i=>{const k=c.kids[+i.dataset.kn];if(k&&i.value.trim())k.name=i.value.trim()});document.querySelectorAll('[data-kt]').forEach(s=>{const k=c.kids[+s.dataset.kt];if(k&&k.theme!==s.value){k.theme=s.value;k.av=s.value==='clan'?{fur:'#d9822b',eyes:'#59c26a',pattern:'uni',warrior:'',clan:CLANS[0]}:{skin:'#f6d3b3',hair:'#3b2a1e',gog:'#ff8c42',title:''}}})});toast('Enfants enregistrés');render();break;
