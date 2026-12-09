@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="Mission Maison">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -746,135 +746,152 @@ function invSVG(a={},rank=0,extra='',kid){
  if(h('ampoule'))s+=`<g transform="translate(102 16)"><circle r="13" fill="#ffd166" opacity=".35"/><circle r="9" fill="#ffd166"/><rect x="-4.5" y="8" width="9" height="7" rx="2" fill="#8d99ae"/><path d="M-3.5 -1l3.5 5 3.5-5" stroke="#ff8c42" stroke-width="1.8" fill="none"/></g>`;
  if(h('drone'))s+=`<g class="orbit" style="transform-origin:60px 60px;animation-duration:5s"><g transform="translate(106 22)"><rect x="-7" y="-3" width="14" height="7" rx="3" fill="#cfd6e0"/><circle cx="0" cy="1" r="1.8" fill="#e63946"/><path d="M-12 -5h8M4 -5h8" stroke="#5c677d" stroke-width="2"/></g></g>`;
  return s+'</svg>'}
-// Compagnons : chaque dessin tient dans une boîte locale 0..50, tourné vers la gauche.
+// Compagnons v2 : boîte locale 0..50, tournés vers la gauche, découpés en pièces animables.
 const OL = '#2a1a10';
 function COMP(id, U) {
-  const g = (a, b, c, n) => `<linearGradient id="${U}${n}" x1="0" y1="0" x2="${c ? 1 : 0}" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
-  const ln = `stroke="${OL}" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"`;
-  const eye = (x, y, r, col = '#2a1a10', iris) => `${iris ? `<circle cx="${x}" cy="${y}" r="${r}" fill="${iris}" ${ln}/><circle cx="${x}" cy="${y}" r="${r * .5}" fill="#120a06"/>` : `<circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/>`}<circle cx="${x - r * .35}" cy="${y - r * .4}" r="${r * .32}" fill="#fff"/>`;
+  const g = (a, b, n, d) => `<linearGradient id="${U}${n}" x1="0" y1="0" x2="${d ? 1 : 0}" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+  const r = (a, b, n) => `<radialGradient id="${U}${n}" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`;
+  const ln = `stroke="${OL}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"`;
+  const eye = (x, y, rx, ry, iris, lid) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${iris}" ${ln}/><ellipse cx="${x - rx * .12}" cy="${y + ry * .08}" rx="${rx * .52}" ry="${ry * .68}" fill="#140c08"/><circle cx="${x - rx * .42}" cy="${y - ry * .4}" r="${Math.max(rx, ry) * .3}" fill="#fff"/><circle cx="${x + rx * .3}" cy="${y + ry * .35}" r="${Math.max(rx, ry) * .13}" fill="#fff" opacity=".8"/>${lid ? `<ellipse class="clid" cx="${x}" cy="${y}" rx="${rx + .6}" ry="${ry + .6}" fill="${lid}" style="transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0)"/>` : ''}`;
+  let sd = 7; const RN = () => (sd = (sd * 9301 + 49297) % 233280) / 233280;
+  const fur = (box, n, col, len, ang, op = .45, w = .8) => { let o = ''; for (let i = 0; i < n; i++) { const x = box[0] + RN() * (box[2] - box[0]), y = box[1] + RN() * (box[3] - box[1]), a = ang + (RN() - .5) * .6, l = len * (.6 + RN() * .7); o += `M${x.toFixed(1)} ${y.toFixed(1)}l${(Math.cos(a) * l).toFixed(1)} ${(Math.sin(a) * l).toFixed(1)}`; } return `<path d="${o}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`; };
+  const shine = d => `<path d="${d}" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".38"/>`;
+  const chin = (x, y, rx) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="2.4" fill="#000" opacity=".18"/>`;
+  const blush = (x, y) => `<ellipse cx="${x}" cy="${y}" rx="2.6" ry="1.5" fill="#ff8a8a" opacity=".45"/>`;
   switch (id) {
-    // ---------- clan ----------
-    case 'chaton': return `<defs>${g('#c9b8a3', '#8c7560', 0, 'a')}${g('#efe6da', '#cdbfae', 0, 'b')}</defs>
-      <path d="M38 44Q50 40 47 28Q45 22 41 25Q44 31 40 37" fill="url(#${U}a)" ${ln}/>
-      <path d="M14 46Q12 30 24 27Q36 26 38 38Q40 46 30 47Z" fill="url(#${U}a)" ${ln}/>
-      <path d="M20 46Q20 36 26 34Q31 37 30 46Z" fill="url(#${U}b)"/>
-      <path d="M17 46q1-5 5-5q3 0 3 5M27 46q1-5 5-5q3 0 3 5" fill="url(#${U}b)" ${ln}/>
-      <path d="M8 16L9 2L18 9M30 9L37 2L38 16" fill="url(#${U}a)" ${ln}/><path d="M10.5 12L11 6L15 9.5M32 9.5L35.5 6L36 12" fill="#e9a0a0"/>
-      <ellipse cx="23" cy="18" rx="15.5" ry="13" fill="url(#${U}a)" ${ln}/>
-      <path d="M17 7q2 3 1 6M23 5v6M29 7q-2 3-1 6" fill="none" stroke="#6b5442" stroke-width="1.6" stroke-linecap="round"/>
-      <ellipse cx="23" cy="23.5" rx="8" ry="5.5" fill="url(#${U}b)"/>
-      ${eye(16.5, 17, 4, 0, '#8fd16a')}${eye(29.5, 17, 4, 0, '#8fd16a')}
-      <path d="M21.5 21.5h3l-1.5 1.8z" fill="#d98a8a"/><path d="M23 23.3q-1.5 2-3.5 1M23 23.3q1.5 2 3.5 1" fill="none" stroke="${OL}" stroke-width="1"/>
-      <path d="M12 23l-8-1M12 25l-8 2M34 23l8-1M34 25l8 2" stroke="#fff" stroke-width=".8" opacity=".8"/>`;
-    case 'corbeau': return `<defs>${g('#3b4250', '#14171d', 0, 'a')}${g('#56606f', '#262b34', 1, 'b')}</defs>
-      <path d="M34 34l14 6l-2-9z" fill="#1b1f26" ${ln}/>
-      <path d="M12 26Q12 12 24 12Q34 13 37 26Q39 38 28 40Q16 41 12 26Z" fill="url(#${U}a)" ${ln}/>
-      <path d="M22 24Q30 21 37 28Q40 35 33 38Q26 36 22 24Z" fill="url(#${U}b)" ${ln}/>
-      <path d="M26 28q4 2 7 7M27 31q3 2 5 5" fill="none" stroke="#7d8898" stroke-width=".9"/>
-      <circle cx="18" cy="13" r="9" fill="url(#${U}a)" ${ln}/>
-      <path d="M10 11L0 15L10 17Z" fill="#9aa0a8" ${ln}/><path d="M10 15L2 15.2" stroke="${OL}" stroke-width=".8"/>
-      ${eye(15, 11, 2.3, 0, '#f2c84b')}
-      <path d="M20 40v5M27 40v5M17 45h6M24 45h6" stroke="#6d5a3a" stroke-width="1.6" stroke-linecap="round"/>`;
-    case 'herisson': return `<defs>${g('#8a6a4c', '#4e3a28', 0, 'a')}${g('#f0dcc0', '#cfb08c', 0, 'b')}</defs>
-      <path d="M8 40Q6 18 26 14Q46 14 47 34Q48 42 40 44Z" fill="url(#${U}a)" ${ln}/>
-      ${Array.from({ length: 14 }, (_, i) => { const t = Math.PI * (1.05 + i * .068); const x = 28 + 20 * Math.cos(t * 1), y = 32 + 18 * Math.sin(t); return `<path d="M${(28 + 13 * Math.cos(t)).toFixed(1)} ${(32 + 13 * Math.sin(t)).toFixed(1)}L${(x + 4 * Math.cos(t)).toFixed(1)} ${(y + 4 * Math.sin(t)).toFixed(1)}" stroke="#3a2a1c" stroke-width="1.6" stroke-linecap="round"/>` }).join('')}
-      <path d="M2 34Q3 24 12 24Q20 25 20 35Q19 44 10 44Q3 43 2 34Z" fill="url(#${U}b)" ${ln}/>
-      <circle cx="2.5" cy="33" r="2.4" fill="${OL}"/><circle cx="1.8" cy="32.2" r=".7" fill="#fff"/>
-      ${eye(9.5, 30.5, 2)}<ellipse cx="12" cy="36" rx="2.5" ry="1.5" fill="#e9a0a0" opacity=".7"/>
-      <path d="M13 44v2M22 44v2M34 44v2" stroke="${OL}" stroke-width="2" stroke-linecap="round"/>`;
-    case 'loutre': return `<defs>${g('#9a6b45', '#5d3e26', 0, 'a')}${g('#f1dfc5', '#d4b893', 0, 'b')}</defs>
-      <path d="M30 46Q46 46 46 36Q46 32 42 33Q42 41 32 41" fill="url(#${U}a)" ${ln}/>
-      <path d="M12 47Q9 32 14 22Q19 15 26 18Q33 23 32 36Q32 47 24 48Z" fill="url(#${U}a)" ${ln}/>
-      <path d="M16 46Q14 34 19 26Q25 26 27 36Q28 46 22 47Z" fill="url(#${U}b)"/>
-      <path d="M15 30q4 3 4 7M28 30q-3 3-4 7" fill="none" stroke="${OL}" stroke-width="1.4" stroke-linecap="round"/>
-      <circle cx="16.5" cy="37.5" r="2.4" fill="#7a5134" ${ln}/><circle cx="25" cy="37.5" r="2.4" fill="#7a5134" ${ln}/>
-      <circle cx="10" cy="6" r="3" fill="#7a5134" ${ln}/><circle cx="30" cy="6" r="3" fill="#7a5134" ${ln}/>
-      <ellipse cx="20" cy="13" rx="12" ry="10" fill="url(#${U}a)" ${ln}/>
-      <ellipse cx="20" cy="17" rx="7" ry="4.8" fill="url(#${U}b)"/>
-      ${eye(14.5, 11.5, 2.3)}${eye(25.5, 11.5, 2.3)}
-      <ellipse cx="20" cy="15" rx="2.3" ry="1.6" fill="${OL}"/><path d="M20 16.5v1.5q-2 1.6-3.5.6M20 18q2 1.6 3.5.6" fill="none" stroke="${OL}" stroke-width=".9"/>
-      <path d="M14 17l-9-1M14 19l-8 2M26 17l9-1M26 19l8 2" stroke="#fff" stroke-width=".7" opacity=".85"/>`;
-    case 'ecureuil': return `<defs>${g('#d4743a', '#9a4a1e', 0, 'a')}${g('#f6e6cf', '#e0c49c', 0, 'b')}</defs>
-      <path d="M30 46Q50 46 48 26Q47 8 34 8Q28 9 31 14Q41 14 40 26Q39 36 28 38" fill="url(#${U}a)" ${ln}/>
-      <path d="M37 13q4 5 3 12M43 18q1 6-1 11" fill="none" stroke="#f0a36a" stroke-width="1.2" opacity=".8"/>
-      <path d="M10 46Q8 32 16 26Q26 24 28 36Q29 46 20 47Z" fill="url(#${U}a)" ${ln}/>
-      <path d="M14 45Q13 35 18 30Q23 32 23 40Q23 46 18 46Z" fill="url(#${U}b)"/>
-      <ellipse cx="13" cy="35" rx="3" ry="2.5" fill="#a85a2a" ${ln}/><circle cx="12" cy="33" r="3" fill="#8a6038" ${ln}/>
-      <path d="M8 11L9 2L15 8M21 8L25 1L27 10" fill="url(#${U}a)" ${ln}/>
-      <ellipse cx="17" cy="17" rx="11" ry="9.5" fill="url(#${U}a)" ${ln}/>
-      <ellipse cx="13" cy="21" rx="6" ry="4" fill="url(#${U}b)"/>
-      ${eye(12, 15, 2.4)}${eye(21.5, 15, 2.2)}
-      <circle cx="7.5" cy="20" r="1.4" fill="${OL}"/>`;
-    // ---------- labo ----------
-    case 'perroquet': return `<defs>${g('#4fc46a', '#1e7d3c', 0, 'a')}${g('#e94b3c', '#a8261c', 0, 'b')}${g('#3fa0e6', '#1f5fa0', 1, 'c')}</defs>
-      <path d="M26 36L34 50L38 48L30 34Z" fill="url(#${U}b)" ${ln}/><path d="M30 35L42 48L45 45L33 33Z" fill="url(#${U}c)" ${ln}/>
-      <path d="M12 26Q10 12 22 10Q34 11 35 26Q36 38 26 40Q14 40 12 26Z" fill="url(#${U}a)" ${ln}/>
-      <path d="M22 22Q31 20 35 28Q36 36 29 38Q24 33 22 22Z" fill="url(#${U}c)" ${ln}/>
-      <path d="M24 30q5 0 9 3" fill="none" stroke="#ffd166" stroke-width="1.4"/>
-      <circle cx="18" cy="12" r="9.5" fill="url(#${U}a)" ${ln}/>
-      <path d="M16 3Q15-2 20 1Q20 4 18 5M20 3.5Q22-1 25 3Q23 5 21 5.5" fill="#e94b3c" ${ln}/>
-      <ellipse cx="14.5" cy="11.5" rx="4" ry="3.6" fill="#fff" ${ln}/>
-      ${eye(14, 11.5, 1.8)}
-      <path d="M9 10Q2 10 3 17Q4 21 7 19Q6 15 10 15Z" fill="#f2c84b" ${ln}/><path d="M9.5 15Q6 16 6.5 19" fill="none" stroke="${OL}" stroke-width="1"/>
-      <path d="M17 40v4M24 40v4M14 44h6M21 44h6" stroke="#7d8898" stroke-width="1.6" stroke-linecap="round"/>`;
-    case 'souris': return `<defs>${g('#b9bec7', '#7d838f', 0, 'a')}${g('#f2c4c8', '#d8949b', 0, 'b')}</defs>
-      <path d="M32 42Q46 46 47 34Q47 28 43 30" fill="none" stroke="#d8949b" stroke-width="2" stroke-linecap="round"/>
-      <path d="M12 46Q10 32 18 27Q28 26 32 36Q34 46 24 47Z" fill="url(#${U}a)" ${ln}/>
-      <path d="M16 45Q15 36 20 32Q25 34 26 41Q26 46 21 46Z" fill="#e6e8ec"/>
-      <circle cx="17" cy="38" r="2.2" fill="url(#${U}b)" ${ln}/>
-      <circle cx="8" cy="8" r="7" fill="url(#${U}a)" ${ln}/><circle cx="8" cy="8" r="4.2" fill="url(#${U}b)"/>
-      <circle cx="30" cy="8" r="7" fill="url(#${U}a)" ${ln}/><circle cx="30" cy="8" r="4.2" fill="url(#${U}b)"/>
-      <path d="M8 22Q8 10 19 10Q30 11 29 21Q28 28 18 29Q11 29 6 26Z" fill="url(#${U}a)" ${ln}/>
-      <path d="M8 17h22" stroke="#4a3a2a" stroke-width="1.6"/>
-      <circle cx="13.5" cy="17.5" r="4.2" fill="#bfe3ff" stroke="#b5813a" stroke-width="1.8"/><circle cx="23.5" cy="17.5" r="4.2" fill="#bfe3ff" stroke="#b5813a" stroke-width="1.8"/>
-      ${eye(13.5, 17.5, 1.9)}${eye(23.5, 17.5, 1.9)}
-      <circle cx="5.5" cy="24.5" r="1.8" fill="#d8949b" ${ln}/>
-      <path d="M8 25l-7-1M8 26.5l-6 2" stroke="#fff" stroke-width=".7"/>`;
-    case 'chatlabo': return `<defs>${g('#f2a65a', '#c26a26', 0, 'a')}${g('#fff4e4', '#f0d6b4', 0, 'b')}</defs>
-      <path d="M36 46Q50 44 46 30Q44 26 41 28Q44 36 36 40" fill="url(#${U}a)" ${ln}/>
-      <path d="M12 47Q10 30 22 27Q34 27 37 38Q38 47 28 48Z" fill="url(#${U}a)" ${ln}/>
-      <path d="M18 47Q18 36 24 34Q29 37 29 47Z" fill="url(#${U}b)"/>
-      <path d="M20 33q3 1 5 0M31 34q2 2 3 6" fill="none" stroke="#a5521a" stroke-width="1.6" stroke-linecap="round"/>
-      <path d="M6 16L7 3L16 9M28 9L35 3L36 16" fill="url(#${U}a)" ${ln}/><path d="M8.5 12L9 6.5L13 9.5M30.5 9.5L33.5 6.5L34 12" fill="#ffb8a8"/>
-      <ellipse cx="21" cy="18" rx="15" ry="12.5" fill="url(#${U}a)" ${ln}/>
-      <path d="M15 8q2 3 1 5M21 6v5M27 8q-2 3-1 5" fill="none" stroke="#a5521a" stroke-width="1.8" stroke-linecap="round"/>
-      <ellipse cx="21" cy="23.5" rx="8" ry="5.5" fill="url(#${U}b)"/>
-      ${eye(14.5, 17, 3.6, 0, '#5ab0e6')}${eye(27.5, 17, 3.6, 0, '#5ab0e6')}
-      <path d="M19.5 21.5h3l-1.5 1.8z" fill="#e27a7a"/><path d="M21 23.3q-1.5 2-3.5 1M21 23.3q1.5 2 3.5 1" fill="none" stroke="${OL}" stroke-width="1"/>
-      <path d="M10 23l-8-1M10 25l-8 2M32 23l8-1M32 25l8 2" stroke="#fff" stroke-width=".8"/>
-      <path d="M13 31Q21 35 29 31" fill="none" stroke="#2f8fd6" stroke-width="2.4" stroke-linecap="round"/><circle cx="21" cy="34.5" r="2.4" fill="#ffd166" ${ln}/>`;
-    case 'chouette': return `<defs>${g('#a88160', '#6a4b32', 0, 'a')}${g('#f3e3c8', '#d9bf98', 0, 'b')}</defs>
-      <path d="M8 18Q4 36 12 44Q22 49 32 44Q40 36 36 18Z" fill="url(#${U}a)" ${ln}/>
-      <path d="M13 26Q12 40 22 44Q32 40 31 26Q22 22 13 26Z" fill="url(#${U}b)"/>
-      ${[[17, 31], [22, 34], [27, 31], [19, 38], [25, 38]].map(([x, y]) => `<path d="M${x - 2} ${y}q2 2 4 0" fill="none" stroke="#a88160" stroke-width="1.2"/>`).join('')}
-      <path d="M6 22Q2 32 8 40Q10 30 12 24Z" fill="#5a3e28" ${ln}/><path d="M38 22Q42 32 36 40Q34 30 32 24Z" fill="#5a3e28" ${ln}/>
-      <path d="M6 6L12 10M38 6L32 10" stroke="${OL}" stroke-width="1.4"/>
-      <path d="M5 4Q8 14 8 18Q22 24 36 18Q36 14 39 4Q30 9 22 9Q14 9 5 4Z" fill="url(#${U}a)" ${ln}/>
-      <circle cx="15" cy="15" r="6.5" fill="url(#${U}b)" ${ln}/><circle cx="29" cy="15" r="6.5" fill="url(#${U}b)" ${ln}/>
-      ${eye(15, 15, 3.6, 0, '#f2a93b')}${eye(29, 15, 3.6, 0, '#f2a93b')}
-      <circle cx="29" cy="15" r="6.2" fill="none" stroke="#d4a64a" stroke-width="1.6"/><path d="M35 17q3 6 1 12" fill="none" stroke="#d4a64a" stroke-width=".8"/>
-      <path d="M20 19L22 25L24 19Z" fill="#f2c84b" ${ln}/>
-      <path d="M17 45v3M27 45v3" stroke="#f2c84b" stroke-width="2" stroke-linecap="round"/>`;
+    // ---------------- CLAN ----------------
+    case 'chaton': return `<defs>${r('#d8c7b2', '#8f7863', 'a')}${g('#fbf4ea', '#dccbb6', 'b')}</defs>
+      <g class="ctail"><path d="M33 46Q47 47 47 34Q47 25 42 25Q40 26 41 29Q43 37 34 40Z" fill="url(#${U}a)" ${ln}/><path d="M43 30l3 1M44 36l3-1" stroke="#6b5442" stroke-width="1.6" stroke-linecap="round"/></g>
+      <path d="M13 48Q9 34 19 29Q31 26 36 36Q39 46 31 48Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M18 48Q17 38 23 34Q29 37 29 48Z" fill="url(#${U}b)"/>
+      <path d="M14 38q4 1 6 4M34 38q-3 1-5 4" fill="none" stroke="#6b5442" stroke-width="1.5" stroke-linecap="round"/>${fur([14, 31, 34, 46], 12, '#fff', 2.6, 1.9)}${chin(22.5, 31, 9)}
+      <path d="M15.5 48.5q-.5-5 4-5.5q4.5.5 4 5.5zM25 48.5q-.5-5 4-5.5q4.5.5 4 5.5z" fill="url(#${U}b)" ${ln}/><path d="M18.5 47.6v1M21 47.6v1M28 47.6v1M30.5 47.6v1" stroke="${OL}" stroke-width=".8"/>
+      <g class="chead"><path d="M9 14L8 1L19 8ZM28 8L38 1L37 14Z" fill="url(#${U}a)" ${ln}/><path d="M11 10.5L11 5L16 8.5ZM31 8.5L35.5 5L35.5 10.5Z" fill="#f0a6a6"/>
+       <path d="M7 19Q6 7 22.5 6.5Q39 7 38 19Q38 30 22.5 31Q7 30 7 19Z" fill="url(#${U}a)" ${ln}/>
+       <path d="M7.5 21l-2.5 1.5l2.8.8M37.5 21l2.5 1.5l-2.8.8" fill="url(#${U}a)" ${ln}/>
+       <path d="M18 8.5q1 3 .5 5.5M22.5 7.5v5.5M27 8.5q-1 3-.5 5.5" fill="none" stroke="#6b5442" stroke-width="1.6" stroke-linecap="round"/>
+       <ellipse cx="22.5" cy="24.5" rx="7" ry="4.6" fill="url(#${U}b)"/>${shine('M11 12q4-5 10-5.5')}
+       ${eye(16.5, 18.5, 3.6, 4.2, '#8fd16a', '#b9a690')}${eye(28.5, 18.5, 3.6, 4.2, '#8fd16a', '#b9a690')}<path d="M13 13q3.5-1.6 6.5.2M32 13q-3.5-1.6-6.5.2" fill="none" stroke="#6b5442" stroke-width="1.3" stroke-linecap="round"/>
+       <path d="M21 22.6h3l-1.5 1.8z" fill="#e08b8b" stroke="${OL}" stroke-width=".7"/><path d="M22.5 24.4q-1.6 2.2-3.6 1M22.5 24.4q1.6 2.2 3.6 1" fill="none" stroke="${OL}" stroke-width="1"/>
+       ${blush(13.5, 24)}${blush(31.5, 24)}<path d="M13 24l-8-1M13 25.8l-8 2M32 24l8-1M32 25.8l8 2" stroke="#fff" stroke-width=".8" opacity=".9"/></g>`;
+    case 'corbeau': return `<defs>${r('#4a5466', '#12151b', 'a')}${g('#5f6c82', '#23282f', 'b', 1)}</defs>
+      <path d="M8 46h30" stroke="#7a5230" stroke-width="3.4" stroke-linecap="round"/><path d="M30 46l6 3" stroke="#7a5230" stroke-width="2" stroke-linecap="round"/>
+      <g class="ctail"><path d="M31 33L48 43L46 46L44 44L45 48L28 39Z" fill="#1b1f27" ${ln}/></g>
+      <path d="M12 30Q11 16 23 14Q35 15 36 29Q37 41 26 43Q14 43 12 30Z" fill="url(#${U}a)" ${ln}/>
+      <g class="cwing"><path d="M20 25Q30 21 37 29Q40 37 33 41Q25 38 20 25Z" fill="url(#${U}b)" ${ln}/><path d="M25 30q5 2 8 7M26 34q3 2 5 5M30 27q3 2 5 6" fill="none" stroke="#8b98ad" stroke-width=".9"/></g>
+      ${fur([14, 22, 30, 40], 10, '#7d8aa0', 3, 1.2, .5)}${shine('M15 21q3-4 8-5')}
+      <path d="M19 43l-1 3M24 43v3M15 46.5h6M22 46.5h5" stroke="#9aa0a8" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="21" y="39.2" width="8.4" height="4.6" rx="1.8" fill="#f3e3c0" stroke="${OL}" stroke-width="1.1"/><path d="M25.2 39.2v4.6" stroke="#c0392b" stroke-width="1.4"/><circle cx="25.2" cy="41.5" r="1.1" fill="#c0392b"/>
+      <g class="chead"><circle cx="17" cy="14" r="9" fill="url(#${U}a)" ${ln}/><path d="M9.5 12L0 15.5L9.8 17.5Z" fill="#a9afb7" ${ln}/><path d="M9.6 15.4L2 15.6" stroke="${OL}" stroke-width=".8"/>
+       ${eye(14, 12, 3.3, 3.3, '#f2c84b', '#2a3038')}<path d="M10.5 7.6q3.5-1.8 7 0" fill="none" stroke="#7d8aa0" stroke-width="1.2" stroke-linecap="round"/><path d="M17 7q4-3 8 0" fill="none" stroke="#7d8aa0" stroke-width="1" opacity=".8"/></g>`;
+    case 'loutre': return `<defs>${r('#a87a52', '#5a3a22', 'a')}${g('#f6e7d0', '#dcc19c', 'b')}</defs>
+      <g class="ctail"><path d="M30 46Q46 48 48 40Q48 37 45 38Q42 42 32 41Z" fill="url(#${U}a)" ${ln}/></g>
+      <path d="M12 48Q8 33 14 24Q19 18 26 21Q34 26 33 38Q33 48 25 49Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M16 47Q14 35 19 28Q25 28 27 37Q28 47 22 48Z" fill="url(#${U}b)"/>
+      <path d="M11 49q0-4 5-4q4 0 4 4zM23 49q0-4 5-4q4 0 4 4z" fill="#6e4a2e" ${ln}/>
+      ${fur([15, 26, 30, 46], 12, '#e8c9a0', 2.6, 1.7)}${chin(20, 23, 9)}
+      <g class="carm"><ellipse cx="22" cy="36.5" rx="4.6" ry="3.6" fill="#9aa6b6" ${ln}/><path d="M19.6 35.2q2.4-1.2 4.8 0" stroke="#fff" stroke-width="1" opacity=".75"/>
+       <path d="M15.5 33.5q0 5 3.5 5.5q1.5-2 0-5.5zM28.5 33.5q0 5-3.5 5.5q-1.5-2 0-5.5z" fill="#7a5134" ${ln}/></g>
+      <g class="chead"><circle cx="9.5" cy="6.5" r="3" fill="#7a5134" ${ln}/><circle cx="30.5" cy="6.5" r="3" fill="#7a5134" ${ln}/>
+       <ellipse cx="20" cy="13" rx="12.5" ry="10" fill="url(#${U}a)" ${ln}/>
+       <ellipse cx="20" cy="17.2" rx="7.6" ry="5" fill="url(#${U}b)"/>${shine('M11 7.5q4-3.5 9-3.5')}
+       ${eye(14.4, 11.4, 3, 3.3, '#3a2414', '#8a603e')}${eye(25.6, 11.4, 3, 3.3, '#3a2414', '#8a603e')}
+       <ellipse cx="20" cy="15.2" rx="2.5" ry="1.7" fill="${OL}"/><path d="M20 16.8v1.2M16.4 18.4q3.6 3 7.2 0" fill="none" stroke="${OL}" stroke-width="1"/><path d="M17.6 19.2q2.4 1.6 4.8 0q-1 1.8-2.4 1.8q-1.4 0-2.4-1.8z" fill="#e57d7d"/>
+       ${blush(12.5, 17)}${blush(27.5, 17)}<path d="M14 17l-9-1M14 18.8l-8 2M26 17l9-1M26 18.8l8 2" stroke="#fff" stroke-width=".7" opacity=".9"/></g>`;
+    case 'ecureuil': return `<defs>${r('#e48a4a', '#9a4a1e', 'a')}${g('#fbeedb', '#e7cba3', 'b')}${g('#f0a066', '#b4561f', 'c', 1)}</defs>
+      <g class="ctail"><path d="M28 48Q50 50 49 28Q48 6 33 6Q26 7 29 13Q41 13 41 27Q41 38 27 40Z" fill="url(#${U}c)" ${ln}/>
+       <path d="M36 12q5 6 4 15M44 18q2 8-1 15M38 40q6-3 8-9" fill="none" stroke="#ffc08a" stroke-width="1.3" stroke-linecap="round" opacity=".8"/></g>
+      <path d="M11 48Q8 34 16 28Q26 26 29 37Q30 47 21 48Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M15 47Q14 37 19 32Q24 34 24 41Q24 47 19 47Z" fill="url(#${U}b)"/>
+      ${fur([12, 30, 28, 46], 10, '#ffd2a8', 2.4, 1.7)}${chin(16, 28, 8)}
+      <path d="M9 48.5q0-4 5-4q4 0 4 4zM20 48.5q0-4 5-4q4 0 4 4z" fill="#a85a2a" ${ln}/>
+      <g class="carm"><ellipse cx="14" cy="35" rx="4.4" ry="3.8" fill="#b98448" ${ln}/><path d="M9.8 32.8q4.2-3.6 8.4 0q-4.2 1.6-8.4 0z" fill="#6b4226" ${ln}/><path d="M14 29.8v-1.8" stroke="${OL}" stroke-width="1.2" stroke-linecap="round"/><path d="M12 34.5q1-1.5 2.4-1.8" stroke="#fff" stroke-width=".8" opacity=".6"/>
+       <path d="M11 37q2 1 3 0M15 37q2 1 3 0" fill="none" stroke="${OL}" stroke-width="1.2" stroke-linecap="round"/></g>
+      <g class="chead"><path d="M8 13L7 2.5L13.5 8ZM19.5 8L24 1.5L26 11.5Z" fill="url(#${U}a)" ${ln}/><path d="M7 2.5l-1-2M24 1.5l1-2" stroke="#9a4a1e" stroke-width="1.6" stroke-linecap="round"/>
+       <path d="M5 18Q4 8 16 7Q28 7 28 17Q28 27 16 28Q8 28 5 23Z" fill="url(#${U}a)" ${ln}/>
+       <ellipse cx="12" cy="22" rx="6.5" ry="4.4" fill="url(#${U}b)"/>${shine('M9 10q4-3 9-2.5')}
+       ${eye(10.8, 15.2, 3.2, 3.6, '#3a2414', '#c06a32')}${eye(21.6, 15.2, 3, 3.4, '#3a2414', '#c06a32')}
+       <circle cx="5.6" cy="20.6" r="1.5" fill="${OL}"/><path d="M5.5 22.6q2.8 2.6 5.4 0" fill="none" stroke="${OL}" stroke-width="1"/><path d="M7 23.4h2.4v1.6h-2.4z" fill="#fff" stroke="${OL}" stroke-width=".6"/>${blush(14, 22.5)}</g>`;
+    // ---------------- LABO ----------------
+    case 'perroquet': return `<defs>${r('#5fd17a', '#1d7a3a', 'a')}${g('#4aa8f0', '#1f5fa0', 'b', 1)}${g('#ff6b5b', '#b8281c', 'c')}</defs>
+      <path d="M6 44h34" stroke="#8a5a2b" stroke-width="3.4" stroke-linecap="round"/>
+      <g class="ctail"><path d="M24 40L28 50L32 49L29 39Z" fill="url(#${U}c)" ${ln}/><path d="M27 39L34 49L37 47L31 38Z" fill="url(#${U}b)" ${ln}/></g>
+      <path d="M13 30Q12 16 21 13Q31 13 33 26Q34 38 26 42Q16 43 13 30Z" fill="url(#${U}a)" ${ln}/>
+      <g class="cwing"><path d="M22 24Q31 22 34 30Q35 38 28 41Q23 35 22 24Z" fill="url(#${U}b)" ${ln}/><path d="M23 25q4-2 8 0" stroke="#ff6b5b" stroke-width="2.2" stroke-linecap="round"/><path d="M26 31q4 1 6 5M26 35q3 1 4 4" fill="none" stroke="#bfe0ff" stroke-width=".9"/></g>
+      ${fur([15, 18, 26, 36], 10, '#a6f0b6', 2.6, 1.4, .5)}${shine('M15 20q2-4 6-5')}
+      <path d="M17 41.5l-1 3M22 42v2.5" stroke="#7d8898" stroke-width="2" stroke-linecap="round"/><path d="M13.5 44.5h5M19.5 44.5h5" stroke="#7d8898" stroke-width="1.6" stroke-linecap="round"/>
+      <g class="chead"><path d="M15 4Q16 -1 20 1Q20 4 18 5M19.5 3.5Q23 -1 25 3Q23 5 21 5.5" fill="url(#${U}c)" ${ln}/>
+       <circle cx="18" cy="12" r="9" fill="url(#${U}c)" ${ln}/><ellipse cx="14" cy="12" rx="4.6" ry="4" fill="#fff" ${ln}/>
+       ${eye(14, 11.8, 2.7, 2.7, '#f2c84b', '#f2f2f2')}<path d="M10.6 8.4q3.4-1.8 6.8 0" fill="none" stroke="#b8281c" stroke-width="1.2" stroke-linecap="round"/>
+       <path d="M9.5 9.5Q1 9 2 17Q3 22 6.5 20Q5.5 15.5 10 15.5Z" fill="#f4c843" ${ln}/><path d="M9.8 15.4Q6 16.5 6.6 20" fill="#3a2a18" ${ln}/><path d="M5 11.5q2 .5 3 2" stroke="#fff" stroke-width=".9" opacity=".7"/></g>`;
+    case 'souris': return `<defs>${r('#c9ced6', '#7d838f', 'a')}${g('#f6c6cb', '#d8949b', 'b')}</defs>
+      <g class="ctail"><path d="M31 44Q45 49 47 38Q48 32 44 33" fill="none" stroke="#d8949b" stroke-width="2.2" stroke-linecap="round"/></g>
+      <path d="M12 48Q9 34 17 29Q28 27 32 37Q34 47 25 48Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M16 47Q15 38 20 34Q26 36 26 42Q26 47 21 47Z" fill="#eef0f3"/>
+      ${fur([13, 32, 31, 46], 10, '#fff', 2.4, 1.8)}${chin(19, 30, 9)}
+      <path d="M10.5 48.5q0-3.5 4.5-3.5q4 0 4 3.5zM20.5 48.5q0-3.5 4.5-3.5q4 0 4 3.5z" fill="url(#${U}b)" ${ln}/>
+      <g class="carm"><path d="M17 37a4 4 0 1 0 6 0l-1.3 1h-3.4z" fill="#f2c84b" ${ln}/><circle cx="20" cy="38.6" r="1.2" fill="#a07a20"/>
+       <circle cx="16" cy="37.5" r="1.8" fill="url(#${U}b)" ${ln}/><circle cx="24" cy="37.5" r="1.8" fill="url(#${U}b)" ${ln}/></g>
+      <g class="chead"><g class="cear"><circle cx="8" cy="9" r="7" fill="url(#${U}a)" ${ln}/><circle cx="8" cy="9" r="4.3" fill="url(#${U}b)"/></g>
+       <g class="cear2"><circle cx="31" cy="8" r="7" fill="url(#${U}a)" ${ln}/><circle cx="31" cy="8" r="4.3" fill="url(#${U}b)"/></g>
+       <path d="M6 22Q6 11 19 11Q31 12 30 22Q29 29 19 30Q11 30 6 26Z" fill="url(#${U}a)" ${ln}/>
+       ${shine('M10 14q4-2.5 9-2.5')}<path d="M8 18h23" stroke="#5a3a22" stroke-width="1.6"/>
+       <circle cx="14" cy="18.5" r="4.4" fill="#d9f0ff" stroke="#b5813a" stroke-width="1.9"/><circle cx="24.5" cy="18.5" r="4.4" fill="#d9f0ff" stroke="#b5813a" stroke-width="1.9"/>
+       ${eye(14, 18.6, 2.1, 2.3, '#2a1a10', '#d9f0ff')}${eye(24.5, 18.6, 2.1, 2.3, '#2a1a10', '#d9f0ff')}
+       <path d="M12 16.4q1.5-1 3 0M22.5 16.4q1.5-1 3 0" stroke="#fff" stroke-width=".9" opacity=".9"/>
+       <circle cx="5.6" cy="25" r="1.9" fill="#e88a95" ${ln}/><path d="M9 26q2 1.4 4 0" fill="none" stroke="${OL}" stroke-width="1"/>${blush(16, 26)}
+       <path d="M8 25.5l-7-1M8 27l-6 2" stroke="#fff" stroke-width=".7"/></g>`;
+    case 'chatlabo': return `<defs>${r('#f7b46a', '#c2641f', 'a')}${g('#fff6e8', '#f2d8b6', 'b')}</defs>
+      <g class="ctail"><path d="M33 46Q48 46 47 32Q46 25 41 26Q40 27 41 30Q43 38 34 40Z" fill="url(#${U}a)" ${ln}/><path d="M43 30l3 1M44 36l3-1" stroke="#a5521a" stroke-width="1.7" stroke-linecap="round"/></g>
+      <path d="M13 48Q9 34 19 29Q31 26 36 36Q39 46 31 48Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M18 48Q17 38 23 34Q29 37 29 48Z" fill="url(#${U}b)"/>
+      <path d="M15.5 48.5q-.5-5 4-5.5q4.5.5 4 5.5zM25 48.5q-.5-5 4-5.5q4.5.5 4 5.5z" fill="url(#${U}b)" ${ln}/>
+      ${fur([14, 31, 34, 46], 12, '#ffe0b8', 2.6, 1.9)}${chin(22.5, 31, 9)}
+      <path d="M14 31Q22.5 35.5 31 31" fill="none" stroke="#2f8fd6" stroke-width="2.6" stroke-linecap="round"/><path d="M22.5 33.5l-2.2 4.2h2l-.8 3.2l3-4.6h-2l1.2-2.8z" fill="#ffd166" stroke="${OL}" stroke-width=".8"/>
+      <g class="chead"><path d="M9 14L8 1L19 8ZM28 8L38 1L37 14Z" fill="url(#${U}a)" ${ln}/><path d="M11 10.5L11 5L16 8.5ZM31 8.5L35.5 5L35.5 10.5Z" fill="#ffb8a8"/>
+       <path d="M7 19Q6 7 22.5 6.5Q39 7 38 19Q38 30 22.5 31Q7 30 7 19Z" fill="url(#${U}a)" ${ln}/>
+       <path d="M18 8.5q1 3 .5 5.5M22.5 7.5v5.5M27 8.5q-1 3-.5 5.5" fill="none" stroke="#a5521a" stroke-width="1.7" stroke-linecap="round"/>
+       <path d="M9 11.5Q22.5 6.5 36 11.5" fill="none" stroke="#5a3a22" stroke-width="2"/><circle cx="17" cy="10.2" r="3.2" fill="#bfe3ff" stroke="#b5813a" stroke-width="1.5"/><circle cx="28" cy="10.2" r="3.2" fill="#bfe3ff" stroke="#b5813a" stroke-width="1.5"/>
+       <ellipse cx="22.5" cy="24.5" rx="7" ry="4.6" fill="url(#${U}b)"/>
+       ${eye(16.5, 19, 3.4, 3.9, '#5ab0e6', '#e8964e')}${eye(28.5, 19, 3.4, 3.9, '#5ab0e6', '#e8964e')}
+       <path d="M21 22.6h3l-1.5 1.8z" fill="#e27a7a" stroke="${OL}" stroke-width=".7"/><path d="M18.6 24.8q3.9 3.6 7.8 0" fill="none" stroke="${OL}" stroke-width="1.1"/><path d="M20 25.6q2.5 1.6 5 0q-1 2-2.5 2q-1.5 0-2.5-2z" fill="#e57d7d"/>
+       ${blush(13.5, 24)}${blush(31.5, 24)}<path d="M13 24l-8-1M13 25.8l-8 2M32 24l8-1M32 25.8l8 2" stroke="#fff" stroke-width=".8"/></g>`;
+    case 'chouette': return `<defs>${r('#b8906a', '#6a4b32', 'a')}${g('#f6e8cf', '#dcc29c', 'b')}</defs>
+      <path d="M4 47h40" stroke="#8a5a2b" stroke-width="3.4" stroke-linecap="round"/>
+      <g class="cwing"><path d="M8 20Q2 34 9 44Q12 32 13 24Z" fill="#5a3e28" ${ln}/></g><g class="cwing2"><path d="M40 20Q46 34 39 44Q36 32 35 24Z" fill="#5a3e28" ${ln}/></g>
+      <path d="M9 20Q6 38 13 45Q24 50 35 45Q42 38 39 20Z" fill="url(#${U}a)" ${ln}/>
+      <path d="M14 28Q13 41 24 45Q35 41 34 28Q24 24 14 28Z" fill="url(#${U}b)"/>
+      ${fur([11, 24, 16, 42], 6, '#e8cfa8', 3, 1.6, .5)}${fur([32, 24, 37, 42], 6, '#e8cfa8', 3, 1.5, .5)}${chin(24, 22, 11)}
+      ${[[19, 32], [24, 35], [29, 32], [21, 39], [27, 39]].map(([x, y]) => `<path d="M${x - 2} ${y}q2 2 4 0" fill="none" stroke="#a88160" stroke-width="1.2"/>`).join('')}
+      <path d="M18 46v2.5M21 46v2.5M27 46v2.5M30 46v2.5" stroke="#f2c84b" stroke-width="1.8" stroke-linecap="round"/>
+      <g class="chead"><path d="M8 5Q11 14 10 19Q24 26 38 19Q37 14 40 5Q31 10 24 10Q17 10 8 5Z" fill="url(#${U}a)" ${ln}/>
+       <path d="M11 3L10 -2L16 3M37 3L38 -2L32 3" fill="none" stroke="${OL}" stroke-width="1.4" stroke-linejoin="round"/>
+       <path d="M14 1L24 -3L34 1L24 4Z" fill="#2b2f3a" ${ln}/><path d="M24 1v3M31 1l2 6" stroke="#f2c84b" stroke-width="1.2" stroke-linecap="round"/><circle cx="33" cy="7.5" r="1.3" fill="#f2c84b"/>
+       ${shine('M11 8q5-2 10-1.5')}<circle cx="17.5" cy="15" r="6.6" fill="url(#${U}b)" ${ln}/><circle cx="30.5" cy="15" r="6.6" fill="url(#${U}b)" ${ln}/>
+       ${eye(17.5, 15, 3.7, 3.7, '#f2a93b', '#c9a982')}${eye(30.5, 15, 3.7, 3.7, '#f2a93b', '#c9a982')}
+       <circle cx="30.5" cy="15" r="6.2" fill="none" stroke="#d4a64a" stroke-width="1.6"/><path d="M36.5 17q3 6 1 12" fill="none" stroke="#d4a64a" stroke-width=".8"/>
+       <path d="M12 9.5q5-2.6 10 .4M26 9.9q5-3 10-.4" fill="none" stroke="#4a3020" stroke-width="1.5" stroke-linecap="round"/>
+       <path d="M22 19.5L24 25L26 19.5Z" fill="#f2c84b" ${ln}/></g>`;
   }
   return '';
 }
 const COMPS = {
-  clan: [['chaton', 'Chaton apprenti', 'sol'], ['corbeau', 'Corbeau messager', 'epaule'], ['herisson', 'Hérisson', 'sol'], ['ecureuil', 'Écureuil roux', 'sol']],
+  clan: [['chaton', 'Chaton apprenti', 'sol'], ['corbeau', 'Corbeau messager', 'epaule'], ['loutre', 'Loutre de rivière', 'sol'], ['ecureuil', 'Écureuil roux', 'sol']],
   atelier: [['perroquet', 'Perroquet', 'epaule'], ['souris', 'Souris à lunettes', 'epaule'], ['chatlabo', 'Chat de labo', 'sol'], ['chouette', 'Chouette savante', 'epaule']]
 };
-// placement dans le repère de l'avatar
 function compPlace(theme, id, U) {
   const pos = (COMPS[theme].find(c => c[0] === id) || [])[2];
   const T = theme === 'clan'
     ? (pos === 'epaule' ? 'translate(84 52) scale(.82)' : 'translate(80 82) scale(.86)')
     : (pos === 'epaule' ? 'translate(80 50) scale(.8)' : 'translate(78 76) scale(.86)');
-  return `<g class="comp" transform="${T}"><g class="cmpin">${COMP(id, U)}</g></g>`;
+  return `<g class="comp" transform="${T}"><g class="cmpin c-${id}">${COMP(id, U)}</g></g>`;
 }
+
 
 let CU=0;const compTh=kid=>kid.theme==='atelier'?'atelier':'clan';
 const avatar=(kid,rank=0,extra='')=>{let s=kid.theme==='atelier'?invSVG(kid.av,rank,extra,kid):catSVG(kid.av,rank,extra,kid);
  const c=kid.av&&kid.av.comp;if(c&&kid.id&&COMPS[compTh(kid)].some(x=>x[0]===c)&&compState(kid).has)s=s.replace(/<\/svg>$/,compPlace(compTh(kid),c,'cp'+(CU++)).replace('class="comp"',compState(kid).warn?'class="comp worry"':'class="comp"').replace(/<\/g><\/g>$/,compState(kid).warn?'<g class="cdrop"><path d="M4 -2q-4 6 0 8q4-2 0-8z" fill="#8fd3ff" stroke="#2a1a10" stroke-width="1"/></g></g></g>':'</g></g>')+'</svg>');return s};
-function compJoy(big){if(reduced())return;const els=[...document.querySelectorAll('.kav .comp,.bigav .comp')];if(!els.length)return;
+function compJoy(big){if(document.querySelector('.kfull'))setPose('joy',2300);if(reduced())return;const els=[...document.querySelectorAll('.kav .comp,.bigav .comp,.kfull .comp')];if(!els.length)return;
  els.forEach(g=>{g.classList.remove('joy','joy2');void g.getBoundingClientRect();g.classList.add(big?'joy2':'joy');setTimeout(()=>g.classList.remove('joy','joy2'),1600)});
  const r=els[0].getBoundingClientRect();if(!r.width)return;const n=big?7:3;
  for(let i=0;i<n;i++){const h=document.createElement('div');h.className='chrt';h.textContent=['❤','✨','❤','⭐'][i%4];h.style.left=(r.left+r.width*(.2+Math.random()*.6))+'px';h.style.top=(r.top+r.height*.2)+'px';h.style.setProperty('--dx',(Math.random()*40-20)+'px');h.style.animationDelay=(i*90)+'ms';h.style.fontSize=(big?22:16)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),1600+i*90)}}
@@ -1107,7 +1124,133 @@ function collView(){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid);
  <section class="cbox"><h3>Le chemin des récompenses</h3><p class="sub">${L.length} récompenses à gagner, puis des ${HONOR[kid.theme][1]} tous les ${HONOR_STEP} ${u1}.</p><div class="path">${path}
  <div class="step ${h?'done':'lock'}"><span class="sp">${HONOR_START+HONOR_STEP}+</span><div><span class="sk">Distinctions sans fin</span><b>${esc(HONOR[kid.theme][0])}</b><small>${h?`Tu en as ${h}`:'Après le dernier rang'}</small></div></div></div></section></div></div>`}
 
-const APP_VERSION='2026.12.09',APP_VERSION_TXT='9 décembre 2026';
+const APP_VERSION='2026.12.09.2',APP_VERSION_TXT='9 décembre 2026, personnages en entier';
+
+let UID=0;
+function headSVG(svg,box,vb,clip,lids){const u='h'+(UID++)+'_';let inner=svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>'));
+ inner=inner.replace(/id="([^"]+)"/g,(m,a)=>`id="${u}${a}"`).replace(/url\(#([^)]+)\)/g,(m,a)=>`url(#${u}${a})`).replace(/href="#([^"]+)"/g,(m,a)=>`href="#${u}${a}"`);
+ return `<svg x="${box[0]}" y="${box[1]}" width="${box[2]}" height="${box[2]}" viewBox="${vb}" overflow="visible"><defs><clipPath id="${u}hc"><path d="${clip}"/></clipPath></defs><g clip-path="url(#${u}hc)">${inner}</g><g class="lids">${lids}</g></svg>`}
+
+/* ---------------- chat guerrier assis ---------------- */
+function furStrands(seed,boxes,n,col,len,w,op,ang){let sd=seed;const RN=()=>(sd=(sd*9301+49297)%233280)/233280;let o='';
+ boxes.forEach(b=>{for(let i=0;i<n;i++){const x=b[0]+RN()*(b[2]-b[0]),y=b[1]+RN()*(b[3]-b[1]),a=ang(x,y)+(RN()-.5)*.5,l=len*(.6+RN()*.7);o+=`M${x.toFixed(1)} ${y.toFixed(1)}q${(Math.cos(a)*l*.5+1).toFixed(1)} ${(Math.sin(a)*l*.5).toFixed(1)} ${(Math.cos(a)*l).toFixed(1)} ${(Math.sin(a)*l).toFixed(1)}`}});
+ return `<path d="${o}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`}
+function catFull(av,headSvg,neck){neck=neck||{};if(neck.any)headSvg=headSvg.replace(/<g fill="#c0392b" stroke="#7b1f17" stroke-width=".8">[\s\S]*?<\/g>/,'').replace(/<path d="M40 101Q60 110 80 101"[^>]*\/>/,'').replace(/<g stroke="#a89a75" stroke-width=".8">[\s\S]*?<\/g>/,'').replace(/<path d="M44 101Q60 112 76 101"[^>]*\/>/g,'').replace(/<path d="M56 106h8l-4 12z"[^>]*\/>/,'').replace(/<circle cx="60" cy="111" r="8"[^>]*\/><circle cx="60" cy="111" r="4.8"[^>]*\/>/,'');const u='c'+(UID++),fur=av.fur||'#d9822b',pat=av.pattern||'uni',dark=lum(fur)<.25;
+ const hi=shade(fur,dark?.3:.3),lo=shade(fur,dark?-.4:-.36),lo2=shade(fur,dark?-.6:-.58),ol=dark?'#07070a':shade(fur,-.74),
+  st=av.stripe||(dark?shade(fur,.35):shade(fur,-.32)),lt=lum(fur)>.8?'#fffdf8':shade(fur,.34),
+  bib=pat==='bicolore'?'#fbf6ee':(dark?shade(fur,.22):shade(fur,.55)),paw=pat==='bicolore'?'#fbf6ee':(dark?shade(fur,.28):shade(fur,.5)),tig=pat==='tigre';
+ const L=`stroke="${ol}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`,S=(d,w=5)=>tig?`<path d="${d}" fill="none" stroke="${st}" stroke-width="${w}" stroke-linecap="round" opacity=".85"/>`:'';
+ const F=`url(#${u}f)`,FR=`url(#${u}fr)`;
+ const q=(t,a,c,b)=>(1-t)*(1-t)*a+2*(1-t)*t*c+t*t*b;let top='',low='',strk='';const N=15;
+ for(let i=0;i<=N;i++){const t=i/N,x=q(t,52,100,148),y=q(t,140,163,140);top+=(i?'L':'M')+x.toFixed(1)+' '+(y-16).toFixed(1);}
+ for(let i=N;i>=0;i--){const t=i/N,x=q(t,52,100,148),y=q(t,140,163,140),tx=x+(x-100)*.05,dy=(i%2?8:3)+(i===0||i===N?-3:0);low+=`L${tx.toFixed(1)} ${(y+dy).toFixed(1)}L${(x+(i?-4.6:0)).toFixed(1)} ${(y+1).toFixed(1)}`;strk+=(i===N?'M':'L')+`${tx.toFixed(1)} ${(y+dy).toFixed(1)}L${(x+(i?-4.6:0)).toFixed(1)} ${(y+1).toFixed(1)}`}
+ const BEADS=[...Array(9)].map((_,i)=>{const t=.1+i*.1,x=q(t,62,100,138),y=q(t,150,182,150)+1;return [x,y,i%2?'amber':'red']});
+ const necklace=!neck.any?'':`<g class="necklace"><defs><radialGradient id="${u}br" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ff7a6b"/><stop offset="1" stop-color="#8e1c12"/></radialGradient><radialGradient id="${u}ba" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#b9771a"/></radialGradient></defs>
+  <path d="M62 151Q100 183 138 151" fill="none" stroke="#5a3a22" stroke-width="2.4" stroke-linecap="round"/>
+  ${neck.baies?BEADS.map(([x,y,k])=>k==='red'?`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.4" fill="url(#${u}br)" stroke="#5e130c" stroke-width="1.1"/><circle cx="${(x-1.4).toFixed(1)}" cy="${(y-1.5).toFixed(1)}" r="1.1" fill="#fff" opacity=".8"/>`:`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.8" fill="url(#${u}ba)" stroke="#6b4210" stroke-width=".9"/>`).join('')
+   +`<g transform="translate(100 172)"><path d="M0 0Q-8 8-2 18Q8 10 0 0Z" fill="#5fae4e" stroke="#2c5a22" stroke-width="1.2"/><path d="M-1 3Q-2 10-1.5 16" stroke="#2c5a22" stroke-width=".9" fill="none"/></g>`:''}
+  ${neck.plumes?[[-26,'#e9e3d0'],[-12,'#c9a27a'],[12,'#e9e3d0'],[26,'#c9a27a']].map(([dx,c])=>{const x=100+dx,y=q(.5+dx/76,150,182,150)+1;return `<path d="M${x} ${y}q-4 9 0 17q4-8 0-17z" fill="${c}" stroke="#7d6a4a" stroke-width=".9"/><path d="M${x} ${y+1}v15" stroke="#7d6a4a" stroke-width=".6"/>`}).join(''):''}
+  ${neck.croc?`<path d="M95 168h10l-5 17z" fill="#f4efe3" stroke="#8f8466" stroke-width="1.2" stroke-linejoin="round"/><path d="M97.5 170l2 9" stroke="#fff" stroke-width="1" opacity=".8"/>`:''}
+  ${neck.pierre?`<circle cx="100" cy="176" r="9" fill="#bfe9ff" opacity=".35"/><circle cx="100" cy="175" r="5.6" fill="#dff4ff" stroke="#6d93b2" stroke-width="1.1"/><circle cx="98.4" cy="173.4" r="1.6" fill="#fff"/>`:''}</g>`;
+ const ruff=`<g class="ruff"><path d="${top}${low}Z" fill="${FR}"/><path d="${strk}" fill="none" stroke="${ol}" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>${furStrands(41,[[60,136,140,154]],12,hi,5,1.1,.5,(x,y)=>x<100?2:1.1)}</g>`;
+ const head=headSVG(headSvg,[8,-10,184],'-5 -9 130 130','M-5 -9H125V86Q112 92 100 96Q80 104 60 104Q40 104 20 96Q8 92 -5 86Z',
+  `<ellipse class="lid" cx="42" cy="55" rx="12.5" ry="8.5" fill="${fur}"/><ellipse class="lid" cx="77" cy="55" rx="12.5" ry="8.5" fill="${fur}"/>
+   <g class="wface"><radialGradient id="${u}wf" cx=".5" cy=".5" r=".5"><stop offset=".7" stop-color="#f4efe6"/><stop offset="1" stop-color="#f4efe6" stop-opacity="0"/></radialGradient>
+    <ellipse cx="60" cy="84" rx="11.5" ry="6.6" fill="url(#${u}wf)"/>
+    <path d="M60 77.2V80.2M52.6 85.2Q55.6 81.6 60 82.8Q64.4 81.6 67.4 85.2" stroke="${ol}" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M30 46.5Q40 45.5 50.5 40.2M90 46.5Q80 45.5 69.5 40.2" stroke="${dark?'#e8e2d8':lo2}" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+    <path d="M36 62q6 2.4 12 0M71 62q6 2.4 12 0" stroke="${dark?'#e8e2d8':lo2}" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".7"/></g>`);
+ return `<svg class="full cat" viewBox="0 0 200 300" role="img" aria-label="Chat guerrier en entier"><defs>
+ <linearGradient id="${u}f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${hi}"/><stop offset=".5" stop-color="${fur}"/><stop offset="1" stop-color="${lo}"/></linearGradient>
+ <radialGradient id="${u}fr" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="${hi}"/><stop offset=".55" stop-color="${fur}"/><stop offset="1" stop-color="${lo}"/></radialGradient>
+ <linearGradient id="${u}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bib}"/><stop offset="1" stop-color="${shade(bib,-.12)}"/></linearGradient>
+ <radialGradient id="${u}sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+ <linearGradient id="${u}fade" gradientUnits="userSpaceOnUse" x1="0" y1="186" x2="0" y2="222"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="1"/></linearGradient>
+ <mask id="${u}m" maskUnits="userSpaceOnUse" x="-50" y="-50" width="300" height="400"><rect x="-50" y="-50" width="300" height="400" fill="url(#${u}fade)"/></mask></defs>
+ <ellipse class="shadow" cx="100" cy="289" rx="80" ry="9" fill="url(#${u}sh)"/>
+ <g class="all">
+  
+  <g class="body">
+   <path d="M62 196Q24 206 22 246Q22 280 62 286H82Q70 250 76 206Z" fill="${FR}" ${L}/><path d="M138 196Q176 206 178 246Q178 280 138 286H118Q130 250 124 206Z" fill="${FR}" ${L}/>
+   ${S('M34 236q10-12 26-10M32 256q12-10 28-6M166 236q-10-12-26-10M168 256q-12-10-28-6')}
+   <path d="M40 226q14-10 30-4M160 226q-14-10-30-4" fill="none" stroke="${lo2}" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><path d="M36 236q4-14 18-18M164 236q-4-14-18-18" fill="none" stroke="${hi}" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>
+   ${furStrands(5,[[30,214,70,276],[130,214,170,276]],16,hi,7,1.3,.5,(x,y)=>x<100?-0.6:3.7)}${furStrands(23,[[30,230,70,280],[130,230,170,280]],12,lo,6,1.2,.4,(x,y)=>x<100?-0.9:4)}
+   <path d="M26 286q0-12 16-12q16 0 18 12z" fill="${paw}" ${L}/><path d="M174 286q0-12-16-12q-16 0-18 12z" fill="${paw}" ${L}/>
+   <g class="tail"><path d="M132 284Q192 290 194 244Q196 210 180 190L164 198Q178 218 176 244Q174 270 128 268Z" fill="${F}" ${L}/>${S('M190 214l-14 6M194 236l-16 2M188 258l-14-6M166 274l-6-12',5)}
+   <g class="tip"><path d="M180 188Q176 166 186 152Q194 146 196 158Q198 176 186 190Z" fill="${tig?fur:(pat==='bicolore'?'#fbf6ee':fur)}" ${L}/>${tig?`<path d="M180 174l12 2" stroke="${st}" stroke-width="5" stroke-linecap="round"/>`:''}<path d="M186 152q4-6 8-2" fill="none" stroke="${hi}" stroke-width="2" stroke-linecap="round"/></g></g>
+   
+   <g class="chest"><path d="M68 122Q52 150 54 196Q58 248 100 262Q142 248 146 196Q148 150 132 122Z" fill="${FR}" ${L}/>
+    <path d="M78 126Q84 160 88 186L92 180L96 196L100 186L104 196L108 180L112 186Q116 160 122 126Q100 140 78 126Z" fill="url(#${u}b)"/>
+    <path d="M57 150q-7 6-4 14q2-4 6-5M143 150q7 6 4 14q-2-4-6-5M55 178q-6 6-3 13q2-4 6-4M145 178q6 6 3 13q-2-4-6-4" fill="${fur}" stroke="${ol}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    ${furStrands(11,[[60,140,92,250],[108,140,140,250]],22,hi,7,1.3,.55,(x,y)=>x<100?2.2:0.9)}${furStrands(17,[[60,150,140,250]],18,lo,6,1.2,.45,(x,y)=>x<100?1.9:1.2)}
+    ${S('M62 170q8 4 12 14M138 170q-8 4-12 14M62 206q8 2 12 10M138 206q-8 2-12 10')}</g>
+   <g class="legL"><g class="shaftL"><g mask="url(#${u}m)"><path d="M66 176Q62 226 66 250Q68 268 64 280Q80 290 96 282Q92 266 94 246Q97 222 98 176Z" fill="${F}"/><path d="M68 206Q62 226 66 250Q68 268 64 280Q80 290 96 282Q92 266 94 246Q97 222 96 206" fill="none" ${L}/></g><path d="M70 214q-2 18 2 34" fill="none" stroke="${hi}" stroke-width="3" stroke-linecap="round" opacity=".6"/>${S('M68 238q12 3 26 0M67 254q13 3 26 0',4)}
+    </g><g class="pawL"><path d="M61 285q-2-11 6-13q3-5 9-3q5-4 10 0q6-2 9 3q7 2 6 13q-20 6-40 0z" fill="${paw}" ${L}/><path d="M71 278l1 6M79 276v7M87 278l-1 6" stroke="${ol}" stroke-width="1.5" stroke-linecap="round" opacity=".7"/></g></g>
+   <g class="legR"><g class="shaftR"><g mask="url(#${u}m)"><path d="M134 176Q138 226 134 250Q132 268 136 280Q120 290 104 282Q108 266 106 246Q103 222 102 176Z" fill="${F}"/><path d="M132 206Q138 226 134 250Q132 268 136 280Q120 290 104 282Q108 266 106 246Q103 222 104 206" fill="none" ${L}/></g><path d="M112 214q-2 18 2 34" fill="none" stroke="${hi}" stroke-width="3" stroke-linecap="round" opacity=".6"/>${S('M106 238q12 3 26 0M107 254q13 3 26 0',4)}
+    </g><g class="pawR"><path d="M139 285q2-11-6-13q-3-5-9-3q-5-4-10 0q-6-2-9 3q-7 2-6 13q20 6 40 0z" fill="${paw}" ${L}/><path d="M129 278l-1 6M121 276v7M113 278l1 6" stroke="${ol}" stroke-width="1.5" stroke-linecap="round" opacity=".7"/></g></g>
+   <g class="tailw"><path d="M150 266Q164 294 104 294Q58 294 44 284Q48 276 64 280Q100 286 130 280Q146 276 140 262Z" fill="${F}" ${L}/>${S('M126 283l-2 9M104 285v9M82 284l2 9',4.5)}</g>
+  </g>
+  <g class="head">${ruff}${necklace}${head}</g>
+  <path class="sweat" d="M172 56q-7 10 0 14q7-4 0-14z" fill="#8fd3ff" stroke="${ol}" stroke-width="1.5"/>
+  <g class="spark"><path d="M30 60l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z" fill="#ffd166"/><path d="M172 40l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z" fill="#fff"/></g>
+ </g></svg>`}
+
+/* ---------------- inventeur debout ---------------- */
+function invFull(av,headSvg){const u='i'+(UID++),skin=av.skin||'#f6d3b3',cloth=av.cloth||av.gog||'#ff8c42',sk2=shade(skin,-.14),sk3=shade(skin,-.32),ol=shade(skin,-.7),
+  c1=shade(cloth,.25),c2=shade(cloth,-.22),c3=shade(cloth,-.45),pant='#3d4654',pant2='#22303f';
+ const L=`stroke="${ol}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
+ const head=headSVG(headSvg,[18,-10,164],'0 0 120 120','M0 0H120V76Q110 84 84 88L70 89V89H50V89L36 88Q10 84 0 76Z',
+  `<ellipse class="lid" cx="48" cy="60" rx="7.5" ry="5.5" fill="${skin}"/><ellipse class="lid" cx="73" cy="60" rx="7.5" ry="5.5" fill="${skin}"/>
+   <g class="wface"><radialGradient id="${u}wf" cx=".5" cy=".5" r=".5"><stop offset=".72" stop-color="${skin}"/><stop offset="1" stop-color="${skin}" stop-opacity="0"/></radialGradient>
+    <ellipse cx="60" cy="79.5" rx="15" ry="8.6" fill="url(#${u}wf)"/>
+    <path d="M41 52Q48 48 55 51M65 51Q72 48 79 52" stroke="${skin}" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M41 52.5Q48 51 55 46.5M65 46.5Q72 51 79 52.5" stroke="${shade(av.hair||'#3b2a1e',-.2)}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M51 81.5Q53.5 78.5 56 80Q58 81.5 60 79.5Q62 77.5 64 79.5Q66.5 81.5 69 80.5" stroke="#7a2e2e" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`);
+ const hand=(x,y,flip)=>{const s=flip?-1:1;return `<path d="M${x-9*s} ${y-8}Q${x-11*s} ${y+4} ${x-4*s} ${y+9}Q${x+6*s} ${y+11} ${x+9*s} ${y+2}Q${x+10*s} ${y-6} ${x+4*s} ${y-9}Z" fill="${skin}" ${L}/><path d="M${x+6*s} ${y-4}Q${x+13*s} ${y-6} ${x+12*s} ${y+1}" fill="${skin}" ${L}/><path d="M${x-5*s} ${y+5}l${-1*s} 4M${x-1*s} ${y+6}l0 4.4M${x+3*s} ${y+5.4}l${1*s} 3.8" stroke="${ol}" stroke-width="1.3" stroke-linecap="round"/><path d="M${x-3*s} ${y-1}q4 2 8 0" fill="none" stroke="${sk3}" stroke-width="1.2" stroke-linecap="round" opacity=".7"/>`};
+ const arm=(side)=>{const m=x=>side==='L'?x:200-x,P=(d)=>d.replace(/X(-?[\d.]+)/g,(q,v)=>m(+v).toFixed(1)),sk4=shade(skin,-.2);
+  return `<g class="arm${side}">
+   <path d="${P('MX61 146LX60 168QX67 172 X74 168LX75 146Z')}" fill="${sk2}" ${L}/>
+   <g class="fore${side}"><path d="${P('MX60 166QX59 182 X61 195LX73 195QX75 182 X74 166Z')}" fill="${skin}" ${L}/><circle cx="${m(67)}" cy="168" r="6.6" fill="${skin}"/><path d="${P('MX62 182QX67 184 X72 182')}" fill="none" stroke="${sk4}" stroke-width="1.2" opacity=".6"/>
+    <g class="hand${side}">${hand(m(67),203,side==='R')}</g></g>
+   <path d="${P('MX57 140QX57 125 X70 125QX82 126 X81 139LX78 151QX68 155 X58 151Z')}" fill="url(#${u}t)" ${L}/><path d="${P('MX58 147QX68 151 X78 147')}" fill="none" stroke="${c2}" stroke-width="2" stroke-linecap="round"/><path d="${P('MX62 131QX66 128 X71 128')}" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".35"/>
+  </g>`};
+ return `<svg class="full inv" viewBox="0 0 200 300" role="img" aria-label="Inventeur en entier"><defs>
+ <linearGradient id="${u}t" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset=".55" stop-color="${cloth}"/><stop offset="1" stop-color="${c2}"/></linearGradient>
+ <linearGradient id="${u}p" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55627a"/><stop offset=".5" stop-color="${pant}"/><stop offset="1" stop-color="${pant2}"/></linearGradient>
+ <radialGradient id="${u}sh" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>
+ <ellipse class="shadow" cx="100" cy="289" rx="62" ry="8" fill="url(#${u}sh)"/>
+ <g class="all"><g class="body">
+  <g class="legs"><g class="legLi"><path d="M74 200L72 266H97L100 208Z" fill="url(#${u}p)" ${L}/><path d="M80 232q6 4 12 0" fill="none" stroke="${pant2}" stroke-width="2"/><path d="M72 258H97" stroke="${pant2}" stroke-width="2.4"/>
+    <path d="M62 280q-2-15 14-16h20q6 0 6 8v8z" fill="#e94b3c" ${L}/><path d="M60 280h43v4q-22 4-43 0z" fill="#fff" ${L}/><path d="M80 268l8 6M86 266l8 6" stroke="#fff" stroke-width="1.8"/></g>
+   <g class="legRi"><path d="M100 208L103 266H128L126 200Z" fill="url(#${u}p)" ${L}/><path d="M108 232q6 4 12 0" fill="none" stroke="${pant2}" stroke-width="2"/><path d="M103 258H128" stroke="${pant2}" stroke-width="2.4"/>
+    <path d="M138 280q2-15-14-16h-20q-6 0-6 8v8z" fill="#e94b3c" ${L}/><path d="M140 280h-43v4q22 4 43 0z" fill="#fff" ${L}/><path d="M120 268l-8 6M114 266l-8 6" stroke="#fff" stroke-width="1.8"/></g></g>
+  <path d="M90 104H110V126H90Z" fill="${sk2}"/><path d="M90 106V124M110 106V124" stroke="${ol}" stroke-width="3" stroke-linecap="round"/>
+  <g class="torso"><path d="M66 128Q66 120 76 120Q100 114 124 120Q134 120 134 128L140 204Q100 212 60 204Z" fill="url(#${u}t)" ${L}/>
+   <path d="M84 121q16 14 32 0" fill="${c2}" ${L}/><path d="M88 122q12 9 24 0" fill="none" stroke="${c3}" stroke-width="1.6" opacity=".6"/>
+   <path d="M86 124q14 10 28 0q-2 6-14 8q-12-2-14-8z" fill="${c3}" opacity=".35"/>
+   <path d="M61 188Q100 196 139 188" fill="none" stroke="${c2}" stroke-width="2.4" stroke-linecap="round"/><path d="M70 150q4 22 2 44M130 150q-4 22-2 44" fill="none" stroke="${c2}" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+   <path d="M104 138L91 162H101L95 184L114 156H103L111 138Z" fill="#fff6d6" stroke="${c3}" stroke-width="1.2"/>
+   <rect x="59" y="192" width="82" height="12" rx="3" fill="#6b4226" ${L}/><rect x="93" y="190" width="14" height="16" rx="3" fill="#f2c84b" ${L}/>
+   <rect x="108" y="194" width="13" height="16" rx="3" fill="#8b5a2b" ${L}/><path d="M108 199h13" stroke="${ol}" stroke-width="1.6"/>
+   <path d="M78 214q4 10 14 10M122 214q-4 10-14 10" fill="none" stroke="${pant2}" stroke-width="2" stroke-linecap="round" opacity=".9"/>
+   <g transform="translate(128 199) rotate(22)"><rect x="-2.6" y="-2" width="5.2" height="20" rx="2" fill="#9aa6b6" stroke="${ol}" stroke-width="1.6"/><path d="M-6 18a6 6 0 1 0 12 0l-3 3h-6z" fill="#9aa6b6" stroke="${ol}" stroke-width="1.6"/></g></g>
+
+ </g>
+ ${arm('L')}${arm('R')}
+ <g class="head">${head}</g>
+ <path class="sweat" d="M166 52q-7 10 0 14q7-4 0-14z" fill="#8fd3ff" stroke="${ol}" stroke-width="1.5"/>
+ <g class="spark"><path d="M28 70l3 7l7 3l-7 3l-3 7l-3-7l-7-3l7-3z" fill="#ffd166"/><path d="M170 36l2 5l5 2l-5 2l-2 5l-2-5l-5-2l5-2z" fill="#fff"/></g>
+ </g></svg>`}
+
+function fullAvatar(kid,rank,pose){const th=kid.theme==='atelier';const head=th?invSVG(kid.av,rank,'',kid):catSVG(kid.av,rank,'',kid);
+ const W=wornAcc(kid,rank),nk={baies:W.has('baies'),plumes:W.has('collierplumes'),croc:W.has('croc'),pierre:W.has('pierre')};nk.any=nk.baies||nk.plumes||nk.croc||nk.pierre;let s=th?invFull(kid.av,head):catFull(kid.av,head,nk);const c=kid.av&&(kid.av.comp==='herisson'?'loutre':kid.av.comp);
+ if(c&&COMPS[compTh(kid)].some(x=>x[0]===c)&&compState(kid).has){const T=th?'translate(138 210) scale(1.55)':'translate(66 212) scale(-1.55 1.55)';
+  s=s.replace(/<\/g><\/svg>$/,`</g><g class="comp ${compState(kid).warn?'worry':''}" transform="${T}"><g class="cmpin c-${c}">${COMP(c,'fc'+(CU++))}</g></g></svg>`)}
+ return s.replace('class="full ','class="full '+(pose||'idle')+' ')}
+function basePose(kid){const st=stats(kid.id),ti=tiersFor(data().cfg,monthOf(today()),kid.id),cs=compState(kid);return (cs.warn||(+today().slice(8)>=15&&st.month<ti[0].pts))?'worry':'idle'}
+function setPose(p,back){const s=document.querySelector('.kfull svg');if(!s)return;s.classList.remove('idle','wave','joy','worry');void s.getBoundingClientRect();s.classList.add(p);
+ clearTimeout(window._pz);if(back)window._pz=setTimeout(()=>{const k=data().cfg.kids.find(x=>x.id===S.kid);if(k)setPose(basePose(k))},back)}
+
 /* ================= stockage + synchro ================= */
 let DEVICE=LS.get('mm_device',{api:'',setup:false});
 let SERVER=LS.get('mm_server',{config:null,log:[]});
@@ -1355,7 +1498,7 @@ function kidView(){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid);i
  const MY={matin:momPhrase('matin',T,1),aprem:momPhrase('aprem',T,1),soir:momPhrase('soir',T,1)};const ctaT=cm?`Cocher ${MY[cm]}`:'Bravo, journée terminée !',ctaS=cm?`${di.mom[cm].d}/${di.mom[cm].n} · ${di.nd} sur ${di.sch} aujourd'hui`:'Défi de la semaine et initiatives encore ouverts';
  if(tab==='hub')return `<div class="kid hub theme-${kid.theme}"><div class="hubtop"><button class="back" data-act="home">‹ Accueil</button><p class="hubmsg">${msg}</p></div>
  ${(()=>{const cs=compState(kid);if(!cs.on)return '';const t=cs.has&&!kid.av.comp?'Un compagnon veut te rejoindre ! Touche ici pour le choisir.':cs.warn&&cs.need?`Ton compagnon s'inquiète : atteins le palier ${cs.need.n} avant la fin du mois, sinon il partira.`:!cs.has&&cs.lost&&cs.lost===monthOf(addDays(T.slice(0,8)+'01',-1))?'Ton compagnon est parti après un mois difficile. Palier '+cs.goal.n+' + objectif famille pour en retrouver un.':'';return t?`<button class="hubcomp ${cs.warn?'warn':''}" data-act="coll">${t}</button>`:''})()}
- <div class="hubgrid"><section class="hubav"><button class="kav big${avClass(kid,st.total)}" data-act="kpow" aria-label="Lancer mon pouvoir">${avatar(kid,st.total)}</button>
+ <div class="hubgrid"><section class="hubav"><button class="kfull" data-act="kpow" aria-label="Lancer mon pouvoir">${(()=>{const bp=basePose(kid),p=S.fposeNext||bp;if(S.fposeNext){const nx=S.fposeNext;S.fposeNext=null;setTimeout(()=>setPose(bp),nx==="wave"?2900:2300)}return fullAvatar(kid,st.total,p)})()}</button>
   <div class="hubname"><b>${esc(kid.name)}</b><span>${esc(kid.theme==='clan'?kid.av.warrior||'':kid.av.title||'')}</span></div>
   <div class="hubrank">${esc(rk.name)}</div>
   <button class="hubnext" data-act="coll"><span>Prochaine récompense de ton univers</span><b>${esc(nx.u.name)}</b><span class="meter"><i style="width:${npct}%"></i></span><small>encore ${nx.u.at-st.total} ${th.unit} au total · Ma collection ›</small></button></section>
@@ -1653,7 +1796,7 @@ function tick(btn,ev){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid
  commit({t:'log',e:logEntry(id,kid.id,t.id,T,isDefi?'defi':'task','done',t.label,t.pts)});
  const r=btn.getBoundingClientRect(),fx=ev.clientX||r.left+40,fy=ev.clientY||r.top+r.height/2;floatTxt(fx,fy,'+'+t.pts);fxTick(kid,btn,fx,fy);
  const after=stats(kid.id).days[T].mom;const th=THEMES[kid.theme];
- const m=t.moment;if(!isDefi&&after[m]&&after[m].n&&after[m].d===after[m].n&&!(before[m]&&before[m].d===before[m].n)){sound('big');setTimeout(()=>fxBig(kid),250);toast(th.doneMsg(m));setTimeout(()=>{if(S.screen==='kid'&&S.ktab==='missions'&&!S.modal){S.ktab='hub';S.moment=curMoment();S.hubPop=1;render()}},2200)}
+ const m=t.moment;if(!isDefi&&after[m]&&after[m].n&&after[m].d===after[m].n&&!(before[m]&&before[m].d===before[m].n)){sound('big');setTimeout(()=>fxBig(kid),250);toast(th.doneMsg(m));setTimeout(()=>{if(S.screen==='kid'&&S.ktab==='missions'&&!S.modal){S.ktab='hub';S.moment=curMoment();S.hubPop=1;S.fposeNext='joy';render()}},2200)}
  else if(isDefi){sound('big');setTimeout(()=>fxBig(kid),250);toast('Défi relevé ! Quelle énergie !')}else sound('ok');
  render();const bigJ=isDefi||(after[m]&&after[m].n&&after[m].d===after[m].n);setTimeout(()=>compJoy(bigJ),60)}
 document.addEventListener('click',ev=>{S.last=Date.now();const b=ev.target.closest('[data-act]');if(!b)return;
@@ -1667,12 +1810,12 @@ document.addEventListener('click',ev=>{S.last=Date.now();const b=ev.target.close
  case 'su-create':{const pin=val('su-pin');if(!/^\d{4}$/.test(pin)){S.setup.err='Le code doit faire 4 chiffres.';return render()}
   const c=defaultConfig(val('su-n1'),val('su-n2'),pin);DEVICE.setup=true;LS.set('mm_device',DEVICE);S.setup=null;commit({t:'config',config:c});go('home');break}
  case 'home':S.modal=null;go('home');break;
- case 'kid':S.moment=curMoment();S.ktab='hub';go('kid',{kid:b.dataset.id});break;
+ case 'kid':S.moment=curMoment();S.ktab='hub';S.fposeNext='wave';go('kid',{kid:b.dataset.id});break;
  case 'ktab':S.ktab=b.dataset.k;render();window.scrollTo(0,0);break;
  case 'mom':S.moment=b.dataset.m;render();break;
  case 'tick':tick(b,ev);break;
  case 'kpow':{const k=cfg.kids.find(x=>x.id===S.kid);if(!k)break;const now=Date.now();if(now-(S.powT||0)<1200)break;S.powT=now;
-  b.classList.remove('kbump');void b.offsetWidth;b.classList.add('kbump');
+  if(b.classList.contains('kfull'))setPose('joy',2300);else{b.classList.remove('kbump');void b.offsetWidth;b.classList.add('kbump')}
   if(equipped(k,'tick',stats(k.id).total)){sound('big');fxScreen(k)}else toast('Ton premier pouvoir arrive très vite !');break}
  case 'coll':go('coll');break;
  case 'kidback':S.ktab='hub';go('kid');break;
@@ -1773,6 +1916,7 @@ function readInit(){const t=S.modal.t;if(!$('#i-label'))return;t.icon=val('i-ico
 function readAv(){const k=S.modal.kid,n=$('#av-name');if(n)k.av[k.theme==='clan'?'warrior':'title']=n.value.trim();const c=$('#av-clan');if(c)k.av.clan=c.value}
 
 /* ================= démarrage ================= */
+(function(){try{const c=data().cfg;if(c&&c.kids.some(k=>k.av&&k.av.comp==='herisson'))saveCfg(x=>{x.kids.forEach(k=>{if(k.av&&k.av.comp==='herisson')k.av.comp='loutre'})})}catch(e){}})();
 (function boot(){const q=new URLSearchParams(location.search).get('api');
  if(q&&q!==DEVICE.api){S.setup={step:1,url:q,err:''};DEVICE={api:'',setup:false};history.replaceState(null,'',location.pathname)}
  render();if(DEVICE.api)pull();
@@ -1785,5 +1929,103 @@ function readAv(){const k=S.modal.kid,n=$('#av-name');if(n)k.av[k.theme==='clan'
 })();
 }
 </script>
+<style>#demo button{font:800 13px Nunito,Arial;border:0;border-radius:10px;padding:7px 10px;background:#f2b134;color:#14243a;cursor:pointer}
+.hubav .kfull{width:250px;height:375px;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+
+.full{width:100%;height:100%;overflow:visible}.full *{transform-box:view-box}
+.full .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:f_blink 4.6s infinite}
+@keyframes f_blink{0%,93%,100%{transform:scaleY(0)}95.5%{transform:scaleY(1)}}
+.full .sweat,.full .spark{opacity:0}
+
+.full.idle .chest,.full.idle .torso{transform-origin:100px 262px;animation:f_breath 3.4s ease-in-out infinite}
+@keyframes f_breath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.018,1.03)}}
+.full.idle .head{transform-origin:100px 126px;animation:f_headb 3.4s ease-in-out .25s infinite}
+@keyframes f_headb{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.6px) rotate(1.4deg)}}
+.full.cat.idle .tail{transform-origin:140px 276px;animation:f_tail 3s ease-in-out infinite}@keyframes f_tail{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-10deg)}}
+.full.cat.idle .tip{transform-origin:170px 182px;animation:f_tip 3s ease-in-out .35s infinite}@keyframes f_tip{0%,100%{transform:rotate(8deg)}50%{transform:rotate(-14deg)}}
+.full.inv.idle .all{transform-origin:100px 284px;animation:f_sway 4.4s ease-in-out infinite}@keyframes f_sway{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(.8deg)}}
+
+.full.cat.wave .tail{transform-origin:140px 276px;animation:f_tail 1.2s ease-in-out infinite}.full.cat.wave .tip{transform-origin:170px 182px;animation:f_tip 1.2s ease-in-out .2s infinite}
+.full.wave .head{transform-origin:100px 126px;animation:f_tilt 1.6s ease-in-out infinite}@keyframes f_tilt{0%,100%{transform:rotate(0)}20%,80%{transform:rotate(-6deg)}}
+
+.full.joy .all{transform-origin:100px 286px;animation:f_jump 1.1s cubic-bezier(.3,.7,.4,1) infinite}
+@keyframes f_jump{0%{transform:translateY(0) scale(1,1)}14%{transform:translateY(3px) scale(1.08,.9)}40%{transform:translateY(-32px) scale(.96,1.05)}62%{transform:translateY(-32px) scale(1,1)}84%{transform:translateY(0) scale(1.08,.9)}100%{transform:translateY(0) scale(1,1)}}
+.full.joy .shadow{transform-origin:100px 289px;animation:f_shad 1.1s cubic-bezier(.3,.7,.4,1) infinite}@keyframes f_shad{0%,14%,100%{transform:scale(1)}40%,62%{transform:scale(.62);opacity:.5}}
+.full.joy .spark{animation:f_spark 1.1s ease-out infinite}@keyframes f_spark{0%,30%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}80%,100%{opacity:0}}
+.full.joy .spark path{transform-box:fill-box;transform-origin:50% 50%}
+.full.cat.joy .tail{transform-origin:140px 276px;animation:f_tailup 1.1s ease-in-out infinite}@keyframes f_tailup{0%,100%{transform:rotate(0)}45%{transform:rotate(-30deg)}}
+.full.inv.joy .legLi{transform-origin:86px 204px;animation:f_kL 1.1s ease-in-out infinite}.full.inv.joy .legRi{transform-origin:114px 204px;animation:f_kR 1.1s ease-in-out infinite}
+@keyframes f_kL{0%,14%,100%{transform:rotate(0)}40%,62%{transform:rotate(8deg)}}@keyframes f_kR{0%,14%,100%{transform:rotate(0)}40%,62%{transform:rotate(-8deg)}}
+
+.full.worry .head{transform-origin:100px 128px;animation:f_wory 2.6s ease-in-out infinite}@keyframes f_wory{0%,100%{transform:translateY(6px) rotate(-6deg)}50%{transform:translateY(6px) rotate(5deg)}}
+.full.worry .sweat{animation:f_drop 1.7s ease-in infinite}@keyframes f_drop{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(24px)}}
+.full.cat.worry .tail{transform-origin:140px 276px;transform:rotate(30deg)}.full.cat.worry .tip{transform-origin:170px 182px;transform:rotate(20deg)}
+.full.cat.worry .body{transform-origin:100px 286px;animation:f_shiver .3s linear infinite}@keyframes f_shiver{0%,100%{transform:translateX(0)}50%{transform:translateX(1.2px)}}
+
+.full .tailw{opacity:0}
+
+.full.cat.idle .legL{transform-origin:80px 286px;animation:f_kneadL 6s ease-in-out infinite}.full.cat.idle .legR{transform-origin:120px 286px;animation:f_kneadR 6s ease-in-out infinite}
+@keyframes f_kneadL{0%,60%,100%{transform:translateY(0)}66%{transform:translateY(-5px)}72%{transform:translateY(0)}}
+@keyframes f_kneadR{0%,72%,100%{transform:translateY(0)}78%{transform:translateY(-5px)}84%{transform:translateY(0)}}
+.full.cat.joy .tip{transform-origin:170px 186px;animation:f_tip .55s ease-in-out infinite}
+.full.cat.worry .tail{opacity:0}.full.cat.worry .tailw{opacity:1}
+.full.cat.worry .all{transform-origin:100px 290px;animation:f_shrink 2.6s ease-in-out infinite}@keyframes f_shrink{0%,100%{transform:scale(1,.97)}50%{transform:scale(1.01,.95)}}
+
+.full.cat.wave .shaftL{transform-origin:80px 196px;animation:f_shL 1.8s ease-in-out infinite}
+.full.cat.wave .pawL{transform-origin:80px 280px;animation:f_pwL 1.8s ease-in-out infinite}
+.full.cat.wave .legL{transform-origin:80px 196px;animation:f_lgL 1.8s ease-in-out infinite}
+@keyframes f_shL{0%,100%{transform:scaleY(1)}16%,84%{transform:scaleY(.5)}}
+@keyframes f_lgL{0%,100%{transform:translateY(0)}16%,84%{transform:translateY(-34px) rotate(8deg)}}
+@keyframes f_pwL{0%,100%{transform:translateY(0) rotate(0)}16%{transform:translateY(-42px) rotate(-10deg)}30%{transform:translateY(-42px) rotate(22deg)}44%{transform:translateY(-42px) rotate(-14deg)}58%{transform:translateY(-42px) rotate(22deg)}72%{transform:translateY(-42px) rotate(-14deg)}84%{transform:translateY(-42px) rotate(0)}}
+.full.cat.joy .shaftL,.full.cat.joy .shaftR{animation:f_shJ 1.1s ease-in-out infinite}.full.cat.joy .shaftL{transform-origin:80px 196px}.full.cat.joy .shaftR{transform-origin:120px 196px}
+.full.cat.joy .pawL,.full.cat.joy .pawR{animation:f_pwJ 1.1s ease-in-out infinite}
+.full.cat.joy .legL{transform-origin:80px 196px;animation:f_lgJL 1.1s ease-in-out infinite}.full.cat.joy .legR{transform-origin:120px 196px;animation:f_lgJR 1.1s ease-in-out infinite}
+@keyframes f_shJ{0%,14%,100%{transform:scaleY(1)}36%,66%{transform:scaleY(.5)}}
+@keyframes f_pwJ{0%,14%,100%{transform:translateY(0)}36%,66%{transform:translateY(-42px)}}
+@keyframes f_lgJL{0%,14%,100%{transform:translateY(0)}36%,66%{transform:translateY(-36px) rotate(14deg)}}
+@keyframes f_lgJR{0%,14%,100%{transform:translateY(0)}36%,66%{transform:translateY(-36px) rotate(-14deg)}}
+
+.full.inv .armL{transform-origin:70px 134px}.full.inv .foreL{transform-origin:67px 168px}.full.inv .handL{transform-origin:67px 197px}
+.full.inv .armR{transform-origin:130px 134px}.full.inv .foreR{transform-origin:133px 168px}.full.inv .handR{transform-origin:133px 197px}
+.full.inv.idle .armL{animation:f_iaL 4.4s ease-in-out infinite}.full.inv.idle .armR{animation:f_iaR 4.4s ease-in-out infinite}
+.full.inv.idle .foreL{animation:f_ifL 4.4s ease-in-out .3s infinite}.full.inv.idle .foreR{animation:f_ifR 4.4s ease-in-out .3s infinite}
+@keyframes f_iaL{0%,100%{transform:rotate(6deg)}50%{transform:rotate(2deg)}}@keyframes f_iaR{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(-6deg)}}
+@keyframes f_ifL{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(-9deg)}}@keyframes f_ifR{0%,100%{transform:rotate(9deg)}50%{transform:rotate(4deg)}}
+.full.inv.wave .armR{animation:f_wvA 2s ease-in-out infinite}.full.inv.wave .foreR{animation:f_wvF 2s ease-in-out infinite}.full.inv.wave .handR{animation:f_wvH 2s ease-in-out infinite}
+.full.inv.wave .armL{animation:f_iaL 2s ease-in-out infinite}
+@keyframes f_wvA{0%,100%{transform:rotate(0)}15%,85%{transform:rotate(-142deg)}}
+@keyframes f_wvF{0%,100%{transform:rotate(0)}15%{transform:rotate(-12deg)}27%{transform:rotate(28deg)}39%{transform:rotate(-14deg)}51%{transform:rotate(28deg)}63%{transform:rotate(-14deg)}75%{transform:rotate(24deg)}85%{transform:rotate(0)}}
+@keyframes f_wvH{0%,100%,15%,85%{transform:rotate(0)}27%,51%{transform:rotate(10deg)}39%,63%{transform:rotate(-10deg)}}
+.full.inv.joy .armL{animation:f_jA_L 1.1s ease-in-out infinite}.full.inv.joy .armR{animation:f_jA_R 1.1s ease-in-out infinite}
+.full.inv.joy .foreL{animation:f_jF_L 1.1s ease-in-out infinite}.full.inv.joy .foreR{animation:f_jF_R 1.1s ease-in-out infinite}
+@keyframes f_jA_L{0%,100%{transform:rotate(6deg)}14%{transform:rotate(20deg)}40%,62%{transform:rotate(150deg)}}@keyframes f_jA_R{0%,100%{transform:rotate(-6deg)}14%{transform:rotate(-20deg)}40%,62%{transform:rotate(-150deg)}}
+@keyframes f_jF_L{0%,100%,14%{transform:rotate(0)}40%,62%{transform:rotate(-18deg)}}@keyframes f_jF_R{0%,100%,14%{transform:rotate(0)}40%,62%{transform:rotate(18deg)}}
+@keyframes f_fid{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+
+
+.full.inv.wave .body{transform-origin:100px 280px;animation:f_lean 2s ease-in-out infinite}@keyframes f_lean{0%,100%{transform:rotate(0)}15%,85%{transform:rotate(-2.4deg)}}
+.full.inv.idle .legLi{transform-origin:86px 270px;animation:f_wL 4.4s ease-in-out infinite}.full.inv.idle .legRi{transform-origin:114px 270px;animation:f_wR 4.4s ease-in-out infinite}
+@keyframes f_wL{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}@keyframes f_wR{0%,100%{transform:translateY(-2px)}50%{transform:translateY(0)}}
+.full.inv.joy .handL,.full.inv.joy .handR{animation:f_open .55s ease-in-out infinite}@keyframes f_open{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+
+.full .wface{opacity:0}.full.worry .wface{opacity:1;transition:opacity .2s}
+.full.inv.worry .armR{animation:f_wsA 2.6s ease-in-out infinite}.full.inv.worry .foreR{animation:f_wsF .5s ease-in-out infinite}.full.inv.worry .handR{transform:rotate(-20deg)}
+@keyframes f_wsA{0%,100%{transform:rotate(-126deg)}50%{transform:rotate(-131deg)}}
+@keyframes f_wsF{0%,100%{transform:rotate(-62deg)}50%{transform:rotate(-74deg)}}
+.full.inv.worry .armL{transform:rotate(3deg)}.full.inv.worry .foreL{transform:rotate(-12deg)}.full.inv.worry .handL{animation:f_fid .7s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.full *{animation:none!important}}
+
+.comp .clid{animation:c_blink 5.2s infinite}@keyframes c_blink{0%,93%,100%{transform:scaleY(0)}95.5%{transform:scaleY(1)}}
+.comp .chead{transform-box:fill-box;transform-origin:50% 92%;animation:c_head 4.6s ease-in-out infinite}@keyframes c_head{0%,100%{transform:rotate(0)}30%{transform:rotate(-5deg)}60%{transform:rotate(3deg)}}
+.comp .ctail{transform-box:fill-box;transform-origin:0% 90%;animation:c_tail 2.4s ease-in-out infinite}@keyframes c_tail{0%,100%{transform:rotate(0)}50%{transform:rotate(-11deg)}}
+.c-corbeau .ctail,.c-perroquet .ctail{transform-origin:0% 0%;animation:c_tail2 3.2s ease-in-out infinite}@keyframes c_tail2{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
+.comp .cwing,.comp .cwing2{transform-box:fill-box;transform-origin:30% 8%;animation:c_wing 3.6s ease-in-out infinite}@keyframes c_wing{0%,78%,100%{transform:rotate(0)}84%{transform:rotate(-16deg)}90%{transform:rotate(4deg)}95%{transform:rotate(-10deg)}}
+.c-chouette .cwing2{animation-delay:.1s}
+.comp .cear{transform-box:fill-box;transform-origin:70% 85%;animation:c_ear 3.8s ease-in-out infinite}@keyframes c_ear{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-14deg)}90%{transform:rotate(4deg)}}
+.comp .carm{transform-box:fill-box;transform-origin:50% 50%;animation:c_arm 2.8s ease-in-out infinite}@keyframes c_arm{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px) rotate(-3deg)}}
+.comp.joy .chead,.comp.joy2 .chead{animation-duration:.6s}.comp.joy .ctail,.comp.joy2 .ctail{animation-duration:.5s}.comp.joy .cwing,.comp.joy2 .cwing,.comp.joy .cwing2,.comp.joy2 .cwing2{animation:c_flap .3s ease-in-out infinite}
+@keyframes c_flap{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+@media (prefers-reduced-motion:reduce){.comp *{animation:none!important}}
+</style>
 </body>
 </html>
