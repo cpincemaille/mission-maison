@@ -226,6 +226,10 @@ Inventeur :
 - Drone compagnon : vol stationnaire à côté du personnage, monte et descend.
 - Réacteur dorsal : deux réservoirs avec flammes et fumée, sangles sur la poitrine, visible aussi sur le personnage entier.
 
+## Version 2.4
+
+- Queue du chat entier redessinée : une seule courbe continue qui s'affine, puis un bout en plumeau touffu avec mèches de poils. Elle reste attachée pendant toutes les animations. Rayures pour le pelage tigré, bout blanc pour le bicolore.
+
 ## Version 2.3
 
 - Décor du camp redessiné (5 passes par élément) : ciel étoilé qui scintille, lune avec cratères, forêts en étages et brume, tanières en dôme de feuilles avec des yeux qui brillent, tas de proies (souris, oiseau, poisson), barrière de ronces avec mûres, ruisseau qui coule, pouponnière avec deux chatons, tanière de la guérisseuse avec herbes séchées et champignons lumineux, lucioles qui volent, chats du clan plus détaillés, Grand Rocher, tanière de la cheffe avec rideau de lichen, aurore animée, constellation en forme de chat.

@@ -1707,7 +1707,7 @@ function collView(){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid);
  <section class="cbox"><h3>Le chemin des récompenses</h3><p class="sub">${L.length} récompenses à gagner, puis des ${HONOR[kid.theme][1]} tous les ${HONOR_STEP} ${u1}.</p><div class="path">${path}
  <div class="step ${h?'done':'lock'}"><span class="sp">${HONOR_START+HONOR_STEP}+</span><div><span class="sk">Distinctions sans fin</span><b>${esc(HONOR[kid.theme][0])}</b><small>${h?`Tu en as ${h}`:'Après le dernier rang'}</small></div></div></div></section></div></div>`}
 
-const APP_VERSION='2.3',APP_VERSION_TXT='20 décembre 2026, décors du camp et du labo';
+const APP_VERSION='2.4',APP_VERSION_TXT='21 décembre 2026, queue du chat';
 
 let UID=0;
 function headSVG(svg,box,vb,clip,lids){const u='h'+(UID++)+'_';let inner=svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>'));
@@ -1718,12 +1718,41 @@ function headSVG(svg,box,vb,clip,lids){const u='h'+(UID++)+'_';let inner=svg.sli
 function furStrands(seed,boxes,n,col,len,w,op,ang){let sd=seed;const RN=()=>(sd=(sd*9301+49297)%233280)/233280;let o='';
  boxes.forEach(b=>{for(let i=0;i<n;i++){const x=b[0]+RN()*(b[2]-b[0]),y=b[1]+RN()*(b[3]-b[1]),a=ang(x,y)+(RN()-.5)*.5,l=len*(.6+RN()*.7);o+=`M${x.toFixed(1)} ${y.toFixed(1)}q${(Math.cos(a)*l*.5+1).toFixed(1)} ${(Math.sin(a)*l*.5).toFixed(1)} ${(Math.cos(a)*l).toFixed(1)} ${(Math.sin(a)*l).toFixed(1)}`}});
  return `<path d="${o}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`}
+/* queue du chat entier : courbe continue, effilée, bout touffu */
+function ctBez(p,t){const m=1-t;return [m*m*m*p[0]+3*m*m*t*p[2]+3*m*t*t*p[4]+t*t*t*p[6],m*m*m*p[1]+3*m*m*t*p[3]+3*m*t*t*p[5]+t*t*t*p[7]]}
+function ctSide(p,wf,n,sgn,jag){const o=[];for(let i=0;i<=n;i++){const t=i/n,a=ctBez(p,Math.max(0,t-.01)),b=ctBez(p,Math.min(1,t+.01)),c=ctBez(p,t),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l;let w=wf(t);if(jag&&jag(t))w+=(i%2?2.6:-.6)*jag(t);o.push([c[0]+nx*w*sgn,c[1]+ny*w*sgn])}return o}
+function ctPts(a){return a.map(([x,y],i)=>(i?'L':'')+x.toFixed(1)+' '+y.toFixed(1)).join('')}
+function ctAcross(p,wf,t,k=1){const a=ctBez(p,t-.01),b=ctBez(p,t+.01),c=ctBez(p,t),dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy),nx=-dy/l,ny=dx/l,w=wf(t)*k;return `M${(c[0]+nx*w).toFixed(1)} ${(c[1]+ny*w).toFixed(1)}Q${(c[0]+dx/l*3).toFixed(1)} ${(c[1]+dy/l*3).toFixed(1)} ${(c[0]-nx*w).toFixed(1)} ${(c[1]-ny*w).toFixed(1)}`}
+function catTail(o){const {F,L,fur,tip,hi,lo,st,tig,ol}=o;
+ // corps de la queue : part de derrière la hanche, remonte en S
+ const P=[126,280,188,290,198,224,170,176],wP=t=>8.6-t*1.6;
+ const A=ctSide(P,wP,22,1),B=ctSide(P,wP,22,-1).reverse();
+ const e=ctBez(P,1);
+ let main=`<path d="M${ctPts(A)}Q${(e[0]-4).toFixed(1)} ${(e[1]-6).toFixed(1)} ${B[0][0].toFixed(1)} ${B[0][1].toFixed(1)}L${ctPts(B).slice(0)}Z" fill="${F}" ${L}/>`;
+ main+=`<path d="M${ctPts(ctSide(P,t=>wP(t)*.35,16,1).slice(3,15))}" fill="none" stroke="${hi}" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>`;
+ main+=`<path d="M${ctPts(ctSide(P,t=>wP(t)*.72,16,-1).slice(2,14))}" fill="none" stroke="${lo}" stroke-width="2.2" stroke-linecap="round" opacity=".35"/>`;
+ if(tig)main+=[.18,.36,.54,.72,.9].map(t=>`<path d="${ctAcross(P,wP,t,.92)}" fill="none" stroke="${st}" stroke-width="4.4" stroke-linecap="round" opacity=".85"/>`).join('');
+ // bout touffu : reprend sous la fin du corps pour que l'animation ne laisse aucun trou
+ const T=[170,186,163,170,164,155,176,142],wT=t=>t<.3?7.2+t*4:t<.75?8.4+(t-.3)*8:12-(t-.75)*16;
+ const n=24,C=ctSide(T,wT,n,1),D=ctSide(T,wT,n,-1),z=ctBez(T,1),zp=ctBez(T,.92),dx=z[0]-zp[0],dy=z[1]-zp[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,nx=-uy,ny=ux;
+ // bord en festons doux à partir du milieu (poil qui gonfle)
+ const scal=(arr,sg)=>{let d='';for(let i=1;i<arr.length;i++){const t=i/n,[x0,y0]=arr[i-1],[x1,y1]=arr[i];if(t>.45&&i%2===0){const mx=(x0+x1)/2,my=(y0+y1)/2,ex=-(y1-y0),ey=x1-x0,el=Math.hypot(ex,ey)||1,b=1.8*sg;d+=`Q${(mx+ex/el*b).toFixed(1)} ${(my+ey/el*b).toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}`}else d+=`L${x1.toFixed(1)} ${y1.toFixed(1)}`}return d};
+ // trois mèches arrondies au bout
+ const cap=[[.62,4.6],[0,7],[-.62,4.4]].map(([sv,len],k)=>{const bx=z[0]+nx*sv*9,by=z[1]+ny*sv*9,tx=bx+ux*len+nx*sv*3,ty=by+uy*len+ny*sv*3,nx2=z[0]+nx*(sv-.31)*9,ny2=z[1]+ny*(sv-.31)*9;return `Q${(bx+ux*len*.9+nx*sv*1.4+nx*2.4).toFixed(1)} ${(by+uy*len*.9+ny*sv*1.4+ny*2.4).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}Q${(tx-nx*2.6+ux*.6).toFixed(1)} ${(ty-ny*2.6+uy*.6).toFixed(1)} ${(k<2?nx2+ux*1.4:D[n][0]).toFixed(1)} ${(k<2?ny2+uy*1.4:D[n][1]).toFixed(1)}`}).join('');
+ const Dr=D.slice().reverse(),tipD=`M${C[0][0].toFixed(1)} ${C[0][1].toFixed(1)}${scal(C,1)}${cap}${scal(Dr.map(([x,y])=>[x,y]),1).replace(/^/,'')}`;
+ const L2=L.replace('stroke-width="3.2"','stroke-width="2.6"');
+ let tp=`<circle cx="${T[0]}" cy="${T[1]-1}" r="${wT(0)+.4}" fill="${tip}"/><path d="${tipD}Z" fill="${tip}"/><path d="${tipD}" fill="none" ${L2}/>`;
+ // mèches intérieures : volume du poil
+ tp+=[[.48,.45,1],[.58,-.4,0],[.68,.2,1],[.76,-.55,0],[.82,.55,1],[.88,0,1],[.9,-.25,0]].map(([t,sv,h])=>{const c=ctBez(T,t),w=wT(t),x0=c[0]+nx*sv*w*.8,y0=c[1]+ny*sv*w*.8,len=5+t*4;return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)}q${(ux*len*.5+nx*sv*1.6).toFixed(1)} ${(uy*len*.5+ny*sv*1.6).toFixed(1)} ${(ux*len+nx*sv*2.4).toFixed(1)} ${(uy*len+ny*sv*2.4).toFixed(1)}" fill="none" stroke="${h?hi:lo}" stroke-width="${h?1.4:1.2}" stroke-linecap="round" opacity="${h?.8:.5}"/>`}).join('');
+ if(tig)tp+=[.14,.4].map(t=>`<path d="${ctAcross(T,wT,t,.9)}" fill="none" stroke="${st}" stroke-width="4.4" stroke-linecap="round" opacity=".85"/>`).join('');
+ tp+=`<path d="M${ctPts(ctSide(T,t=>wT(t)*.45,20,-1).slice(6,16))}" fill="none" stroke="${hi}" stroke-width="2" stroke-linecap="round" opacity=".6"/>`;
+ return {main,tip:tp}}
 function catFull(av,headSvg,neck){neck=neck||{};if(neck.any)headSvg=headSvg.replace(/<g fill="#c0392b" stroke="#7b1f17" stroke-width=".8">[\s\S]*?<\/g>/,'').replace(/<path d="M40 101Q60 110 80 101"[^>]*\/>/,'').replace(/<g stroke="#a89a75" stroke-width=".8">[\s\S]*?<\/g>/,'').replace(/<path d="M44 101Q60 112 76 101"[^>]*\/>/g,'').replace(/<path d="M56 106h8l-4 12z"[^>]*\/>/,'').replace(/<circle cx="60" cy="111" r="8"[^>]*\/><circle cx="60" cy="111" r="4.8"[^>]*\/>/,'');const u='c'+(UID++),fur=av.fur||'#d9822b',pat=av.pattern||'uni',dark=lum(fur)<.25;
  const hi=shade(fur,dark?.3:.3),lo=shade(fur,dark?-.4:-.36),lo2=shade(fur,dark?-.6:-.58),ol=dark?'#07070a':shade(fur,-.74),
   st=av.stripe||(dark?shade(fur,.35):shade(fur,-.32)),lt=lum(fur)>.8?'#fffdf8':shade(fur,.34),
   bib=pat==='bicolore'?'#fbf6ee':(dark?shade(fur,.22):shade(fur,.55)),paw=pat==='bicolore'?'#fbf6ee':(dark?shade(fur,.28):shade(fur,.5)),tig=pat==='tigre';
  const L=`stroke="${ol}" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"`,S=(d,w=5)=>tig?`<path d="${d}" fill="none" stroke="${st}" stroke-width="${w}" stroke-linecap="round" opacity=".85"/>`:'';
- const F=`url(#${u}f)`,FR=`url(#${u}fr)`;
+ const F=`url(#${u}f)`,FR=`url(#${u}fr)`;const TL=catTail({F,L,fur,tip:tig?fur:(pat==='bicolore'?'#fbf6ee':fur),hi,lo,st,tig,ol});
  const q=(t,a,c,b)=>(1-t)*(1-t)*a+2*(1-t)*t*c+t*t*b;let top='',low='',strk='';const N=15;
  for(let i=0;i<=N;i++){const t=i/N,x=q(t,52,100,148),y=q(t,140,163,140);top+=(i?'L':'M')+x.toFixed(1)+' '+(y-16).toFixed(1);}
  for(let i=N;i>=0;i--){const t=i/N,x=q(t,52,100,148),y=q(t,140,163,140),tx=x+(x-100)*.05,dy=(i%2?8:3)+(i===0||i===N?-3:0);low+=`L${tx.toFixed(1)} ${(y+dy).toFixed(1)}L${(x+(i?-4.6:0)).toFixed(1)} ${(y+1).toFixed(1)}`;strk+=(i===N?'M':'L')+`${tx.toFixed(1)} ${(y+dy).toFixed(1)}L${(x+(i?-4.6:0)).toFixed(1)} ${(y+1).toFixed(1)}`}
@@ -1759,8 +1788,7 @@ function catFull(av,headSvg,neck){neck=neck||{};if(neck.any)headSvg=headSvg.repl
    <path d="M40 226q14-10 30-4M160 226q-14-10-30-4" fill="none" stroke="${lo2}" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><path d="M36 236q4-14 18-18M164 236q-4-14-18-18" fill="none" stroke="${hi}" stroke-width="2.4" stroke-linecap="round" opacity=".5"/>
    ${furStrands(5,[[30,214,70,276],[130,214,170,276]],16,hi,7,1.3,.5,(x,y)=>x<100?-0.6:3.7)}${furStrands(23,[[30,230,70,280],[130,230,170,280]],12,lo,6,1.2,.4,(x,y)=>x<100?-0.9:4)}
    <path d="M26 286q0-12 16-12q16 0 18 12z" fill="${paw}" ${L}/><path d="M174 286q0-12-16-12q-16 0-18 12z" fill="${paw}" ${L}/>
-   <g class="tail"><path d="M132 284Q192 290 194 244Q196 210 180 190L164 198Q178 218 176 244Q174 270 128 268Z" fill="${F}" ${L}/>${S('M190 214l-14 6M194 236l-16 2M188 258l-14-6M166 274l-6-12',5)}
-   <g class="tip"><path d="M180 188Q176 166 186 152Q194 146 196 158Q198 176 186 190Z" fill="${tig?fur:(pat==='bicolore'?'#fbf6ee':fur)}" ${L}/>${tig?`<path d="M180 174l12 2" stroke="${st}" stroke-width="5" stroke-linecap="round"/>`:''}<path d="M186 152q4-6 8-2" fill="none" stroke="${hi}" stroke-width="2" stroke-linecap="round"/></g></g>
+   <g class="tail">${TL.main}<g class="tip">${TL.tip}</g></g>
    
    <g class="chest"><path d="M68 122Q52 150 54 196Q58 248 100 262Q142 248 146 196Q148 150 132 122Z" fill="${FR}" ${L}/>
     <path d="M78 126Q84 160 88 186L92 180L96 196L100 186L104 196L108 180L112 186Q116 160 122 126Q100 140 78 126Z" fill="url(#${u}b)"/>
