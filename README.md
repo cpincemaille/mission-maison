@@ -91,7 +91,7 @@ Tu peux aussi consulter l'onglet **Journal** du Google Sheet. Chaque tâche coch
 - Une barre **Objectif famille** additionne les points du mois de tous les enfants. Elle repart à zéro le 1er de chaque mois. Tu fixes le nom, la récompense et le seuil mensuel.
 - **Compagnons** (onglet Famille, section Compagnons) :
   - un enfant gagne un compagnon quand il atteint le palier choisi du mois (Or par défaut) et, si tu le demandes, l'objectif famille du mois ;
-  - il le choisit dans « Ma collection » parmi 4 (Clan : chaton apprenti, corbeau messager, hérisson, écureuil roux ; Labo : perroquet, souris à lunettes, chat de labo, chouette savante) et peut en changer ;
+  - il le choisit dans « Ma collection » parmi 4 (Clan : chaton apprenti, corbeau messager, loutre de rivière, écureuil roux ; Labo : perroquet, souris à lunettes, chat de labo, chouette savante) et peut en changer ;
   - le compagnon apparaît à côté de son avatar, partout dans l'application ;
   - à partir du 15 du mois, si le palier de départ n'est pas atteint, son espace l'avertit ;
   - si un mois terminé n'atteint pas le palier de départ (Bronze par défaut, réglable, ou « Jamais »), le compagnon part pour de bon. Il faut le regagner avec la même règle.
@@ -105,7 +105,18 @@ Tu peux aussi consulter l'onglet **Journal** du Google Sheet. Chaque tâche coch
   - **Vacances ou maladie** : une pause par enfant, sur une période ou en un clic pour aujourd'hui. Les missions deviennent facultatives, la série n'est pas cassée, et les jours de pause sont exclus des taux de suivi.
 - **Suivi** : tableau de bord sur 7 jours, 30 jours ou le mois. Points, taux de missions faites, jours parfaits, série, missions à valider et non réalisées, graphique jour par jour, taux par moment et par pièce, missions qui coincent. Les jours avant la date de début du jeu (réglable en haut de l'onglet) sont ignorés.
 - **Historique** : les points jour par jour, les paliers atteints, la meilleure série.
-- **Tâches** : ajouter, modifier, mettre en pause ou supprimer des tâches. Régler les jours. Gérer les pièces et la liste des initiatives (points, maximum par jour, enfants concernés).
+- **Tâches** : les deux enfants sont sur la même page, en deux colonnes, rangées par moment.
+  - Chaque ligne montre la pièce, l'intitulé, les jours dus (en bleu) et les points.
+  - Petits boutons : ▲▼ pour changer l'ordre dans le moment, ✎ pour modifier, 🗑 pour supprimer (deux appuis), + pour ajouter dans un moment.
+  - Dans la fiche d'une tâche, des raccourcis règlent les jours : Semaine, Week-end ou Tous.
+  - Gérer aussi les pièces et la liste des initiatives (points, maximum par jour, enfants concernés).
+- **Moments de la journée** (en haut de l'onglet Tâches) : un réglage pour la semaine (lun → ven) et un pour le week-end (sam → dim).
+  - Pour chacun des 3 moments : le nom, l'heure de fin (sauf le dernier, qui dure jusqu'au coucher), et une case pour l'activer ou non.
+  - Par défaut : Matin (11 h), Après l'école (17 h), Soir en semaine ; Matin (12 h), Après-midi (18 h), Soir le week-end.
+  - Les tâches d'un moment désactivé ne sont pas demandées ces jours-là. L'enfant ne voit que les moments actifs.
+  - « Revenir aux moments par défaut » remet ces réglages.
+  - Le filtre « Tous les jours / Semaine / Week-end » montre les tâches dues ces jours-là. En vue Semaine ou Week-end, « + » crée une tâche réglée sur ces jours.
+- **Dispenser une tâche** (onglet Aujourd'hui) : le bouton ⊘ sur une tâche non faite indique qu'elle ne compte pas ce jour-là. Elle sort du calcul de la journée complète et de la série. L'enfant la voit grisée « Pas aujourd'hui, pas grave ! ». On peut avancer de 30 jours avec les flèches de date pour dispenser à l'avance. Un nouvel appui annule la dispense.
   - Par défaut, les initiatives ne s'ouvrent que si toutes les missions de la veille sont faites (les jours de pause ne bloquent pas). Une case à cocher dans le bloc Initiatives désactive cette règle.
 - **Récompenses** : seuils et cadeaux par mois. Le bouton « Proposer des seuils » les calcule à partir du maximum possible du mois.
 - **Famille** : objectif commun et valeur des bonus automatiques.
@@ -126,3 +137,63 @@ Tu peux aussi consulter l'onglet **Journal** du Google Sheet. Chaque tâche coch
 | « Connexion impossible » | Vérifie que l'adresse finit par `/exec` et que l'accès est réglé sur **Tout le monde**. |
 | Le téléphone ne voit pas les nouvelles coches | La synchronisation a lieu toutes les 20 secondes et à chaque ouverture. Tu peux forcer avec **Réglages > Synchroniser maintenant**. |
 | Je veux recommencer sur un appareil | **Réglages > Déconnecter cet appareil**. Le Google Sheet n'est pas touché. |
+
+## Version et synchronisation des réglages
+- Le numéro de version de l'application s'affiche dans Espace parent > Réglages > À propos. Il doit être le même sur tous les appareils.
+- Quand un appareil enregistre un réglage, il n'envoie que ce qu'il a changé : une tâche, une récompense, l'avatar d'un enfant, etc. Juste avant l'envoi, il relit les réglages du Google Sheet et y applique ses changements. Deux appareils qui modifient des choses différentes ne s'écrasent donc plus. Si les deux modifient exactement la même chose, le dernier enregistrement gagne.
+- Aucun changement n'est nécessaire dans Apps Script.
+
+## Compagnon vivant
+- Le compagnon respire doucement en permanence.
+- Il saute de joie, avec des cœurs, quand l'enfant coche une mission. Il fait un double saut quand un moment ou le défi est terminé, et quand l'enfant le choisit.
+- À partir du 15 du mois, si le palier de départ n'est pas atteint, il se balance d'un air inquiet avec une goutte de sueur.
+- Les animations sont coupées si l'appareil demande moins d'animations (réglage d'accessibilité).
+
+
+## Bilan de fin de mois
+- À partir du 1er du mois, chaque enfant voit le bilan du mois écoulé dès qu'il ouvre son espace. Il y a un bilan par enfant.
+- Le bilan reste affiché à chaque ouverture tant que l'enfant n'a pas touché « [Mois suivant], c'est parti ! ». Le bouton « Accueil » permet de sortir sans le valider.
+- Contenu : points et palier du mois (avec l'écart par rapport au mois d'avant), cadeau gagné, journées parfaites, meilleure série du mois et record, défis relevés, objectif famille, missions cochées, initiatives, et ce qu'est devenu le compagnon.
+- Le choix est enregistré dans le Google Sheet : un bilan validé sur la tablette ne réapparaît pas sur un autre appareil.
+- Aucun bilan pour un mois antérieur à la date de début du jeu. Le premier bilan sera celui de décembre 2026, le 1er janvier 2027.
+
+## Personnages en entier (version 2026.12.09.2)
+- Dans l'espace de l'enfant, le personnage s'affiche en entier : Constance assise en chat guerrier, Gauthier debout avec sa ceinture à outils. La tête reste celle de l'avatar, avec toutes ses personnalisations ; le corps suit les couleurs choisies (pelage, motif, peau, tenue). Les colliers débloqués se portent sur le poitrail.
+- Animations : il salue à l'arrivée dans l'espace, il respire et cligne des yeux au repos, il saute de joie quand on le touche (avec le pouvoir) et au retour après un moment terminé, il prend un air inquiet (visage, goutte de sueur) quand le mois est mal parti, à partir du 15.
+- Le compagnon s'affiche en grand à côté, avec ses propres mouvements (clignement, tête, queue, ailes, oreille).
+- Le hérisson est remplacé par la loutre de rivière. Un enfant qui avait choisi le hérisson reçoit automatiquement la loutre.
+- Ailleurs (accueil, en-têtes, collection), l'avatar reste en buste.
+
+
+## Version 2026.12.13.1
+- Compagnons inquiets : paupières tombantes, sourcils relevés, bouche en vague et goutte de sueur (les 8 compagnons).
+- Chat, « Oreilles aux aguets » : ce sont les oreilles qui pivotent, le personnage ne se balance plus.
+- Chat, « Poils hérissés » : une collerette de poils se dresse autour de la tête, les oreilles se couchent.
+- Chat, « Bond de guerrière » : ramassé, frétillement, saut avec rotation, réception avec poussière.
+- « Tornade de feuilles » : un vrai entonnoir de vent traverse l'écran en aspirant les feuilles.
+
+## Version 2026.12.19.1
+- Initiatives : une initiative cochée par l'enfant est marquée « ⏳ en attente » (cadre en pointillés). Elle ne rapporte aucun point tant que le parent ne l'a pas validée.
+- Après validation par le parent : marquage définitif « ✓ validée » (carte verte) et points comptés.
+- Une initiative en attente compte quand même dans le maximum par jour.
+
+## Version 2026.12.20.1
+- Évolution des compagnons : 16 étapes, une tous les 60 points gagnés depuis son arrivée (hors malus, initiatives validées seulement), soit environ 2 par semaine.
+- Chaque étape apporte une nouveauté : taille (étapes 1, 7, 11, 16), talent animé (2, 5, 10, 13), accessoire (3, 6, 9, 12, 15), aura (4, 8, 11, 14, 16).
+- Cérémonie « Ton compagnon évolue » à chaque nouvelle étape, avec « Voir son talent ».
+- Page collection : étape en cours, barre de progression et prochaine nouveauté.
+- Changer de compagnon, ou le perdre puis le regagner, le fait repartir de l'étape 1.
+
+## Version 2026.12.20.2
+- Tâches : deux onglets, « Période scolaire » et « Période vacances ». Chaque période a ses propres tâches par enfant, rangées comme avant.
+- Dates des vacances communes aux deux enfants (onglet Période vacances). Sur ces dates, l'app propose les tâches vacances à la place des tâches scolaires, défis compris.
+- Moments des jours de vacances : uniques, les mêmes tous les jours (nom, heure de fin, actif ou non).
+- Pauses : « Malade » et « Absent ». Les anciennes pauses « Vacances » et « Pause » sont affichées comme « Absent ».
+- Les tâches existantes restent en période scolaire.
+
+## Version 2026.12.20.3
+- Casquette à hélice de l'inventeur : l'hélice tourne sur place au-dessus de la casquette, et n'est plus coupée en haut.
+- Souris à lunettes (compagnon) : tête redessinée de face, nez et bouche centrés.
+
+## Version 2026.12.20.4
+- Écureuil roux (compagnon) : tête redessinée de face, nez, bouche et dents centrés, contour clair des yeux, joues en touffes, plumets d'oreilles.
