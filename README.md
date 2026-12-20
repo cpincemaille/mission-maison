@@ -226,6 +226,14 @@ Inventeur :
 - Drone compagnon : vol stationnaire à côté du personnage, monte et descend.
 - Réacteur dorsal : deux réservoirs avec flammes et fumée, sangles sur la poitrine, visible aussi sur le personnage entier.
 
+## Version 2.5
+
+- Personnages entiers : lumière de contour (bleu lune pour le chat, chaude pour l'inventeur), ombres de contact, plis et coutures des vêtements, lacets et semelles.
+- Vrai visage de joie pour les deux personnages, avec étoiles qui éclatent.
+- Animations : oreilles du chat qui frémissent au repos, inventeur qui regarde autour de lui, goutte de sueur qui glisse quand il est inquiet.
+- Portraits : second reflet dans les yeux, clignement, oreilles du chat qui bougent, reflet qui passe sur les lunettes de l'inventeur.
+- Compagnons : iris plus travaillés, rebond plus souple, yeux humides quand ils sont inquiets.
+
 ## Version 2.4
 
 - Queue du chat entier redessinée : une seule courbe continue qui s'affine, puis un bout en plumeau touffu avec mèches de poils. Elle reste attachée pendant toutes les animations. Rayures pour le pelage tigré, bout blanc pour le bicolore.
