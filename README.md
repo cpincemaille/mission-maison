@@ -197,3 +197,49 @@ Tu peux aussi consulter l'onglet **Journal** du Google Sheet. Chaque tâche coch
 
 ## Version 2026.12.20.4
 - Écureuil roux (compagnon) : tête redessinée de face, nez, bouche et dents centrés, contour clair des yeux, joues en touffes, plumets d'oreilles.
+
+## Version 2026.12.20.5
+- Malus rapide « Insolence ou mal parler » : un bouton par enfant dans la carte « Donner un malus ». Deux touches pour confirmer.
+- Nombre de points fixe, réglable (3 par défaut, de 1 à 20). Il pèse sur les points du mois, comme les autres malus. L'enfant voit la raison pendant 3 jours.
+
+## Version 2.0
+Nouvelle numérotation : 2.0, puis 2.1, 2.2… Le numéro s'affiche en bas de chaque écran de l'espace parent.
+- Nouvelle interface parent pensée pour le téléphone : barre en bas (Aujourd'hui, +, Suivi, Gérer).
+- Aujourd'hui : bloc « À valider » (initiatives en attente, ✓ / ✕), une carte repliable par enfant, badge rouge du nombre en attente.
+- Bouton + : actions rapides depuis tous les écrans (insolence, bonus, malus avec raisons toutes prêtes, malade, absent).
+- Suivi : Semaine, Mois (paliers) et Journal. Statistiques détaillées et historique complet restent accessibles.
+- Gérer : Tâches, Récompenses, Famille, Réglages, Historique, Statistiques.
+- Réglages > Interface parent : « Nouvelle » ou « Classique », par appareil. Les données sont les mêmes dans les deux.
+
+## Version 2.1
+Chat :
+- « Fleur de bruyère » remplacée par « Tresse de bruyère » (tresse à perles et brin de bruyère, bien visible).
+- Cicatrice d'oreille : vraie encoche avec points de suture. Cicatrice d'honneur : trois griffures sur l'œil.
+- Voile de brume : nappes de brume qui glissent autour des épaules.
+- « Aura de lune » remplacée par « Rayon de lune » : un rayon qui descend du ciel, avec un croissant et des poussières de lumière.
+- Coup de griffe : trois entailles lumineuses, étincelles, la mission tremble.
+- Rugissement : le chat ouvre grand la gueule (crocs visibles), oreilles couchées, l'écran tremble fort.
+Inventeur :
+- Les 6 coiffures redessinées. Yeux plus grands et plus colorés. Taches de rousseur bien visibles. Pansement bleu à pois.
+- « Lunettes de vue » remplacées par « Vêtement » : t-shirt, pull, chemise, sweat à capuche, salopette (portrait et personnage entier, manches longues comprises). Le motif s'affiche aussi sur le personnage entier.
+- Crayon d'architecte glissé derrière l'oreille. Tache de cambouis en traces de doigts. Clé plate dans une poche de poitrine.
+- Drone compagnon : vol stationnaire à côté du personnage, monte et descend.
+- Réacteur dorsal : deux réservoirs avec flammes et fumée, sangles sur la poitrine, visible aussi sur le personnage entier.
+
+## Version 2.3
+
+- Décor du camp redessiné (5 passes par élément) : ciel étoilé qui scintille, lune avec cratères, forêts en étages et brume, tanières en dôme de feuilles avec des yeux qui brillent, tas de proies (souris, oiseau, poisson), barrière de ronces avec mûres, ruisseau qui coule, pouponnière avec deux chatons, tanière de la guérisseuse avec herbes séchées et champignons lumineux, lucioles qui volent, chats du clan plus détaillés, Grand Rocher, tanière de la cheffe avec rideau de lichen, aurore animée, constellation en forme de chat.
+- Décor du labo redessiné (5 passes par élément) : mur plan bleu avec tuyau de cuivre, fenêtre sur la ville la nuit, panneau à outils (marteau, clé, scie, niveau, mètre), lampe articulée avec faisceau, étagère de fioles qui bouillonnent, horloge à engrenages qui tournent avec balancier, tapis roulant animé, bras robotique, bobine Tesla avec arcs électriques, télescope en laiton, robot assistant qui cligne des yeux, tableau de formules, fusée avec réacteur, vitrine des trophées, hologramme du globe, portail galactique qui tourne. L'inventeur du labo reprend ses couleurs et salue.
+
+## Version 2.2
+Inventeur, 10 accessoires redessinés :
+- Nœud papillon rouge à pois, avec plis et nœud central.
+- Boussole de poche : en plus du motif du vêtement (qui reste visible), suspendue à une chaîne sur la gauche, aiguille qui oscille.
+- Badge d'ingénieur : carte avec photo, nom, code-barres et étoile, pincée sur la poitrine.
+- Lentilles bioniques : verres turquoise lumineux, viseur qui tourne et ligne de scan.
+- Loupe de précision : monture dorée moletée, l'œil apparaît grossi dans la loupe, chaînette.
+- Cape d'inventeur : grand col montant, doublure dorée, agrafes en engrenage. Visible aussi derrière le personnage entier.
+- Casque à antenne : arceau métallique, écouteurs à grille, antenne à ressort qui oscille avec boule clignotante.
+- Casquette à hélice : quartiers de couleurs, bandeau, bouton et hélice.
+- Ampoule de génie : verre lumineux, filament, culot vissé, rayons qui pulsent.
+- Couronne d'engrenages : trois engrenages dorés qui tournent, bandeau riveté, pierres.
