@@ -1944,7 +1944,7 @@ function collView(){const D=data(),cfg=D.cfg,kid=cfg.kids.find(k=>k.id===S.kid);
  <section class="cbox"><h3>Le chemin des récompenses</h3><p class="sub">${L.length} récompenses à gagner, puis des ${HONOR[kid.theme][1]} tous les ${HONOR_STEP} ${u1}.</p><div class="path">${path}
  <div class="step ${h?'done':'lock'}"><span class="sp">${HONOR_START+HONOR_STEP}+</span><div><span class="sk">Distinctions sans fin</span><b>${esc(HONOR[kid.theme][0])}</b><small>${h?`Tu en as ${h}`:'Après le dernier rang'}</small></div></div></div></section></div></div>`}
 
-const APP_VERSION='3.0',APP_VERSION_TXT='28 décembre 2026, univers vivants';
+const APP_VERSION='3.1',APP_VERSION_TXT='28 décembre 2026, sons et compagnon';
 
 let UID=0;
 function headSVG(svg,box,vb,clip,lids){const u='h'+(UID++)+'_';let inner=svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>'));
@@ -2650,7 +2650,7 @@ function pSettings(){const cfg=data().cfg;const link=DEVICE.api?location.href.sp
  <label class="fld">Adresse du script Google<input id="s-api" value="${esc(DEVICE.api)}" placeholder="https://script.google.com/macros/s/…/exec"></label><div class="err" id="s-err"></div>
  <button class="btn lite sm" data-act="apisave">${DEVICE.api?'Changer d\'adresse':'Connecter et envoyer mes données'}</button></div>
  <div class="pc"><h2>Interface parent</h2><div class="muted">Sur cet appareil seulement. Les données sont les mêmes dans les deux interfaces.</div><div class="puisel"><button class="btn ${PUI()==='new'?'':'lite'} sm" data-act="pui" data-k="new">Nouvelle (téléphone)</button><button class="btn ${PUI()==='classic'?'':'lite'} sm" data-act="pui" data-k="classic">Classique</button></div></div>
- <div class="pc"><h2>Univers vivants</h2><div class="muted">Le personnage vit dans son décor, les éléments réagissent au toucher, et des trouvailles cachées attendent les enfants.</div>${lfParentHTML(cfg.kids)}</div>
+ <div class="pc"><h2>Univers vivants</h2><div class="muted">Le personnage et son compagnon vivent dans leur décor, chacun à son rythme. Les éléments réagissent au toucher, et des trouvailles cachées attendent les enfants.</div>${lfParentHTML(cfg.kids)}</div>
  <div class="pc about"><h2>À propos</h2><div class="muted">Version de l'application : <b>${APP_VERSION}</b> (${APP_VERSION_TXT}). Compare ce numéro d'un appareil à l'autre : il doit être le même partout.</div></div>
  <div class="pc"><h2>Sauvegarde</h2><div class="muted">Copie ce texte dans une note pour garder une sauvegarde. Colle-le ici pour restaurer.</div>
  <textarea id="s-json"></textarea><div class="btns"><button class="btn lite sm" data-act="exp">Afficher la sauvegarde</button><button class="btn lite sm" data-act="copy" data-src="s-json">Copier</button><button class="btn bad sm" data-act="imp">Restaurer depuis le texte</button></div><div class="err" id="s-ierr"></div></div>
@@ -3115,8 +3115,6 @@ function lfSnd(kind){if(!lfSoundOn())return;try{LF_AC=LF_AC||new(window.AudioCon
   soft:()=>{osc('sine',880,null,0,.4,.3);osc('sine',1320,null,.1,.5,.25)},
  })[kind]?.()}catch(e){}}
 const LF_TAPSND={moon:'soft',sky:'whoosh',den:'meow',kitten:'mii',stream:'splash',fireflies:'soft',tree:'whoosh',tesla:'zap',flask:'pop',robot:'bip',rocket:'whoosh',clock:'tick',lamp:'tick',holo:'bip',board:'tick',window:'whoosh',machine:'clang',hero:'pop',owl:'hoot',drone:'bip'};
-(function(){const A={chasse:'meow',lune:'meow',peche:'splash',visite:'meow',chatons:'mii',robot:'bip',fusee:'whoosh',tesla:'zap',chimie:'pop',eureka:'chime',reparation:'clang',avion:'whoosh',telescope:'soft',luciole:'soft',etoiles:'soft',tapis:'bip',holo:'bip',patrouille:'meow',etirement:'soft'};
- for(const T of [LIFE_CAT,LIFE_INV])for(const n of Object.keys(T)){const o=T[n],s=A[n];if(s)T[n]=async function(svg,H){setTimeout(()=>lfSnd(s),600);return o.call(this,svg,H)}}})();
 /* ===== trouvailles cachées ===== */
 const LF_EGGS={clan:[
  {id:'hibou',name:'Le hibou farceur',how:'Toucher 3 fois le hibou dans les pins (le soir ou la nuit).',tap:'owl',n:3},
@@ -3177,6 +3175,345 @@ function lfParentHTML(kids){const E=lfEggsGet(),fmt=t=>{const d=new Date(t);retu
   <button type="button" class="lfreset" data-lfreset="${esc(k.id)}">Remettre à zéro</button></details>`}).join('')}</div>`}
 function lfParentBind(root,redraw){root.addEventListener('change',e=>{if(e.target.matches('[data-lfsnd]')){lfSetSound(e.target.checked);if(e.target.checked)lfSnd('chime')}});
  root.addEventListener('click',e=>{const b=e.target.closest('[data-lfreset]');if(!b)return;const E=lfEggsGet();delete E[b.dataset.lfreset];try{localStorage.setItem('mm_eggs',JSON.stringify(E))}catch(x){}redraw&&redraw()})}
+
+/* ===== Version 3.1 : sons des univers, compagnon autonome ===== */
+/* ===== Moteur sonore des univers (v3.1) : synthèse WebAudio, aucun fichier audio ===== */
+const SND=(function(){
+const R=(a,b)=>a+Math.random()*(b-a),PICK=a=>a[Math.floor(Math.random()*a.length)];
+/* --- chaîne de sortie, par contexte (live ou hors ligne) --- */
+function noiseBufs(A){const n=A.sampleRate*3,mk=()=>A.createBuffer(1,n,A.sampleRate);
+ const w=mk(),p=mk(),b=mk(),cw=w.getChannelData(0),cp=p.getChannelData(0),cb=b.getChannelData(0);
+ let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0,last=0;
+ for(let i=0;i<n;i++){const x=Math.random()*2-1;cw[i]=x;
+  b0=.99886*b0+x*.0555179;b1=.99332*b1+x*.0750759;b2=.969*b2+x*.153852;b3=.8665*b3+x*.3104856;b4=.55*b4+x*.5329522;b5=-.7616*b5-x*.016898;
+  cp[i]=(b0+b1+b2+b3+b4+b5+b6+x*.5362)*.11;b6=x*.115926;last=(last+.02*x)/1.02;cb[i]=last*3.5}
+ return{w,p,b}}
+function irBuf(A,sec,decay,bright){const n=Math.floor(A.sampleRate*sec),b=A.createBuffer(2,n,A.sampleRate);
+ for(let c=0;c<2;c++){const d=b.getChannelData(c);let lp=0;for(let i=0;i<n;i++){const x=Math.random()*2-1;lp+=(x-lp)*bright;d[i]=lp*Math.pow(1-i/n,decay)*(i<A.sampleRate*.012?i/(A.sampleRate*.012):1)}}
+ return b}
+function chain(A,room){const comp=A.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=18;comp.ratio.value=3;comp.attack.value=.004;comp.release.value=.22;
+ const hp=A.createBiquadFilter();hp.type='highpass';hp.frequency.value=40;const sh=A.createBiquadFilter();sh.type='highshelf';sh.frequency.value=5200;sh.gain.value=room==='labo'?-7:-4;hp.connect(sh);sh.connect(comp);comp.connect(A.destination);
+ const master=A.createGain();master.gain.value=.85;master.connect(hp);
+ const rev=A.createConvolver();rev.buffer=room==='labo'?irBuf(A,.8,3.4,.45):irBuf(A,1.5,3.4,.3);const rg=A.createGain();rg.gain.value=room==='labo'?.16:.2;rev.connect(rg);rg.connect(master);
+ return{A,master,rev,N:noiseBufs(A),room}}
+/* --- briques --- */
+function bus(B,o){o=o||{};const A=B.A,g=A.createGain();g.gain.value=(o.g==null?1:o.g)*(B.trim||1);let n=g;
+ if(A.createStereoPanner){const p=A.createStereoPanner();p.pan.value=Math.max(-1,Math.min(1,o.pan||0));g.connect(p);n=p}
+ n.connect(B.master);if(o.wet!==0){const s=A.createGain();s.gain.value=o.wet==null?.5:o.wet;n.connect(s);s.connect(B.rev)}return g}
+function env(A,T,pts,base){const g=A.createGain();g.gain.setValueAtTime(base||0,T);pts.forEach(([dt,v,k])=>{if(k==='e')g.gain.exponentialRampToValueAtTime(Math.max(v,1e-4),T+dt);else g.gain.linearRampToValueAtTime(v,T+dt)});return g}
+function ad(A,T,a,d,peak,curve){const g=A.createGain();g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(peak,T+a);g.gain.setTargetAtTime(0,T+a,d/(curve||4));return g}
+function nsrc(B,kind,T,dur){const s=B.A.createBufferSource();s.buffer=B.N[kind||'w'];s.loop=true;const off=Math.random()*2;s.start(T,off);s.stop(T+dur+.05);return s}
+function flt(A,type,f,q){const x=A.createBiquadFilter();x.type=type;x.frequency.value=f;if(q!=null)x.Q.value=q;return x}
+function lp2(A,f,q){const a=flt(A,'lowpass',f,q||.7),b=flt(A,'lowpass',f*1.1,.6);a.connect(b);return[a,b]}
+function osc(A,type,f,T,dur){const o=A.createOscillator();o.type=type;o.frequency.setValueAtTime(f,T);o.start(T);o.stop(T+dur+.05);return o}
+function curveP(p,T,dur,pts){/* pts = [[u,valeur]...] u de 0 à 1, rampes exponentielles */p.setValueAtTime(pts[0][1],T);for(let i=1;i<pts.length;i++)p.exponentialRampToValueAtTime(Math.max(pts[i][1],.01),T+pts[i][0]*dur)}
+function vib(A,param,T,dur,rate,depth){const l=A.createOscillator(),g=A.createGain();l.frequency.value=rate;g.gain.value=depth;l.connect(g);g.connect(param);l.start(T);l.stop(T+dur+.05);return g}
+/* bulle d'eau : sinus dont la hauteur monte vite (modèle de Minnaert) */
+function bubble(B,T,f,d,g,dst){const A=B.A,o=osc(A,'sine',f,T,d);o.frequency.exponentialRampToValueAtTime(f*R(1.6,2.6),T+d);const e=env(A,T,[[.003,g],[d,.0001,'e']]);o.connect(e);e.connect(dst)}
+/* clic bref filtré (pas, tic, crépitement) */
+function click(B,T,f,q,d,g,dst,kind){const A=B.A,s=nsrc(B,kind||'w',T,d),fl=flt(A,'bandpass',f,q),e=env(A,T,[[.0008,g],[d,.0001,'e']]);s.connect(fl);fl.connect(e);e.connect(dst)}
+/* métal : partiels inharmoniques */
+function metal(B,T,f,d,g,dst,ratios){(ratios||[1,2.32,4.25,6.63,9.38]).forEach((r,i)=>{const A=B.A,o=osc(A,'sine',f*r*R(.995,1.005),T,d),e=env(A,T,[[.002,g/(1+i*.7)],[d/(1+i*.6),.0001,'e']]);o.connect(e);e.connect(dst)})}
+/* voix à formants : source riche + 3 filtres passe-bande qui glissent */
+function voice(B,T,o){const pr=o.pr||R(.93,1.07),dr=R(.9,1.1);o=Object.assign({},o,{dur:o.dur*dr,f:o.f.map(([u,v])=>[u,v*pr]),F:o.F&&o.F.map(fp=>fp.map(([u,v])=>[u,v*Math.sqrt(pr)]))});const A=B.A,d=o.dur,out=ad(A,T,o.att||.05,d,o.g||1,o.curve||3);
+ const src=osc(A,o.wave||'sawtooth',o.f[0][1],T,d);curveP(src.frequency,T,d,o.f);if(o.vib)vib(A,src.frequency,T,d,o.vib[0],o.vib[1]);vib(A,src.frequency,T,d,R(11,17),o.f[0][1]*.008);
+ const sum=A.createGain();sum.gain.value=1;src.connect(sum);
+ if(o.breath){const n=nsrc(B,'p',T,d),ng=A.createGain();ng.gain.value=o.breath;n.connect(ng);ng.connect(sum)}
+ if(o.am){const tr=A.createGain();tr.gain.value=.55;const l=A.createOscillator(),lg=A.createGain();l.frequency.value=o.am[0];lg.gain.value=.45;l.connect(lg);lg.connect(tr.gain);l.start(T);l.stop(T+(o.am[1]||d));sum.connect(tr);var s2=tr}else var s2=sum;
+ (o.F||[[[0,900],[1,900]],[[0,1800],[1,1800]],[[0,3200],[1,3200]]]).forEach((fp,i)=>{const bp=flt(A,'bandpass',fp[0][1],o.q?o.q[i]:[6,9,12][i]);curveP(bp.frequency,T,d,fp);const gg=A.createGain();gg.gain.value=[1,.7,.35][i]*(o.fg?o.fg[i]:1);s2.connect(bp);bp.connect(gg);gg.connect(out)});
+ const lp=flt(A,'lowpass',o.lp||5000,.7);if(o.nasal){lp.frequency.setValueAtTime(o.nasal,T);lp.frequency.exponentialRampToValueAtTime(o.lp||5000,T+.09)}out.connect(lp);return lp}
+/* ===================== CLAN ===================== */
+const CLAN={
+ miaou_doux(B,T,o){const v=voice(B,T,{nasal:550,dur:R(.62,.75),att:.09,g:1.3,f:[[0,430],[.28,600],[.7,520],[1,380]],vib:[5.5,6],breath:.05,lp:2600,
+  F:[[[0,700],[.3,1050],[1,620]],[[0,1900],[.3,1700],[1,1150]],[[0,3300],[1,2900]]]});v.connect(bus(B,{g:.5*(o.g||1),pan:o.pan,wet:.35}))},
+ miaou_affectif(B,T,o){/* « mrrrp-miaou » : trille roulé puis miaou montant */
+  const t1=voice(B,T,{dur:.3,att:.03,g:1.1,f:[[0,330],[1,470]],am:[24,.28],breath:.12,lp:1800,F:[[[0,500],[1,700]],[[0,1300],[1,1600]],[[0,2600],[1,2800]]]});t1.connect(bus(B,{g:.5*(o.g||1),pan:o.pan,wet:.3}));
+  const v=voice(B,T+.27,{nasal:700,dur:.62,att:.04,g:1.2,f:[[0,540],[.35,760],[.75,640],[1,470]],vib:[6,9],breath:.04,lp:3200,F:[[[0,800],[.35,1150],[1,700]],[[0,2000],[.35,1750],[1,1250]],[[0,3400],[1,3000]]]});v.connect(bus(B,{g:.48*(o.g||1),pan:o.pan,wet:.35}))},
+ miaou_vif(B,T,o){const v=voice(B,T,{nasal:550,dur:R(.3,.36),att:.015,g:1.2,wave:'sawtooth',f:[[0,700],[.3,1020],[1,640]],breath:.03,lp:5200,q:[5,8,10],
+  F:[[[0,1000],[.3,1350],[1,850]],[[0,2300],[.3,2100],[1,1500]],[[0,3800],[1,3300]]]});v.connect(bus(B,{g:.42*(o.g||1),pan:o.pan,wet:.3}))},
+ miaou_question(B,T,o){const v=voice(B,T,{nasal:500,dur:.5,att:.05,g:1.2,f:[[0,470],[.5,520],[1,780]],vib:[6,5],breath:.05,lp:3400,F:[[[0,650],[.5,950],[1,1150]],[[0,1700],[.5,1650],[1,1900]],[[0,3200],[1,3400]]]});v.connect(bus(B,{g:.45*(o.g||1),pan:o.pan,wet:.3}))},
+ miaulement(B,T,o){PICK([CLAN.miaou_doux,CLAN.miaou_affectif,CLAN.miaou_vif,CLAN.miaou_question])(B,T,o)},
+ chaton(B,T,o){[0,.24].forEach((dt,i)=>{const v=voice(B,T+dt,{dur:.2,att:.02,g:1,f:[[0,1050+i*80],[.4,1450],[1,1100]],breath:.04,lp:5500,F:[[[0,1300],[1,1500]],[[0,2600],[1,2400]],[[0,4200],[1,4000]]]});v.connect(bus(B,{g:.32*(o.g||1),pan:o.pan,wet:.3}))})},
+ ronron(B,T,o){const A=B.A,d=o.dur||2.4,out=bus(B,{g:.55*(o.g||1),pan:o.pan,wet:.15});
+  for(let k=0;k<Math.ceil(d/1.2);k++){const t=T+k*1.2,inh=k%2===0,seg=1.1;/* inspiration / expiration */
+   const n=nsrc(B,'b',t,seg),lp=flt(A,'lowpass',inh?420:320,.9),am=A.createGain();am.gain.value=0;
+   const l=A.createOscillator();l.type='sine';l.frequency.value=inh?26:23;const lg=A.createGain();lg.gain.value=.5;const off=A.createConstantSource?A.createConstantSource():null;
+   l.connect(lg);lg.connect(am.gain);if(off){off.offset.value=.5;off.connect(am.gain);off.start(t);off.stop(t+seg)}l.start(t);l.stop(t+seg);
+   const e=env(A,t,[[.25,inh?.9:.7],[seg-.25,inh?.8:.6],[seg,0]]);n.connect(lp);lp.connect(am);am.connect(e);e.connect(out)}},
+ hibou(B,T,o){/* hulotte : « hou… hou-hou-houuuu » */const A=B.A,out=bus(B,{g:.16*(o.g||1),pan:o.pan,wet:.55});
+  const note=(t,d,f,trem)=>{const v=voice(B,t,{dur:d,att:.06,g:1,wave:'triangle',f:[[0,f],[.2,f*1.04],[1,f*.93]],vib:trem?[8,f*.03]:null,breath:.1,lp:1400,F:[[[0,f],[1,f]],[[0,f*2],[1,f*2]],[[0,900],[1,900]]],q:[3,4,2],fg:[1.6,.4,.2]});v.connect(out)};
+  note(T,.55,395);note(T+1.2,.16,370);note(T+1.42,.16,380);note(T+1.66,.85,400,1)},
+ hibou_loin(B,T,o){CLAN.hibou(B,T,{g:.35*(o.g||1),pan:o.pan==null?R(-.7,.7):o.pan})},
+ ruisseau(B,T,o){/* clapotis : lit de bruit + bulles (eau qui coule) */const A=B.A,d=o.dur||1.6,out=bus(B,{g:.6*(o.g||1),pan:o.pan,wet:.3});
+  const n=nsrc(B,'p',T,d),bp=flt(A,'bandpass',1100,.8),lw=flt(A,'lowpass',2600,.6),e=env(A,T,[[.25,.3],[d-.4,.26],[d,0]]);n.connect(bp);bp.connect(lw);lw.connect(e);e.connect(out);
+  const m=vib(A,bp.frequency,T,d,.7,350);
+  const cnt=Math.floor(d*(o.dense||60));for(let i=0;i<cnt;i++){const t=T+R(0,d-.08);bubble(B,t,Math.random()<.7?R(500,1100):R(1100,1900),R(.012,.045),R(.06,.26)*(t-T<.2?(t-T)/.2:1),out)}},
+ eclaboussure(B,T,o){const A=B.A,out=bus(B,{g:.6*(o.g||1),pan:o.pan,wet:.35});
+  const n=nsrc(B,'w',T,.6),lp=flt(A,'lowpass',4200,.7);lp.frequency.setValueAtTime(4800,T);lp.frequency.exponentialRampToValueAtTime(700,T+.45);const e=env(A,T,[[.006,.9],[.5,.0001,'e']]);n.connect(lp);lp.connect(e);e.connect(out);
+  for(let i=0;i<22;i++)bubble(B,T+R(.04,.7),R(500,1900),R(.02,.06),R(.1,.35),out);for(let i=0;i<4;i++)bubble(B,T+R(.6,1.2),R(1200,2200),.05,.2,out)},
+ goutte(B,T,o){const out=bus(B,{g:.5*(o.g||1),pan:o.pan,wet:.5});bubble(B,T,R(1100,1700),.06,.5,out)},
+ fougeres(B,T,o){/* feuillage dans le vent : souffle + froissements granuleux */const A=B.A,d=o.dur||1.6,out=bus(B,{g:.6*(o.g||1),pan:o.pan,wet:.3});
+  const n=nsrc(B,'p',T,d),bp=flt(A,'bandpass',1200,.5);bp.frequency.setValueAtTime(700,T);bp.frequency.linearRampToValueAtTime(2200,T+d*.45);bp.frequency.linearRampToValueAtTime(900,T+d);
+  const e=env(A,T,[[d*.35,.28],[d,0]]);n.connect(bp);bp.connect(e);e.connect(out);
+  for(let i=0;i<d*80;i++){const t=T+R(0,d),u=(t-T)/d,w=Math.pow(Math.sin(Math.PI*u),.7);click(B,t,R(1800,5000),R(1,2.5),R(.01,.035),R(.15,.55)*w,out,'p')}},
+ vent(B,T,o){const A=B.A,d=o.dur||2.2,out=bus(B,{g:.55*(o.g||1),pan:o.pan,wet:.4});
+  const n=nsrc(B,'p',T,d),lp=flt(A,'lowpass',400,.8);lp.frequency.setValueAtTime(300,T);lp.frequency.linearRampToValueAtTime(1300,T+d*.4);lp.frequency.linearRampToValueAtTime(380,T+d);
+  const e=env(A,T,[[d*.4,.8],[d,0]]);n.connect(lp);lp.connect(e);e.connect(out);
+  const n2=nsrc(B,'w',T,d),bp=flt(A,'bandpass',900,18);bp.frequency.setValueAtTime(700,T);bp.frequency.linearRampToValueAtTime(1100,T+d*.5);bp.frequency.linearRampToValueAtTime(800,T+d);const e2=env(A,T,[[d*.45,.12],[d,0]]);n2.connect(bp);bp.connect(e2);e2.connect(out)},
+ souris_pas(B,T,o){/* petits pas : tapotis irréguliers qui traversent l'espace */const out=bus(B,{g:.6*(o.g||1),pan:o.pan,wet:.15});let t=T;const n=o.n||12;
+  for(let i=0;i<n;i++){t+=i%2?R(.025,.04):R(.07,.12);const g=R(.35,.6);click(B,t,R(1700,3200),2.2,.008,g,out,'p');click(B,t+.002,R(240,380),3,.014,g*.7,out,'b')}},
+ couinement(B,T,o){const A=B.A,out=bus(B,{g:.3*(o.g||1),pan:o.pan,wet:.25});[0,.13].forEach((dt,i)=>{const ob=osc(A,'sine',3300,T+dt,.09);curveP(ob.frequency,T+dt,.09,[[0,3200+i*200],[.4,4300],[1,3700]]);vib(A,ob.frequency,T+dt,.09,38,90);const e=env(A,T+dt,[[.01,.6],[.09,.0001,'e']]);ob.connect(e);e.connect(out)})},
+ grillon(B,T,o){const A=B.A,out=bus(B,{g:.18*(o.g||1),pan:o.pan,wet:.35}),f=o.f||R(4300,4900);for(let i=0;i<(o.n||3);i++){const t=T+i*.032,ob=osc(A,'sine',f,t,.02);const e=env(A,t,[[.003,.6],[.018,.0001,'e']]);ob.connect(e);e.connect(out)}},
+ oiseau(B,T,o){const A=B.A,out=bus(B,{g:.2*(o.g||1),pan:o.pan==null?R(-.8,.8):o.pan,wet:.5}),base=R(2600,3600),kind=Math.random();
+  if(kind<.33){/* trille */for(let i=0;i<9;i++){const t=T+i*.045,ob=osc(A,'sine',base*1.2,t,.035);curveP(ob.frequency,t,.035,[[0,base*1.3],[1,base*1.05]]);const e=env(A,t,[[.005,.5],[.035,.0001,'e']]);ob.connect(e);e.connect(out)}return}
+  if(kind<.55){/* appel en deux notes */[[0,base*.9,.16],[.22,base*.75,.2]].forEach(([dt,f,d])=>{const ob=osc(A,'sine',f,T+dt,d);vib(A,ob.frequency,T+dt,d,28,f*.03);const e=env(A,T+dt,[[.02,.6],[d,.0001,'e']]);ob.connect(e);e.connect(out)});return}
+  const n=o.n||Math.floor(R(2,5));
+  for(let i=0;i<n;i++){const t=T+i*R(.09,.16),d=R(.05,.09),ob=osc(A,'sine',base,t,d);curveP(ob.frequency,t,d,[[0,base*R(.8,1)],[.5,base*R(1.25,1.5)],[1,base*R(.9,1.1)]]);const e=env(A,t,[[.008,.7],[d,.0001,'e']]);ob.connect(e);e.connect(out)}},
+ lucioles(B,T,o){const A=B.A,out=bus(B,{g:.16*(o.g||1),wet:.8}),sc=[1568,1760,2093,2349,2637,3136];for(let i=0;i<7;i++){const t=T+i*R(.07,.14),f=PICK(sc),ob=osc(A,'sine',f,t,1.4),e=env(A,t,[[.004,.4],[1.3,.0001,'e']]);ob.connect(e);if(A.createStereoPanner){const p=A.createStereoPanner();p.pan.value=R(-.8,.8);e.connect(p);p.connect(out)}else e.connect(out)}},
+ lune(B,T,o){/* nappe douce et lumineuse */const A=B.A,d=2.6,out=bus(B,{g:.22*(o.g||1),wet:.85});[523.25,659.25,783.99,1046.5].forEach((f,i)=>{['sine','triangle'].forEach((w,j)=>{const ob=osc(A,w,f*(j?1.003:1),T+i*.12,d);const e=env(A,T+i*.12,[[.35,j?.12:.25],[d,.0001,'e']]);ob.connect(e);e.connect(out)})})},
+ corbeau(B,T,o){/* croassement rauque */const A=B.A,out=bus(B,{g:.32*(o.g||1),pan:o.pan,wet:.45});[0,.38].forEach(dt=>{const v=voice(B,T+dt,{dur:.26,att:.015,g:1,wave:'sawtooth',f:[[0,560],[.3,610],[1,470]],am:[70,.26],breath:.25,lp:3600,q:[4,5,6],F:[[[0,1100],[1,950]],[[0,2200],[1,1900]],[[0,3300],[1,3000]]]});v.connect(out)})},
+ loutre(B,T,o){const A=B.A,out=bus(B,{g:.26*(o.g||1),pan:o.pan,wet:.3});for(let i=0;i<3;i++){const t=T+i*.11,ob=osc(A,'sine',1900,t,.07);curveP(ob.frequency,t,.07,[[0,1800],[.5,2700],[1,2100]]);const e=env(A,t,[[.008,.6],[.07,.0001,'e']]);ob.connect(e);e.connect(out)}},
+ ecureuil(B,T,o){const A=B.A,out=bus(B,{g:.22*(o.g||1),pan:o.pan,wet:.25});for(let i=0;i<11;i++){const t=T+i*.042,f=R(2600,3400),ob=osc(A,'triangle',f,t,.025);const bp=flt(A,'bandpass',f,4),e=env(A,t,[[.003,.5],[.025,.0001,'e']]);ob.connect(bp);bp.connect(e);e.connect(out)}},
+ bond(B,T,o){const A=B.A,out=bus(B,{g:.5*(o.g||1),pan:o.pan,wet:.2});const n=nsrc(B,'p',T,.3),bp=flt(A,'bandpass',900,.6);bp.frequency.setValueAtTime(500,T);bp.frequency.exponentialRampToValueAtTime(2000,T+.2);const e=env(A,T,[[.08,.5],[.25,.0001,'e']]);n.connect(bp);bp.connect(e);e.connect(out);
+  const th=osc(A,'sine',110,T+.28,.15);th.frequency.exponentialRampToValueAtTime(55,T+.4);const e2=env(A,T+.28,[[.005,.8],[.14,.0001,'e']]);th.connect(e2);e2.connect(out);CLAN.feuilles_sol(B,T+.28,{g:.5})},
+ feuilles_sol(B,T,o){const out=bus(B,{g:.5*(o.g||1),pan:o.pan,wet:.2});for(let i=0;i<14;i++)click(B,T+R(0,.25),R(1800,5000),1.2,R(.006,.02),R(.15,.4),out,'p')},
+ tanieres(B,T,o){CLAN.feuilles_sol(B,T,{g:.6,pan:o.pan});CLAN.miaulement(B,T+.25,o)},
+ etoile(B,T,o){const A=B.A,out=bus(B,{g:.22*(o.g||1),wet:.8});const ob=osc(A,'sine',2400,T,1.1);ob.frequency.exponentialRampToValueAtTime(900,T+.9);const e=env(A,T,[[.02,.5],[1,.0001,'e']]);ob.connect(e);e.connect(out);CLAN.lucioles(B,T+.5,{g:.7})},
+ arbre(B,T,o){CLAN.fougeres(B,T,{dur:1.3,g:o.g,pan:o.pan});if(Math.random()<.5)CLAN.oiseau(B,T+.3,{pan:o.pan})},
+ poisson(B,T,o){CLAN.eclaboussure(B,T,o);CLAN.lucioles(B,T+.6,{g:.6})}
+};
+/* ===================== LABO ===================== */
+const LABO={
+ bourdon(B,T,o){/* ronflement électrique doux */const A=B.A,d=o.dur||1.5,out=bus(B,{g:.12*(o.g||1),pan:o.pan,wet:.2});[[100,'sawtooth',.25],[50,'sine',.6],[200,'triangle',.12]].forEach(([f,w,g])=>{const ob=osc(A,w,f,T,d),lp=flt(A,'lowpass',700,.7),e=env(A,T,[[.15,g],[d-.2,g*.9],[d,0]]);vib(A,ob.frequency,T,d,4,.6);ob.connect(lp);lp.connect(e);e.connect(out)})},
+ etincelle(B,T,o){/* crépitement : impulsions serrées et irrégulières */const out=bus(B,{g:.5*(o.g||1),pan:o.pan,wet:.3}),d=o.dur||.5;let t=T;const lp=flt(B.A,'lowpass',5200,.6);lp.connect(out);while(t<T+d){t+=Math.pow(Math.random(),1.6)*.045;click(B,t,R(1800,4800),R(1.5,4),R(.003,.008),R(.15,.6),lp)}},
+ arc(B,T,o){/* arc électrique Tesla : bourdon saturé + crépitements + « zzzt » */const A=B.A,d=o.dur||1.1,out=bus(B,{g:.42*(o.g||1),pan:o.pan,wet:.3});
+  const ob=osc(A,'sawtooth',120,T,d);ob.frequency.setValueAtTime(120,T);ob.frequency.linearRampToValueAtTime(180,T+d*.5);ob.frequency.linearRampToValueAtTime(110,T+d);
+  const ws=A.createWaveShaper(),c=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;c[i]=Math.tanh(x*4)}ws.curve=c;
+  const g1=A.createGain();g1.gain.setValueAtTime(0,T);for(let t=0;t<d;t+=.04)g1.gain.setTargetAtTime(Math.random()<.75?R(.25,.6):.04,T+t,.008);g1.gain.setTargetAtTime(0,T+d-.05,.02);
+  const bp=flt(A,'bandpass',900,1.4),l2=lp2(A,2600);ob.connect(ws);ws.connect(bp);bp.connect(l2[0]);l2[1].connect(g1);g1.connect(out);LABO.etincelle(B,T+.05,{dur:d*.8,g:.6,pan:o.pan})},
+ decharge(B,T,o){LABO.arc(B,T,{dur:.35,g:.9,pan:o.pan});const A=B.A,out=bus(B,{g:.35,wet:.3}),ob=osc(A,'sine',1800,T,.3);ob.frequency.exponentialRampToValueAtTime(140,T+.28);const e=env(A,T,[[.005,.6],[.3,.0001,'e']]);ob.connect(e);e.connect(out)},
+ bulles(B,T,o){/* liquide qui bout dans une fiole */const out=bus(B,{g:.55*(o.g||1),pan:o.pan,wet:.35}),d=o.dur||1.4;for(let i=0;i<d*26;i++){const t=T+R(0,d);bubble(B,t,R(280,820),R(.03,.09),R(.12,.4),out)}},
+ effervescence(B,T,o){const A=B.A,d=o.dur||1.2,out=bus(B,{g:.45*(o.g||1),pan:o.pan,wet:.3});const n=nsrc(B,'w',T,d),hp=flt(A,'highpass',5200,.7),e=env(A,T,[[.05,.35],[d,.0001,'e']]);n.connect(hp);hp.connect(e);e.connect(out);
+  for(let i=0;i<d*90;i++){const t=T+R(0,d),w=1-(t-T)/d;click(B,t,R(4000,9000),2,.003,R(.1,.4)*w,out)}},
+ verser(B,T,o){/* glouglou : bulles graves qui montent à mesure que le récipient se remplit */const out=bus(B,{g:.55*(o.g||1),pan:o.pan,wet:.3}),d=o.dur||1.1;for(let i=0;i<14;i++){const u=i/14;bubble(B,T+u*d+R(0,.03),220+u*420,R(.05,.08),.45,out)}},
+ bouchon(B,T,o){const A=B.A,out=bus(B,{g:.55*(o.g||1),pan:o.pan,wet:.3});const ob=osc(A,'sine',900,T,.12);ob.frequency.exponentialRampToValueAtTime(180,T+.1);const e=env(A,T,[[.002,.9],[.12,.0001,'e']]);ob.connect(e);e.connect(out);click(B,T,1800,1,.012,.6,out)},
+ chimie(B,T,o){LABO.verser(B,T,{dur:.8});LABO.bulles(B,T+.8,{dur:1.2});LABO.effervescence(B,T+1.4,{dur:.9,g:.4});LABO.bouchon(B,T+2.2,{})},
+ robot_bips(B,T,o){const A=B.A,out=bus(B,{g:.22*(o.g||1),pan:o.pan,wet:.3}),sc=[659,784,880,988,1175,1319];let t=T;const n=o.n||Math.floor(R(3,6));
+  for(let i=0;i<n;i++){const d=R(.07,.14),f=PICK(sc),ob=osc(A,'triangle',f,t,d),o2=osc(A,'sine',f*2,t,d),g2=A.createGain();g2.gain.value=.25;o2.connect(g2);if(Math.random()<.4){ob.frequency.exponentialRampToValueAtTime(f*R(1.2,1.5),t+d);o2.frequency.exponentialRampToValueAtTime(f*2*R(1.2,1.5),t+d)}const e=env(A,t,[[.008,.55],[d*.75,.45],[d,0]]);ob.connect(e);g2.connect(e);e.connect(out);t+=d+R(.025,.07)}},
+ robot_parle(B,T,o){/* gazouillis de robot (modulation de fréquence) */const A=B.A,d=o.dur||.9,out=bus(B,{g:.2*(o.g||1),pan:o.pan,wet:.3});const ob=osc(A,'sine',1200,T,d),m=osc(A,'sine',60,T,d),mg=A.createGain();mg.gain.value=400;m.connect(mg);mg.connect(ob.frequency);
+  ob.frequency.setValueAtTime(1100,T);for(let t=0;t<d;t+=.08)ob.frequency.exponentialRampToValueAtTime(R(700,2400),T+t+.08);m.frequency.setValueAtTime(40,T);m.frequency.linearRampToValueAtTime(140,T+d);const e=env(A,T,[[.02,.5],[d-.05,.45],[d,0]]);ob.connect(e);e.connect(out)},
+ servo(B,T,o){const A=B.A,d=o.dur||.45,out=bus(B,{g:.22*(o.g||1),pan:o.pan,wet:.2});const ob=osc(A,'sawtooth',180,T,d);curveP(ob.frequency,T,d,[[0,170],[.5,420],[1,300]]);const lp=lp2(A,1100,3),e=env(A,T,[[.03,.5],[d-.05,.4],[d,0]]);ob.connect(lp[0]);lp[1].connect(e);e.connect(out);
+  const n=nsrc(B,'w',T,d),bp=flt(A,'bandpass',3000,1),e2=env(A,T,[[.03,.06],[d,0]]);n.connect(bp);bp.connect(e2);e2.connect(out)},
+ robot(B,T,o){LABO.servo(B,T,{pan:o.pan});LABO.robot_parle(B,T+.45,{pan:o.pan,dur:.7})},
+ marteau(B,T,o){const out=bus(B,{g:.4*(o.g||1),pan:o.pan,wet:.35});for(let i=0;i<(o.n||2);i++){const t=T+i*.32;metal(B,t,R(480,560),.7,.4,out,[1,2.32,4.25,6.63]);click(B,t,1200,1,.012,.6,out,'p')}},
+ cle(B,T,o){/* cliquet de clé : série de clics métalliques */const out=bus(B,{g:.4*(o.g||1),pan:o.pan,wet:.25});for(let i=0;i<9;i++){const t=T+i*.055;click(B,t,3200,6,.012,.7,out);metal(B,t,R(2900,3100),.06,.12,out,[1,1.71])}},
+ perceuse(B,T,o){const A=B.A,d=o.dur||.9,out=bus(B,{g:.22*(o.g||1),pan:o.pan,wet:.2});const ob=osc(A,'sawtooth',120,T,d);curveP(ob.frequency,T,d,[[0,90],[.25,230],[.8,240],[1,120]]);const lp=lp2(A,1200,1.5),e=env(A,T,[[.08,.5],[d-.1,.45],[d,0]]);vib(A,ob.frequency,T,d,18,6);ob.connect(lp[0]);lp[1].connect(e);e.connect(out)},
+ outils(B,T,o){PICK([LABO.marteau,LABO.cle,LABO.perceuse])(B,T,o)},
+ horloge(B,T,o){/* tic-tac boisé */const out=bus(B,{g:.5*(o.g||1),pan:o.pan,wet:.3});[[0,2100],[.5,1500],[1,2100],[1.5,1500]].slice(0,o.n||4).forEach(([dt,f])=>{click(B,T+dt,f,4,.012,.8,out);metal(B,T+dt,f*.55,.05,.1,out,[1,2.1])})},
+ lampe(B,T,o){const out=bus(B,{g:.5*(o.g||1),pan:o.pan,wet:.2});click(B,T,2600,3,.008,.9,out);click(B,T+.05,1400,3,.012,.6,out);LABO.bourdon(B,T+.06,{dur:.5,g:.5,pan:o.pan})},
+ holo(B,T,o){/* scintillement holographique, verre doux */const A=B.A,d=1.4,out=bus(B,{g:.2*(o.g||1),pan:o.pan,wet:.6});[523,784,1047,1568].forEach((f,i)=>{const t=T+i*.08,ob=osc(A,'sine',f,t,d),m=osc(A,'sine',f*2.01,t,d),mg=A.createGain();mg.gain.value=f*.3;m.connect(mg);mg.connect(ob.frequency);const e=env(A,t,[[.06,.35],[d,.0001,'e']]);ob.connect(e);e.connect(out)})},
+ craie(B,T,o){const A=B.A,out=bus(B,{g:.28*(o.g||1),pan:o.pan,wet:.2});for(let k=0;k<3;k++){const t=T+k*.28,d=R(.14,.22),n=nsrc(B,'w',t,d),bp=flt(A,'bandpass',R(2600,3800),5),e=env(A,t,[[.02,.5],[d-.03,.4],[d,0]]);vib(A,bp.frequency,t,d,30,400);n.connect(bp);bp.connect(e);e.connect(out)}},
+ fenetre(B,T,o){CLAN.vent(B,T,{dur:1.8,g:.5,pan:o.pan})},
+ machine(B,T,o){/* engrenages qui s'emboîtent + vapeur */const A=B.A,out=bus(B,{g:.45*(o.g||1),pan:o.pan,wet:.3});for(let i=0;i<4;i++){const t=T+i*.26;metal(B,t,R(170,210),.3,.35,out,[1,2.7,5.1]);click(B,t,600,1,.03,.5,out,'b')}
+  const n=nsrc(B,'p',T+1,1),hp=flt(A,'bandpass',2800,.5),e=env(A,T+1,[[.06,.22],[1,.0001,'e']]);n.connect(hp);hp.connect(e);e.connect(out)},
+ fusee(B,T,o){const A=B.A,d=o.dur||2.4,out=bus(B,{g:.5*(o.g||1),pan:o.pan,wet:.35});const n=nsrc(B,'b',T,d),lp=flt(A,'lowpass',120,.8);lp.frequency.setValueAtTime(90,T);lp.frequency.exponentialRampToValueAtTime(900,T+d*.6);lp.frequency.exponentialRampToValueAtTime(300,T+d);
+  const e=env(A,T,[[.4,1],[d*.7,.8],[d,0]]);n.connect(lp);lp.connect(e);e.connect(out);const h=nsrc(B,'p',T+.2,d),hp=flt(A,'bandpass',2600,.6),e2=env(A,T+.2,[[.3,.08],[d-.2,0]]);h.connect(hp);hp.connect(e2);e2.connect(out);LABO.etincelle(B,T+.2,{dur:.8,g:.4})},
+ drone(B,T,o){const A=B.A,d=o.dur||1.2,out=bus(B,{g:.18*(o.g||1),pan:o.pan,wet:.25});[220,224.5].forEach(f=>{const ob=osc(A,'sawtooth',f,T,d);vib(A,ob.frequency,T,d,7,4);const lp=lp2(A,1100,1),e=env(A,T,[[.1,.4],[d-.15,.4],[d,0]]);ob.connect(lp[0]);lp[1].connect(e);e.connect(out)})},
+ perroquet(B,T,o){/* sifflet du perroquet */const A=B.A,out=bus(B,{g:.22*(o.g||1),pan:o.pan,wet:.4});[[0,.18,[[0,1300],[1,2500]]],[.26,.32,[[0,1000],[.45,2400],[1,1100]]]].forEach(([dt,d,c])=>{const ob=osc(A,'sine',c[0][1],T+dt,d);curveP(ob.frequency,T+dt,d,c);const e=env(A,T+dt,[[.02,.6],[d-.03,.5],[d,0]]);ob.connect(e);e.connect(out)})},
+ chouette(B,T,o){CLAN.hibou(B,T,{g:.6*(o.g||1),pan:o.pan})},
+ souris(B,T,o){CLAN.couinement(B,T,o);CLAN.souris_pas(B,T+.25,{n:7,g:.7,pan:o.pan})},
+ chatlabo(B,T,o){CLAN.miaulement(B,T,o)},
+ eureka(B,T,o){const A=B.A,out=bus(B,{g:.22*(o.g||1),wet:.7});[784,988,1175,1568].forEach((f,i)=>{const t=T+i*.09;metal(B,t,f,1.2,.35,out,[1,2.76,5.4])})},
+ tapis(B,T,o){LABO.bourdon(B,T,{dur:1.4,g:.8,pan:o.pan});const out=bus(B,{g:.35,pan:o.pan,wet:.2});for(let i=0;i<6;i++)click(B,T+.1+i*.22,900,3,.02,.6,out)},
+ papier(B,T,o){const A=B.A,out=bus(B,{g:.4*(o.g||1),pan:o.pan,wet:.3}),d=.7,n=nsrc(B,'p',T,d),bp=flt(A,'bandpass',1500,.7);bp.frequency.setValueAtTime(900,T);bp.frequency.exponentialRampToValueAtTime(3000,T+d);const e=env(A,T,[[.15,.5],[d,.0001,'e']]);n.connect(bp);bp.connect(e);e.connect(out)},
+ pop(B,T,o){LABO.bouchon(B,T,o)},
+ doux(B,T,o){const A=B.A,out=bus(B,{g:.2*(o.g||1),wet:.7});[880,1320].forEach((f,i)=>{const ob=osc(A,'sine',f,T+i*.1,.6),e=env(A,T+i*.1,[[.02,.4],[.6,.0001,'e']]);ob.connect(e);e.connect(out)})}
+};
+const ALL=Object.assign({},CLAN,LABO);
+const TRIM={"arbre":2.47,"arc":0.93,"bond":0.57,"bouchon":0.82,"bourdon":0.32,"bulles":0.62,"chatlabo":0.68,"chaton":0.68,"chimie":0.7,"chouette":0.49,"cle":3.07,"corbeau":1.64,"couinement":0.76,"craie":1.91,"decharge":0.85,"doux":0.65,"drone":0.61,"eclaboussure":0.75,"ecureuil":2.42,"effervescence":1.32,"etincelle":3.48,"etoile":0.58,"eureka":0.62,"fenetre":1.02,"feuilles_sol":4,"fougeres":2.44,"fusee":0.46,"goutte":1.03,"grillon":1.53,"hibou":0.3,"hibou_loin":0.36,"holo":0.63,"horloge":4,"lampe":0.89,"loutre":1.25,"lucioles":0.44,"lune":0.48,"machine":0.93,"marteau":0.63,"miaou_affectif":0.71,"miaou_doux":0.55,"miaou_question":0.91,"miaou_vif":0.8,"oiseau":0.91,"papier":2.38,"perceuse":0.59,"perroquet":0.39,"poisson":0.76,"pop":0.82,"robot":0.49,"robot_bips":0.59,"robot_parle":0.5,"ronron":0.51,"ruisseau":0.82,"servo":0.59,"souris":1.29,"souris_pas":4,"tanieres":0.7,"tapis":0.64,"vent":0.55,"verser":0.71};
+const ALIAS={miaulement:['miaou_doux','miaou_affectif','miaou_vif','miaou_question'],outils:['marteau','cle','perceuse']};
+/* --- ambiances de fond --- */
+function ambient(B,th,tod){const A=B.A,parts=[],T=A.currentTime,live={stop:false};
+ const bed=(kind,type,f,q,g,lfo)=>{const s=B.A.createBufferSource();s.buffer=B.N[kind];s.loop=true;s.start(T,Math.random()*2);const fl=flt(A,type,f,q),gg=A.createGain();gg.gain.setValueAtTime(0,T);gg.gain.linearRampToValueAtTime(g*AG,T+3);
+  if(lfo){const l=A.createOscillator(),lg=A.createGain();l.frequency.value=lfo[0];lg.gain.value=lfo[1];l.connect(lg);lg.connect(fl.frequency);l.start(T);parts.push(l)}
+  s.connect(fl);fl.connect(gg);gg.connect(B.master);parts.push(s);return gg};
+ const night=tod==='nuit',eve=tod==='soir',AG=th==='clan'?(night?.7:.45):.24;const gains=[];
+ if(th==='clan'){gains.push(bed('p','lowpass',night?420:650,.6,night?.05:.075,[.07,220]));
+  gains.push(bed('p','bandpass',2200,.7,.012,[.4,600]));/* ruisseau au loin */}
+ else{gains.push(bed('b','lowpass',220,.7,.05,[.05,60]));/* air de la pièce */
+  const pad=A.createGain();pad.gain.setValueAtTime(0,T);pad.gain.linearRampToValueAtTime(.022*AG,T+4);const lp=flt(A,'lowpass',night?900:1300,.5);pad.connect(lp);lp.connect(B.master);
+  [[110,'sine'],[164.81,'sine'],[220.6,'triangle'],[329.2,'sine']].forEach(([f,w])=>{const o=A.createOscillator();o.type=w;o.frequency.value=f;const g=A.createGain();g.gain.value=w==='triangle'?.35:.6;const l=A.createOscillator(),lg=A.createGain();l.frequency.value=R(.05,.12);lg.gain.value=.3;l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(pad);o.start(T);l.start(T);parts.push(o,l)});
+  gains.push(pad);
+  const hum=A.createOscillator();hum.frequency.value=100;const hg=A.createGain();hg.gain.setValueAtTime(0,T);hg.gain.linearRampToValueAtTime(.006*AG,T+3);hum.connect(hg);hg.connect(B.master);hum.start(T);parts.push(hum);gains.push(hg)}
+ /* évènements ponctuels */
+ const ev=()=>{if(live.stop)return;const t=A.currentTime+.05;B.trim=.8;
+  if(th==='clan'){if(night){for(let k=0;k<2;k++)CLAN.grillon(B,t+k*R(.5,.8),{g:R(.5,.9),pan:R(-.8,.8),f:k?4650:4380});if(Math.random()<.06)CLAN.hibou_loin(B,t+.3,{})}
+   else if(eve){if(Math.random()<.45)CLAN.grillon(B,t,{g:.5,pan:R(-.8,.8)});if(Math.random()<.15)CLAN.oiseau(B,t,{g:.6})}
+   else{if(Math.random()<.32)CLAN.oiseau(B,t,{g:R(.5,.9)});if(Math.random()<.12)CLAN.fougeres(B,t,{dur:2.4,g:.35,pan:R(-.6,.6)})}
+   if(Math.random()<.22)CLAN.goutte(B,t+R(0,1),{g:.3,pan:.6})}
+  else{if(Math.random()<.18)LABO.bulles(B,t,{dur:.6,g:.35,pan:-.4});if(Math.random()<.08)LABO.etincelle(B,t,{dur:.15,g:.25,pan:-.7});if(Math.random()<.06)LABO.robot_bips(B,t,{n:2,g:.4,pan:.3});if(Math.random()<.05)LABO.horloge(B,t,{n:2,g:.35,pan:-.3})}
+  B.trim=1;live.timer=setTimeout(ev,th==='clan'&&night?R(700,1300):R(1800,3800))};
+ live.timer=setTimeout(ev,2500);
+ live.end=()=>{live.stop=true;clearTimeout(live.timer);const t=A.currentTime;gains.forEach(g=>{try{g.gain.cancelScheduledValues(t);g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+1.2)}catch(e){}});setTimeout(()=>parts.forEach(p=>{try{p.stop()}catch(e){}}),1400)};
+ return live}
+/* --- interface publique --- */
+let LIVE=null,AMB=null;
+function live(room){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;if(!LIVE){const A=new AC();LIVE={A,clan:chain(A,'clan'),labo:chain(A,'labo')}}if(LIVE.A.state==='suspended')LIVE.A.resume();return LIVE[room==='labo'?'labo':'clan']}
+return{CLAN,LABO,ALL,chain,ambient,
+ play(name,o){o=o||{};if(ALIAS[name])name=PICK(ALIAS[name]);const f=ALL[name];if(!f)return;const B=live(o.room||(LABO[name]&&!CLAN[name]?'labo':'clan'));if(!B)return;B.trim=(TRIM[name]||1)*(o.vol||1);try{f(B,B.A.currentTime+.02+(o.delay||0),o)}catch(e){console.warn(e)}B.trim=1},
+ render(B,name,T,o){o=o||{};if(ALIAS[name])name=PICK(ALIAS[name]);B.trim=TRIM[name]||1;ALL[name](B,T,o);B.trim=1},
+ ambStart(th,tod){const B=live(th==='atelier'?'labo':'clan');if(!B)return;if(AMB&&AMB.key===th+tod)return;if(AMB)AMB.end();AMB=ambient(B,th==='atelier'?'labo':'clan',tod);AMB.key=th+tod},
+ ambStop(){if(AMB){AMB.end();AMB=null}},
+ resume(){if(LIVE&&LIVE.A.state==='suspended')LIVE.A.resume()}}
+})();
+
+/* ===== v3.1 : sons des univers (branchement) + compagnon autonome ===== */
+let LF_ROOM='clan';
+function lfAmbOn(){try{return JSON.parse(localStorage.getItem('mm_damb')||'true')!==false}catch(e){return true}}
+function lfSetAmb(v){try{localStorage.setItem('mm_damb',JSON.stringify(!!v))}catch(e){}}
+const LF_OLD={meow:'miaulement',mii:'chaton',hoot:'hibou',splash:'eclaboussure',bip:'robot_bips',zap:'decharge',pop:'pop',whoosh:'vent',tick:'horloge',clang:'outils',chime:'eureka',soft:'doux'};
+lfSnd=function(kind,o){if(!lfSoundOn()||!kind)return;if(kind==='hero')kind=LF_ROOM==='labo'?'robot_bips':'miaulement';SND.play(LF_OLD[kind]||kind,Object.assign({room:LF_ROOM},o||{}))};
+Object.assign(LF_TAPSND,{moon:'lune',sky:'etoile',den:'tanieres',kitten:'chaton',stream:'ruisseau',fireflies:'lucioles',tree:'arbre',owl:'hibou',
+ tesla:'arc',flask:'bulles',robot:'robot',rocket:'servo',clock:'horloge',lamp:'lampe',holo:'holo',board:'craie',window:'fenetre',machine:'machine',drone:'drone',hero:'hero'});
+/* sons calés sur les actions du personnage : [délai en s, son, options] */
+const LF_ACTSND={
+ chasse:[[.3,'souris_pas'],[1.7,'couinement'],[2.4,'bond'],[3.3,'miaou_vif']],lune:[[.5,'miaou_doux'],[1.1,'lune']],patrouille:[[.2,'feuilles_sol'],[1.6,'feuilles_sol'],[2.9,'miaou_question']],
+ etirement:[[.3,'miaou_affectif'],[1.5,'ronron',{dur:1.2}]],luciole:[[.4,'lucioles'],[1.8,'bond'],[2.7,'lucioles']],peche:[[1.4,'ruisseau'],[2.7,'eclaboussure'],[3.7,'miaou_vif']],
+ visite:[[.9,'tanieres'],[2.5,'miaou_affectif']],chatons:[[.7,'chaton'],[1.6,'chaton'],[2.5,'ronron',{dur:1.6}]],etoiles:[[.5,'lune'],[1.9,'etoile']],
+ chimie:[[.4,'chimie']],reparation:[[.5,'cle'],[1.7,'marteau'],[2.9,'perceuse'],[3.9,'eureka']],avion:[[.4,'papier'],[1.2,'vent',{dur:1.4}]],eureka:[[.3,'eureka']],
+ robot:[[.4,'robot'],[1.7,'robot_bips']],fusee:[[.5,'horloge',{n:3}],[2.2,'fusee']],tesla:[[.4,'bourdon'],[1,'arc']],holo:[[.4,'holo'],[1.6,'robot_bips']],
+ telescope:[[.4,'servo'],[1.7,'doux']],tapis:[[.3,'tapis'],[1.7,'robot_bips']]};
+(function(){for(const T of [LIFE_CAT,LIFE_INV])for(const n of Object.keys(T)){const o=T[n],q=LF_ACTSND[n];if(!q)continue;
+ T[n]=async function(svg,H){const ids=q.map(([dt,s,op])=>setTimeout(()=>lfSnd(s,op),dt*1000));try{return await o.call(this,svg,H)}finally{}}}})();
+/* ---------- le compagnon : contrôleur indépendant ---------- */
+const lfCompCtl=lfComp;
+lfComp=function(){return null};/* le personnage n'entraîne plus son compagnon */
+function lfCompGrow(H){/* dans le décor, le compagnon est agrandi pour qu'on voie ce qu'il fait (pied fixe) */const g=H.full&&H.full.querySelector('.comp');if(!g||g.dataset.grown)return;const c=g.querySelector('.cmpin');let bb;try{bb=c.getBBox()}catch(e){return}if(!bb||!bb.width)return;
+ const m=(g.getAttribute('transform')||'').match(/translate\(([-\d.]+)[ ,]+([-\d.]+)\)\s*scale\(([-\d.]+)(?:[ ,]+([-\d.]+))?\)/);if(!m)return;const tx=+m[1],ty=+m[2],sx=+m[3],sy=m[4]!=null?+m[4]:+m[3],K=H.h<75?1.55:1.3,s2x=sx*K,s2y=sy*K,cx=bb.x+bb.width/2,by=bb.y+bb.height;
+ g.setAttribute('transform',`translate(${(tx+(sx-s2x)*cx).toFixed(2)} ${(ty+(sy-s2y)*by).toFixed(2)}) scale(${s2x.toFixed(3)},${s2y.toFixed(3)})`);g.dataset.grown='1'}
+function lfCC(H){lfCompGrow(H);const C=lfCompCtl(H);if(!C)return null;const g=H.full.querySelector('.comp .cmpin');C.id=((g.getAttribute('class')||'').match(/c-([a-z]+)/)||[])[1]||'';
+ C.at={dx:0,dy:0,fx:1};
+ C.mv=async(fr,dur,ease)=>{const all=[Object.assign({},C.at),...fr.map(f=>Object.assign({},C.at,f))];
+  const kf=all.map((f,i)=>{const k={transform:`translate(${((f.dx||0)*C.ux).toFixed(2)}px,${((f.dy||0)*C.uy).toFixed(2)}px) rotate(${f.r||0}deg) scale(${(f.fx||1)*(f.s||1)},${f.t||f.s||1})`,opacity:f.o==null?1:f.o};if(f.offset!=null&&i>0&&i<all.length-1)k.offset=f.offset;return k});
+  const a=lfAnim(C.el,kf,{duration:dur,easing:ease||'ease-in-out',fill:'forwards'});const L=all[all.length-1];C.at={dx:L.dx||0,dy:L.dy||0,fx:L.fx||1};if(a)await a.finished.catch(()=>{})};
+ C.pos=svg=>{const r=C.el.getBoundingClientRect(),m=svg.getScreenCTM();if(!m||!r.width)return{x:0,y:0,w:0,h:0};const p=svg.createSVGPoint();p.x=r.left+r.width/2;p.y=r.bottom;const q=p.matrixTransform(m.inverse());return{x:q.x,y:q.y,w:r.width/m.a,h:r.height/m.d}};
+ return C}
+const LFC_INFO={chaton:['clan','sol','chaton','#e85d04',['Miaou !','Trop fort !','Ouiii !']],corbeau:['clan','vol','corbeau','#3a2f4a',['Croâ !','Bien vu !','Croâ croâ !']],
+ loutre:['clan','sol','loutre','#2a7ab8',['Youpi !','Splash !','Bravo !']],ecureuil:['clan','sol','ecureuil','#b5541b',['Hop hop !','Bravo !','Trop bien !']],
+ perroquet:['atelier','vol','perroquet','#2a9d8f',['Bravo ! Bravo !','Eurêka !','Coco génial !']],souris:['atelier','epaule','couinement','#8a6f5a',['Couic !','Bien joué !','Hihi !']],
+ chatlabo:['atelier','sol','miaou_vif','#5a6aa8',['Miaou ?','Mrrr…','Bravo !']],chouette:['atelier','vol','chouette','#7a5a3a',['Hou hou !','Brillant !','Intéressant…']]};
+function lfTgt(svg,sel){const e=svg.querySelector(sel);if(!e)return null;const r=e.getBoundingClientRect(),m=svg.getScreenCTM();if(!m||!r.width)return null;const p=svg.createSVGPoint();p.x=r.left+r.width/2;p.y=r.top+r.height/2;const q=p.matrixTransform(m.inverse());return{x:q.x,y:q.y,top:q.y-r.height/m.d/2,bot:q.y+r.height/m.d/2}}
+function lfSpr(svg,html,x,y){const g=lfAdd(svg,`<g>${html}</g>`),c=g.firstChild;c.style.transform=`translate(${x}px,${y}px)`;return{g,c,
+ async to(pts,dur,ease){const a=lfAnim(c,pts.map(([px,py,o,r,s])=>({transform:`translate(${px}px,${py}px) rotate(${r||0}deg) scale(${s||1})`,opacity:o==null?1:o})),{duration:dur,easing:ease||'ease-in-out'});if(a)await a.finished.catch(()=>{})},
+ rm(){g.remove()}}}
+const LFS={papillon:'<g><path d="M0 0C-6 -7 -9 -1 -6 2C-4 4 -1 2 0 0Z" fill="#ffd166" stroke="#b7791f" stroke-width=".4"/><path d="M0 0C6 -7 9 -1 6 2C4 4 1 2 0 0Z" fill="#ff9f1c" stroke="#b7791f" stroke-width=".4"/><path d="M0 -2.5V2.5" stroke="#4a3626" stroke-width=".8"/></g>',
+ luciole:'<g><circle r="4" fill="#fff6a0" opacity=".35"/><circle r="1.6" fill="#fff6a0"/></g>',
+ mousse:'<g><circle r="4.2" fill="#6f9a3e" stroke="#3f6420" stroke-width=".6"/><path d="M-2 -1.5q2-2 4 0M-2.6 1.2q2.4 1.6 5 0" stroke="#a8cf6e" stroke-width=".7" fill="none"/></g>',
+ plume:'<path d="M0 -6C3 -3 3 3 0 6C-3 3 -3 -3 0 -6Z" fill="#3a2f4a" stroke="#6a5a7a" stroke-width=".4"/>',
+ eclat:'<g><circle r="2.4" fill="#fff" opacity=".9"/><path d="M0 -6V6M-6 0H6" stroke="#fff6c8" stroke-width=".8"/></g>',
+ poisson:'<g><ellipse rx="6" ry="2.8" fill="#9fd3f0" stroke="#2a7ab8" stroke-width=".5"/><path d="M5 0l4 -3v6z" fill="#7fbbe0"/><circle cx="-3" cy="-.6" r=".7" fill="#14243a"/></g>',
+ galet:'<ellipse rx="3" ry="2.2" fill="#b0a898" stroke="#6a6258" stroke-width=".5"/>',
+ gland:'<g><ellipse cy="1.5" rx="2.8" ry="3.4" fill="#c98a3e" stroke="#7a4e1e" stroke-width=".5"/><path d="M-3.2 -.6Q0 -4 3.2 -.6Z" fill="#7a5530" stroke="#4a3018" stroke-width=".4"/></g>',
+ note:'<text font-size="9" fill="#2a9d8f" font-family="sans-serif" font-weight="700">♪</text>',
+ fromage:'<path d="M-5 2L5 2L5 -3L-5 0Z" fill="#ffd166" stroke="#c9a227" stroke-width=".5"/>',
+ rouage:'<g><circle r="4.5" fill="#c9a227" stroke="#8a6d18" stroke-width=".6"/><circle r="1.6" fill="#8a6d18"/><path d="M0 -6.3V-4.4M0 6.3V4.4M-6.3 0H-4.4M6.3 0H4.4M-4.4 -4.4L-3.2 -3.2M4.4 4.4L3.2 3.2M4.4 -4.4L3.2 -3.2M-4.4 4.4L-3.2 3.2" stroke="#8a6d18" stroke-width="1.6"/></g>',
+ point:'<g><circle r="3.2" fill="#ff3b3b" opacity=".35"/><circle r="1.4" fill="#ff5050"/></g>',
+ boulon:'<g><path d="M-3 -3H3V3H-3Z" fill="#9aa8b8" stroke="#5a6878" stroke-width=".5" transform="rotate(45)"/><circle r="1.2" fill="#5a6878"/></g>',
+ livre:'<g><path d="M-7 0Q-3.5 -2 0 0Q3.5 -2 7 0V6Q3.5 4 0 6Q-3.5 4 -7 6Z" fill="#f4ead2" stroke="#7a5a3a" stroke-width=".6"/><path d="M0 0V6" stroke="#7a5a3a" stroke-width=".5"/><path d="M-5.5 1.6H-1.5M-5.5 3.2H-1.5M1.5 1.6H5.5M1.5 3.2H5.5" stroke="#b0a080" stroke-width=".4"/></g>',
+ zzz:'<text font-size="8" fill="#9ab4ff" font-family="sans-serif" font-weight="700">z</text>',
+ coeur:'<path d="M0 3C-6 -1 -4 -6 0 -3C4 -6 6 -1 0 3Z" fill="#ff6b8a"/>'};
+const lfcSay=(svg,C,i)=>{const I=LFC_INFO[C.id];if(!I)return;const p=C.pos(svg);lfBubble(svg,p.x,p.y-p.h-2,typeof i==='string'?i:PICKC(I[4]),I[3],1400)};
+const PICKC=a=>a[Math.floor(Math.random()*a.length)];
+const lfcSnd=(C,o)=>{const I=LFC_INFO[C.id];if(I)lfSnd(I[2],Object.assign({vol:.85},o||{}))};
+async function lfcHop(C,n,h,dx){const fr=[];for(let i=0;i<n;i++){const x=C.at.dx+(dx||0)*(i+.5)/n,x2=C.at.dx+(dx||0)*(i+1)/n;fr.push({dx:x,dy:C.at.dy-(h||8),s:.95,t:1.06,offset:(i+.5)/n},{dx:x2,dy:C.at.dy,s:1.06,t:.92,offset:(i+.92)/n},{dx:x2,dy:C.at.dy,s:1,t:1,offset:(i+1)/n})}await C.mv(fr,n*330,'ease-out')}
+async function lfcGo(C,dx,dy,mode,dur){const fx=dx<C.at.dx?-1:1;if(mode==='vol'){const mx=(C.at.dx+dx)/2,my=Math.min(C.at.dy,dy)-28;await C.mv([{fx,r:-8*fx,dx:C.at.dx,dy:C.at.dy-4,offset:.1},{dx:mx,dy:my,fx,r:6*fx,offset:.5},{dx,dy,fx,r:0}],dur||1300,'ease-in-out')}
+ else{const steps=Math.max(2,Math.round(Math.abs(dx-C.at.dx)/12)),fr=[],x0=C.at.dx,y0=C.at.dy;for(let i=1;i<=steps;i++){fr.push({dx:x0+(dx-x0)*(i-.5)/steps,dy:y0+(dy-y0)*(i-.5)/steps-3,fx,offset:(i-.5)/steps},{dx:x0+(dx-x0)*i/steps,dy:y0+(dy-y0)*i/steps,fx,offset:i/steps})}await C.mv(fr,dur||steps*200,'linear')}}
+async function lfcHome(C,mode){if(Math.abs(C.at.dx)>1||Math.abs(C.at.dy)>1)await lfcGo(C,0,0,mode);await C.mv([{dx:0,dy:0,fx:1,r:0,s:1,t:1,o:1}],220)}
+function lfcGround(svg,C,th){/* hauteur du sol, en décalage depuis la position du compagnon */const p=C.pos(svg);return(th==='clan'?238:226)-p.y}
+/* ---------- actions propres, par compagnon ---------- */
+const LFC_ACT={
+ chaton:{
+  async papillon(svg,C,ctx){const p=C.pos(svg),fx=Math.random()<.5?-1:1,night=ctx.night,s=lfSpr(svg,night?LFS.luciole:LFS.papillon,p.x+fx*34,p.y-38);
+   const fl=s.to([[p.x+fx*34,p.y-38],[p.x+fx*22,p.y-26],[p.x+fx*30,p.y-18],[p.x+fx*18,p.y-14]],1500);await C.mv([{r:-10*fx,fx},{r:8*fx,fx,offset:.6},{r:0,fx}],1500);await fl;
+   await C.mv([{t:.82,s:1.08,fx}],380);lfSnd('chaton',{vol:.8});const esc=s.to([[p.x+fx*18,p.y-14],[p.x+fx*40,p.y-60,1],[p.x+fx*70,p.y-90,0]],1200,'ease-out');
+   await C.mv([{dx:fx*16,dy:-14,s:.95,t:1.1,fx,offset:.5},{dx:fx*20,dy:0,s:1.08,t:.9,fx},{dx:fx*20,dy:0,fx}],520,'ease-out');lfSnd('feuilles_sol',{vol:.7});await esc;s.rm();
+   await C.mv([{dx:fx*20,r:-6},{dx:fx*20,r:6},{dx:fx*20,r:0}],380);await lfcHome(C)},
+  async pelote(svg,C){const p=C.pos(svg),gy=p.y-3,s=lfSpr(svg,LFS.mousse,p.x+44,gy);await s.to([[p.x+44,gy,1,0],[p.x+12,gy,1,-400]],900,'ease-out');
+   await C.mv([{r:-14,dx:2},{r:0}],260);lfSnd('feuilles_sol',{vol:.5});await s.to([[p.x+12,gy,1,-400],[p.x+52,gy,1,200]],700,'ease-out');
+   await lfcGo(C,36,0,'sol',700);await C.mv([{dx:36,r:-14},{dx:36,r:0}],260);await s.to([[p.x+52,gy,1,200],[p.x+30,gy,1,-100],[p.x+30,gy,0,-100]],700);s.rm();lfcSnd(C);await lfcHome(C)},
+  async toilette(svg,C){lfSnd('ronron',{dur:2.4,vol:.7});for(let i=0;i<5;i++)await C.mv([{r:-9,t:.96},{r:3,t:1}],300);const p=C.pos(svg);const h=lfSpr(svg,LFS.coeur,p.x,p.y-p.h);await h.to([[p.x,p.y-p.h,1,0,.6],[p.x+4,p.y-p.h-18,0,0,1.2]],1100);h.rm();await lfcHome(C)},
+  async sieste(svg,C){await C.mv([{t:.8,s:1.1}],500);lfSnd('ronron',{dur:3.6,vol:.6});const p=C.pos(svg);for(let i=0;i<3;i++){const z=lfSpr(svg,LFS.zzz,p.x+4,p.y-p.h*.6);z.to([[p.x+4,p.y-p.h*.6,1,0,.7],[p.x+14,p.y-p.h-14,0,0,1.4]],1500).then(()=>z.rm());await lfWait(1100)}await C.mv([{t:1.04,s:.98},{t:1,s:1}],400);await lfcHome(C)}},
+ corbeau:{
+  async envol(svg,C){const p=C.pos(svg),t=lfTgt(svg,'[data-tap=tree]'),dx=t?Math.max(-150,Math.min(150,t.x-p.x)):-70,dy=t?Math.max(-90,t.top-p.y+10):-60;
+   await lfcGo(C,dx,dy,'vol',1500);lfcSnd(C);await lfWait(600);await C.mv([{dx,dy,r:-10,fx:dx<0?-1:1},{dx,dy,r:0,fx:dx<0?-1:1}],500);await lfWait(900);await lfcGo(C,0,0,'vol',1400);await lfcHome(C)},
+  async tresor(svg,C){const p=C.pos(svg),dy=lfcGround(svg,C,'clan'),dx=Math.random()<.5?-48:48;await lfcGo(C,dx,dy,'vol',1200);
+   for(let i=0;i<2;i++)await C.mv([{dx,dy,r:28*(dx<0?-1:1),fx:dx<0?-1:1},{dx,dy,r:0,fx:dx<0?-1:1}],320);const q=C.pos(svg),e=lfSpr(svg,LFS.eclat,q.x+(dx<0?-6:6),q.y-q.h*.5);lfSnd('etoile',{vol:.5});
+   e.to([[q.x,q.y-q.h*.5,1,0,.4],[q.x,q.y-q.h*.5,1,90,1.3],[q.x,q.y-q.h*.5,0,180,.5]],900).then(()=>e.rm());lfcSay(svg,C,'Croâ !');lfcSnd(C);await lfWait(900);await lfcGo(C,0,0,'vol',1200);await lfcHome(C)},
+  async lissage(svg,C){for(let i=0;i<4;i++)await C.mv([{r:-16,t:.97},{r:4}],280);const p=C.pos(svg),f=lfSpr(svg,LFS.plume,p.x+6,p.y-p.h*.5);
+   await f.to([[p.x+6,p.y-p.h*.5,1,0],[p.x+16,p.y-p.h*.2,1,40],[p.x+8,p.y+10,1,-20],[p.x+18,p.y+30,0,30]],2200);f.rm();await lfcHome(C)}},
+ loutre:{
+  async plongeon(svg,C){const p=C.pos(svg),st=lfTgt(svg,'[data-tap=stream]'),dx=st?Math.max(-160,Math.min(170,st.x-p.x)):60,dy=st?Math.max(-10,st.y-p.y+4):lfcGround(svg,C,'clan');
+   await lfcGo(C,dx,dy,'sol',1100);await C.mv([{dx,dy:dy-10,r:-30,fx:dx<0?-1:1},{dx,dy:dy+8,r:-80,o:0,fx:dx<0?-1:1}],600,'ease-in');lfSnd('eclaboussure',{vol:.7});const q=C.pos(svg);lfSmoke(svg,q.x,q.y,5,'#cfe8ff',14);
+   await lfWait(900);await C.mv([{dx,dy,r:0,o:1,fx:dx<0?-1:1}],500,'ease-out');const f=lfSpr(svg,LFS.poisson,q.x,q.y-12);lfcSnd(C);lfcSay(svg,C,'Splash !');await f.to([[q.x,q.y-12,1,0],[q.x,q.y-22,1,-20],[q.x,q.y-22,0,-20]],1300);f.rm();await lfcHome(C)},
+  async galet(svg,C){const p=C.pos(svg),g=lfSpr(svg,LFS.galet,p.x,p.y-p.h*.7);for(let i=0;i<3;i++){C.mv([{t:.9,s:1.05},{t:1,s:1}],300);await g.to([[p.x,p.y-p.h*.7,1,0],[p.x+2,p.y-p.h-22,1,180],[p.x,p.y-p.h*.7,1,360]],620,'ease-in-out')}g.rm();lfcSnd(C);await lfcHome(C)},
+  async roulade(svg,C){const d=Math.random()<.5?-26:26;await C.mv([{dx:d*.5,dy:-4,r:180*(d<0?-1:1)},{dx:d,dy:0,r:360*(d<0?-1:1)}],900);await C.mv([{dx:d,r:0}],1);lfcSnd(C);await lfcHome(C)}},
+ ecureuil:{
+  async noisette(svg,C){const dx=Math.random()<.5?-42:42,fx=dx<0?-1:1;await lfcGo(C,dx,0,'sol',700);for(let i=0;i<5;i++)await C.mv([{dx,dy:2,r:20*fx,fx},{dx,dy:0,r:12*fx,fx}],140);
+   const p=C.pos(svg);lfSmoke(svg,p.x+fx*6,p.y,4,'#8a6a48',8);lfSnd('feuilles_sol',{vol:.6});const a=lfSpr(svg,LFS.gland,p.x,p.y-p.h*.55);await C.mv([{dx,r:0,fx}],200);
+   for(let i=0;i<6;i++)await C.mv([{dx,t:.96,s:1.03,fx},{dx,t:1,s:1,fx}],120);lfcSnd(C);a.rm();await lfcHome(C)},
+  async arbre(svg,C){const p=C.pos(svg),t=lfTgt(svg,'[data-tap=tree]'),dx=t?Math.max(-150,Math.min(150,t.x-p.x)):-60,fx=dx<0?-1:1;await lfcGo(C,dx,0,'sol',Math.abs(dx)*14);
+   await C.mv([{dx,dy:-44,r:-10*fx,fx}],900,'ease-out');lfcSnd(C);await lfWait(700);await C.mv([{dx,dy:-44,r:10*fx,fx},{dx,dy:-44,r:-10*fx,fx}],600);await C.mv([{dx,dy:0,r:0,fx}],600,'ease-in');await lfcHome(C)},
+  async queue(svg,C){for(let i=0;i<4;i++)await C.mv([{r:-7,s:1.03},{r:7}],160);lfcSnd(C);await lfcHome(C)}},
+ perroquet:{
+  async vol(svg,C){await C.mv([{dx:-30,dy:-40,r:-12,fx:-1,offset:.25},{dx:-70,dy:-20,r:0,fx:-1,offset:.45},{dx:-50,dy:10,r:10,fx:1,offset:.65},{dx:-10,dy:-30,r:-6,fx:1,offset:.85},{dx:0,dy:0,fx:1}],2600,'ease-in-out');lfcSnd(C);await lfcHome(C)},
+  async repete(svg,C){const w=PICKC(['Eurêka !','Bravo !','Coco !','Génial !']);lfcSay(svg,C,w);lfcSnd(C);await C.mv([{dy:-3,r:-8},{r:0}],500);await lfWait(600);lfcSay(svg,C,w);lfSnd('perroquet',{vol:.7});await C.mv([{dy:-3,r:8},{r:0}],500);await lfWait(600);await lfcHome(C)},
+  async danse(svg,C){const p=C.pos(svg);for(let i=0;i<6;i++){if(i%2===0){const n=lfSpr(svg,LFS.note,p.x+(i%4?8:-10),p.y-p.h);n.to([[p.x+(i%4?8:-10),p.y-p.h,1],[p.x+(i%4?16:-18),p.y-p.h-18,0]],1000).then(()=>n.rm())}await C.mv([{dy:-4,r:i%2?10:-10,t:1.04},{dy:0,r:0}],300)}lfSnd('perroquet',{vol:.6});await lfcHome(C)}},
+ souris:{
+  async fromage(svg,C){const dy=lfcGround(svg,C,'atelier'),dx=Math.random()<.5?-44:40,fx=dx<0?-1:1;await C.mv([{dx:fx*8,dy:dy*.5,r:30*fx,fx},{dx:fx*10,dy,r:0,fx}],600,'ease-in');lfSnd('souris_pas',{vol:.8,n:10});await lfcGo(C,dx,dy,'sol',800);
+   const p=C.pos(svg),f=lfSpr(svg,LFS.fromage,p.x+fx*6,p.y-3);lfcSnd(C);await lfWait(500);for(let i=0;i<5;i++)await C.mv([{dx,dy,t:.95,fx},{dx,dy,t:1,fx}],130);f.rm();lfSnd('souris_pas',{vol:.8,n:10});await lfcGo(C,fx*10,dy,'sol',700);await C.mv([{dx:0,dy:0,r:0,fx:1}],600,'ease-out');await lfcHome(C)},
+  async engrenage(svg,C){const dy=lfcGround(svg,C,'atelier');await C.mv([{dx:8,dy,r:0}],600,'ease-in');const p=C.pos(svg),g=lfSpr(svg,LFS.rouage,p.x+10,p.y-5);
+   const roll=g.to([[p.x+10,p.y-5,1,0],[p.x+52,p.y-5,1,540]],1400);await lfcGo(C,44,dy,'sol',1400);await roll;lfSnd('cle',{vol:.4});lfcSnd(C);await lfWait(400);g.to([[p.x+52,p.y-5,1,540],[p.x+52,p.y-5,0,540]],400).then(()=>g.rm());await lfcGo(C,8,dy,'sol',900);await C.mv([{dx:0,dy:0}],600);await lfcHome(C)},
+  async renifle(svg,C){for(let i=0;i<6;i++)await C.mv([{s:1.04,t:.98,r:i%2?4:-4},{s:1,t:1,r:0}],110);lfcSnd(C);await lfcHome(C)}},
+ chatlabo:{
+  async laser(svg,C){const p=C.pos(svg),gy=p.y-2,d=lfSpr(svg,LFS.point,p.x+40,gy);const P=[[p.x+40,gy],[p.x-30,gy],[p.x+22,gy],[p.x-12,gy]];let last=[p.x+40,gy];
+   for(const q of P){await d.to([last,q],500);last=q;await lfcGo(C,q[0]-p.x,0,'sol',420);await C.mv([{dx:C.at.dx,t:.85,s:1.08,fx:C.at.fx},{dx:C.at.dx,t:1,s:1,fx:C.at.fx}],220)}lfSnd('miaou_vif',{vol:.8});d.to([last,[last[0],last[1],0]],300).then(()=>d.rm());await lfcHome(C)},
+  async boulon(svg,C){const p=C.pos(svg),gy=p.y-3,b=lfSpr(svg,LFS.boulon,p.x+20,gy);await C.mv([{r:-12,dx:4},{r:0}],300);lfSnd('cle',{vol:.3});await b.to([[p.x+20,gy,1,0],[p.x+60,gy,1,360]],800,'ease-out');await lfcGo(C,40,0,'sol',700);await C.mv([{dx:40,r:-12,fx:1},{dx:40,r:0,fx:1}],300);b.rm();lfcSnd(C);await lfcHome(C)},
+  async sieste(svg,C){await LFC_ACT.chaton.sieste(svg,C)}},
+ chouette:{
+  async lecture(svg,C){const p=C.pos(svg),b=lfSpr(svg,LFS.livre,p.x,p.y-p.h*.25);await b.to([[p.x,p.y-p.h*.25,0,0,.4],[p.x,p.y-p.h*.25,1,0,1]],400);lfSnd('papier',{vol:.6});await C.mv([{r:-6,dy:-1},{r:-6}],900);lfcSay(svg,C,'Intéressant…');await lfWait(900);lfSnd('papier',{vol:.6});await C.mv([{r:4},{r:0}],600);await b.to([[p.x,p.y-p.h*.25,1],[p.x,p.y-p.h*.25,0,0,.4]],400);b.rm();await lfcHome(C)},
+  async tete(svg,C){await C.mv([{r:-22}],400);await lfWait(300);await C.mv([{r:22}],600);lfcSay(svg,C,'Hou ?');lfcSnd(C,{vol:.6});await lfWait(500);await C.mv([{r:0}],400);await lfcHome(C)},
+  async vol(svg,C){const p=C.pos(svg),t=lfTgt(svg,'[data-tap=window]')||lfTgt(svg,'[data-tap=clock]'),dx=t?Math.max(-120,Math.min(200,t.x-p.x)):80,dy=t?Math.max(-120,t.bot-p.y):-50;await lfcGo(C,dx,dy,'vol',1600);lfcSnd(C,{vol:.6});await lfWait(1200);await lfcGo(C,0,0,'vol',1500);await lfcHome(C)}}
+};
+/* soutien : le compagnon réagit à ce que fait le personnage, avec son propre décalage */
+const LFC_SUPPORT={async bravo(svg,C){await lfcHop(C,2,9);lfcSay(svg,C);lfcSnd(C)},
+ async regarde(svg,C,ctx){const H=ctx.H,hp=H?H.cx:200,p=C.pos(svg),fx=hp<p.x?-1:1;await C.mv([{r:-10*fx,fx},{r:-10*fx,fx,offset:.8},{r:0,fx:1}],1600)},
+ async imite(svg,C){await C.mv([{s:1.15,t:.85},{s:.95,t:1.1},{s:1,t:1}],700);lfcSnd(C,{vol:.6})}};
+const LFC_NIGHTONLY={sieste:1},LFC_DAYOFF={};
+function lfCompLife(root,S,opt){const svg=root.querySelector('svg');const H=lfHero(svg);const C=lfCC(H);if(!C||!LFC_ACT[C.id])return;const CS=S.comp={busy:false,last:''};const th=svg.dataset.th||'clan';
+ const ctx=()=>({night:/nuit|soir/.test(svg.dataset.tod||''),H});
+ CS.run=async(fn)=>{if(CS.busy)return false;CS.busy=true;try{await fn()}catch(e){console.warn(e)}try{await lfcHome(C)}catch(e){}CS.busy=false;return true};
+ CS.solo=name=>CS.run(()=>LFC_ACT[C.id][name](svg,C,ctx()));
+ CS.names=()=>Object.keys(LFC_ACT[C.id]).filter(n=>!(LFC_NIGHTONLY[n]&&!ctx().night));
+ CS.support=()=>CS.run(()=>LFC_SUPPORT[PICKC(Object.keys(LFC_SUPPORT))](svg,C,ctx()));
+ /* le personnage attend que son compagnon ait fini avant de partir */
+ const play0=S.play;S.play=async name=>{let k=0;while(CS.busy&&k++<40)await lfWait(150);const p=play0(name);
+  if(Math.random()<.55)setTimeout(()=>{if(S.busy&&!CS.busy)CS.support()},R2(900,2600));return p};
+ svg.addEventListener('click',ev=>{if(!ev.target.closest('.comp'))return;ev.stopPropagation();ev.preventDefault();if(CS.busy||S.busy){lfcSnd(C);return}
+  CS.run(async()=>{lfcSnd(C);const p=C.pos(svg);for(let i=0;i<3;i++){const h=lfSpr(svg,LFS.coeur,p.x+(i-1)*7,p.y-p.h);h.to([[p.x+(i-1)*7,p.y-p.h,1,0,.5],[p.x+(i-1)*12,p.y-p.h-20,0,0,1.2]],900+i*150).then(()=>h.rm())}await lfcHop(C,1,10)})},true);
+ const loop=async()=>{if(!root.isConnected||S.stop)return;if(!CS.busy&&!S.busy&&!document.hidden&&!opt.manual){const N=CS.names();let n;do{n=PICKC(N)}while(n===CS.last&&N.length>1);CS.last=n;await CS.solo(n)}setTimeout(loop,(opt.cgap||7000)+Math.random()*6000)};
+ setTimeout(loop,opt.cfirst||(opt.first||3500)+4000)}
+const R2=(a,b)=>a+Math.random()*(b-a);
+/* ambiance de fond : démarre au premier toucher (règle des navigateurs), s'arrête quand on quitte l'univers */
+let LF_SCENE=null;
+function lfAmbSync(){const r=LF_SCENE;if(!r||!r.isConnected||document.hidden||!lfSoundOn()||!lfAmbOn()){SND.ambStop();return}const svg=r.querySelector('svg');if(!svg)return;SND.ambStart(svg.dataset.th||'clan',svg.dataset.tod||'jour')}
+document.addEventListener('pointerdown',()=>{SND.resume();lfAmbSync()},true);
+document.addEventListener('visibilitychange',lfAmbSync);
+setInterval(()=>{if(LF_SCENE&&!LF_SCENE.isConnected){LF_SCENE=null;SND.ambStop()}},1500);
+(function(){const ls0=liveScene;liveScene=function(root,opt){opt=opt||{};const had=!!(root&&root.__life);ls0(root,opt);if(!root||had||!root.__life)return;const svg=root.querySelector('svg');LF_ROOM=svg&&svg.dataset.th==='atelier'?'labo':'clan';LF_SCENE=root;
+ if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))lfCompLife(root,root.__life,opt);lfAmbSync()}})();
+/* réglage parent : ambiance de fond */
+(function(){const h0=lfParentHTML;lfParentHTML=function(kids){return h0(kids).replace('<details',`<label class="lfsw"><input type="checkbox" data-lfamb ${lfAmbOn()?'checked':''}> <span><b>Ambiance de fond</b><small>Vent, ruisseau, grillons la nuit ; ronronnement doux du labo. Seulement si les sons sont activés.</small></span></label><details`)};
+ document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('[data-lfamb]')){lfSetAmb(e.target.checked);lfAmbSync()}if(e.target.matches&&e.target.matches('[data-lfsnd]'))setTimeout(lfAmbSync,50)})})();
 
 /* ===== Pouvoirs de mission, nouvelle génération ===== */
 const F2={

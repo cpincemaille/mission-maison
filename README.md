@@ -226,6 +226,14 @@ Inventeur :
 - Drone compagnon : vol stationnaire à côté du personnage, monte et descend.
 - Réacteur dorsal : deux réservoirs avec flammes et fumée, sangles sur la poitrine, visible aussi sur le personnage entier.
 
+## Version 3.1
+
+Sons et compagnon.
+- Sons beaucoup plus riches, créés par le navigateur (aucun fichier audio) : 4 miaulements différents, ronron, eau, hibou, fougères, pas de souris, oiseaux, grillons ; électricité, chimie, robots, outils au labo.
+- Ambiance de fond douce, selon l'univers et le moment de la journée. Interrupteur à part dans Réglages > Univers vivants. Elle démarre au premier toucher de l'écran.
+- Le compagnon a ses propres actions (3 par compagnon), à son rythme. Il soutient le personnage pendant ses actions et réagit quand on le touche.
+- Dans le décor, le compagnon est affiché plus grand.
+
 ## Version 3.0
 
 Univers vivants.
