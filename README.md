@@ -226,6 +226,35 @@ Inventeur :
 - Drone compagnon : vol stationnaire à côté du personnage, monte et descend.
 - Réacteur dorsal : deux réservoirs avec flammes et fumée, sangles sur la poitrine, visible aussi sur le personnage entier.
 
+## Version 3.0
+
+Univers vivants.
+- Le décor suit l'heure réelle : matin, journée, soir, nuit (ciel, lumière, fenêtre du labo, lucioles, hibou).
+- Le personnage agit seul de temps en temps : chasse, pêche, chimie, télescope, fusée, etc.
+- Certaines actions se débloquent avec les rangs (ex. pêche au rang 5, fusée au rang 11).
+- Le compagnon participe aux actions.
+- Les éléments du décor réagissent au toucher (lune, tanières, ruisseau, horloge, robot, fiole...).
+- 12 trouvailles cachées (6 par univers). La liste et les solutions sont dans Réglages > Univers vivants.
+- Sons doux du décor, coupés par défaut. Activation dans Réglages > Univers vivants.
+- Sons et trouvailles sont enregistrés sur l'appareil (pas dans le Google Sheet).
+- Pouvoirs de mission, de victoire et animations d'attente refaits.
+
+## Version 2.9
+
+- Nouveau rayon laser (pouvoir de l'inventeur quand il coche une mission) : un émetteur apparaît et se charge, le rayon part avec un point d'impact qui crépite, balaie la mission en laissant une grille holographique, puis trace une coche verte dans le rond de la mission avec un éclair vert et des étincelles. Environ 1,6 s.
+
+## Version 2.8
+
+- Dans le décor de l'univers, le personnage principal est maintenant le vrai personnage en entier, identique à l'avatar : pelage ou vêtements, accessoires gagnés, humeur, compagnon et animations. Halo de lumière doux (lune pour le chat, lampe pour l'inventeur). Placé au-dessus du bandeau du titre.
+
+## Version 2.7
+
+- Transition vers l'univers ralentie : environ 2,5 s au lieu de 1,5 s. Un toucher la passe toujours.
+
+## Version 2.6
+
+- Transition immersive quand l'enfant touche son personnage sur l'accueil. Clan : la nuit s'ouvre depuis le personnage, la lune se lève, des feuilles tourbillonnent, puis le camp apparaît dans un cercle de lumière. Labo : grille de plan, diaphragme d'engrenages qui tournent, étincelles, puis ouverture sur le labo. Durée environ 1,5 s, un toucher la passe. Désactivée si l'appareil demande moins d'animations.
+
 ## Version 2.5
 
 - Personnages entiers : lumière de contour (bleu lune pour le chat, chaude pour l'inventeur), ombres de contact, plis et coutures des vêtements, lacets et semelles.
